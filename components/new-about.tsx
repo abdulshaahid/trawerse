@@ -70,8 +70,8 @@ const NewAbout = () => {
       ref={sectionRef}
       className="relative z-10 min-h-screen flex items-center justify-center pt-8 pb-24 sm:pt-16 sm:pb-32 overflow-visible"
     >
-      {/* Gradient background effects */}
-      <div className="absolute inset-0 -z-10">
+      {/* Gradient background effects (desktop only for locked 60fps mobile scroll) */}
+      <div className="hidden md:block absolute inset-0 -z-10">
         <motion.div
           style={{ y: smoothY, willChange: 'transform' }}
           className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl"
@@ -80,7 +80,6 @@ const NewAbout = () => {
           style={{ y: useTransform(scrollYProgress, [0, 1], [-100, 100]), willChange: 'transform' }}
           className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"
         />
-     
       </div>
 
       <motion.div
@@ -99,14 +98,14 @@ const NewAbout = () => {
             }}
             style={{ willChange: 'transform, opacity' }}
           >
-            <div className="relative z-10 backdrop-blur-2xl bg-gradient-to-b from-black/95 via-black/85 via-70% to-transparent rounded-3xl md:rounded-[2.5rem] px-4 py-12 sm:px-10 sm:py-18 md:px-8 md:py-20 lg:px-10 lg:py-20 xl:px-10 xl:py-20 shadow-2xl shadow-black/50">
+            <div className="relative z-10 backdrop-blur-xl md:backdrop-blur-2xl bg-gradient-to-b from-black/95 via-black/85 via-70% to-transparent rounded-3xl md:rounded-[2.5rem] px-4 py-12 sm:px-10 sm:py-18 md:px-8 md:py-20 lg:px-10 lg:py-20 xl:px-10 xl:py-20 shadow-2xl shadow-black/50">
               {/* Multiple glass layers for depth */}
               <div className="absolute inset-0 rounded-3xl md:rounded-[2.5rem] bg-gradient-to-b from-accent/10 via-accent/5 via-70% to-transparent pointer-events-none" />
               <div className="absolute inset-0 rounded-3xl md:rounded-[2.5rem] bg-[radial-gradient(circle_at_top,rgba(74,222,128,0.12),transparent_60%)] pointer-events-none" />
 
-              {/* Moving ambient light effects - Left to Right Smooth */}
+              {/* Moving ambient light effects - Left to Right Smooth (Desktop only for 60fps mobile performance) */}
               <motion.div
-                className="absolute top-1/4 left-0 w-72 h-72 md:w-96 md:h-96 rounded-full bg-accent/18 blur-3xl pointer-events-none"
+                className="hidden md:block absolute top-1/4 left-0 w-72 h-72 md:w-96 md:h-96 rounded-full bg-accent/18 blur-3xl pointer-events-none"
                 style={{ willChange: 'transform, opacity' }}
                 initial={{ x: -100, opacity: 0 }}
                 animate={{
@@ -120,7 +119,7 @@ const NewAbout = () => {
                 }}
               />
               <motion.div
-                className="absolute top-1/2 left-0 w-80 h-80 md:w-[400px] md:h-[400px] rounded-full bg-accent/15 blur-3xl pointer-events-none"
+                className="hidden md:block absolute top-1/2 left-0 w-80 h-80 md:w-[400px] md:h-[400px] rounded-full bg-accent/15 blur-3xl pointer-events-none"
                 style={{ willChange: 'transform, opacity' }}
                 initial={{ x: -120, opacity: 0 }}
                 animate={{
@@ -135,7 +134,7 @@ const NewAbout = () => {
                 }}
               />
               <motion.div
-                className="absolute top-1/3 left-0 w-64 h-64 md:w-80 md:h-80 rounded-full bg-accent/20 blur-3xl pointer-events-none"
+                className="hidden md:block absolute top-1/3 left-0 w-64 h-64 md:w-80 md:h-80 rounded-full bg-accent/20 blur-3xl pointer-events-none"
                 style={{ willChange: 'transform, opacity' }}
                 initial={{ x: -80, opacity: 0 }}
                 animate={{
@@ -150,7 +149,7 @@ const NewAbout = () => {
                 }}
               />
               <motion.div
-                className="absolute bottom-1/3 left-0 w-72 h-72 md:w-96 md:h-96 rounded-full bg-accent/16 blur-3xl pointer-events-none"
+                className="hidden md:block absolute bottom-1/3 left-0 w-72 h-72 md:w-96 md:h-96 rounded-full bg-accent/16 blur-3xl pointer-events-none"
                 style={{ willChange: 'transform, opacity' }}
                 initial={{ x: -100, opacity: 0 }}
                 animate={{

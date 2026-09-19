@@ -86,12 +86,18 @@ const FloatingIcon = memo(
     }, []);
 
     useEffect(() => {
+      // Mouse evasion is ONLY for fine pointer devices (desktop/laptop mouse)
+      // On touch devices (iPhone/mobile), zero rAF loops, zero touch listeners!
+      const isFinePointer =
+        typeof window !== "undefined" &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      if (!isFinePointer) return;
+
       let rafId: number = 0;
       let lastFrameTime = 0;
-      const isTouchDevice =
-        "ontouchstart" in window || navigator.maxTouchPoints > 0;
-      const maxDistance = isTouchDevice ? 280 : 140;
-      const forceMultiplier = isTouchDevice ? 60 : 35;
+      const maxDistance = 140;
+      const forceMultiplier = 35;
       const targetFPS = 30;
       const frameInterval = 1000 / targetFPS;
 
@@ -144,39 +150,7 @@ const FloatingIcon = memo(
 
       animate();
 
-      const handleTouchMoveDirect = () => {
-        updatePosition();
-      };
-
-      const handleTouchEnd = () => {
-        setTimeout(() => {
-          mouseX.current = -1000;
-          mouseY.current = -1000;
-          if (x.get() !== 0) x.set(0);
-          if (y.get() !== 0) y.set(0);
-        }, 80);
-      };
-
-      if (isTouchDevice) {
-        window.addEventListener("touchstart", handleTouchMoveDirect, {
-          passive: true,
-        });
-        window.addEventListener("touchmove", handleTouchMoveDirect, {
-          passive: true,
-        });
-        window.addEventListener("touchend", handleTouchEnd, { passive: true });
-        window.addEventListener("touchcancel", handleTouchEnd, {
-          passive: true,
-        });
-      }
-
       return () => {
-        if (isTouchDevice) {
-          window.removeEventListener("touchstart", handleTouchMoveDirect);
-          window.removeEventListener("touchmove", handleTouchMoveDirect);
-          window.removeEventListener("touchend", handleTouchEnd);
-          window.removeEventListener("touchcancel", handleTouchEnd);
-        }
         if (rafId) cancelAnimationFrame(rafId);
       };
     }, [x, y, mouseX, mouseY]);
@@ -216,22 +190,24 @@ const FloatingIcon = memo(
             animate={{
               opacity: 1,
               scale: 1,
-              y: [0, -8, 0],
             }}
             transition={{
               opacity: { delay: 0, duration: 0.4 },
               scale: { delay: 0, duration: 0.4, type: "spring", stiffness: 150, damping: 15 },
-              y: {
-                duration: 3 + (index % 3) * 0.8,
-                repeat: Infinity,
-                repeatType: "mirror",
-                ease: "easeInOut",
-              },
             }}
           >
-            <Icon
-              className="w-5 h-5 md:w-8 md:h-8"
-            />
+            <div
+              className="flex items-center justify-center"
+              style={{
+                animation: `float-subtle ${3 + (index % 3) * 0.8}s ease-in-out infinite`,
+                animationDelay: `${(index % 4) * 0.4}s`,
+                willChange: "transform",
+              }}
+            >
+              <Icon
+                className="w-5 h-5 md:w-8 md:h-8"
+              />
+            </div>
           </motion.div>
         </motion.div>
       </div>
@@ -335,7 +311,7 @@ const Hero = () => {
             trigger: containerRef.current,
             start: "top top",
             end: isMobile ? "+=520px" : "+=650px",
-            scrub: 0.5,
+            scrub: isMobile ? true : 0.5,
             invalidateOnRefresh: true,
           },
         });
@@ -406,72 +382,30 @@ const Hero = () => {
     };
   }, []);
 
+  // Track mouse position on desktop only for magnetic icon hover evasion
   useEffect(() => {
-    const isTouchDevice =
-      "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    if (!isTouchDevice) return;
+    const isFinePointer =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!isFinePointer) return;
 
-    const onTouchMove = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (t) {
-        mouseX.current = t.clientX;
-        mouseY.current = t.clientY;
-      }
-    };
-    const onTouchStart = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (t) {
-        mouseX.current = t.clientX;
-        mouseY.current = t.clientY;
-      }
-    };
-    const onTouchEnd = () => {
-      mouseX.current = -1000;
-      mouseY.current = -1000;
-    };
-
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: true });
-    window.addEventListener("touchend", onTouchEnd, { passive: true });
-    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
-
-    return () => {
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("touchend", onTouchEnd);
-      window.removeEventListener("touchcancel", onTouchEnd);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !(window as any).PointerEvent) return;
     const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") {
+      if (e.pointerType === "mouse") {
         mouseX.current = e.clientX;
         mouseY.current = e.clientY;
       }
     };
-    const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType === "touch") {
-        mouseX.current = e.clientX;
-        mouseY.current = e.clientY;
-      }
-    };
-    const onPointerUp = () => {
+    const onMouseLeave = () => {
       mouseX.current = -1000;
       mouseY.current = -1000;
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerdown", onPointerDown, { passive: true });
-    window.addEventListener("pointerup", onPointerUp, { passive: true });
-    window.addEventListener("pointercancel", onPointerUp, { passive: true });
+    window.addEventListener("pointerleave", onMouseLeave, { passive: true });
 
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("pointercancel", onPointerUp);
+      window.removeEventListener("pointerleave", onMouseLeave);
     };
   }, []);
 
@@ -483,50 +417,7 @@ const Hero = () => {
     []
   );
 
-  const handleTouchMove = useCallback(
-    (event: React.TouchEvent<HTMLDivElement>) => {
-      const touch = event.touches[0];
-      if (touch) {
-        mouseX.current = touch.clientX;
-        mouseY.current = touch.clientY;
-      }
-    },
-    []
-  );
-
   const handleMouseLeave = useCallback(() => {
-    mouseX.current = -1000;
-    mouseY.current = -1000;
-  }, []);
-
-  const handleTouchStart = useCallback(
-    (event: React.TouchEvent<HTMLDivElement>) => {
-      const touch = event.touches[0];
-      if (touch) {
-        mouseX.current = touch.clientX;
-        mouseY.current = touch.clientY;
-      }
-    },
-    []
-  );
-
-  const handlePointerMove = useCallback(
-    (event: React.PointerEvent<HTMLDivElement>) => {
-      mouseX.current = event.clientX;
-      mouseY.current = event.clientY;
-    },
-    []
-  );
-
-  const handlePointerDown = useCallback(
-    (event: React.PointerEvent<HTMLDivElement>) => {
-      mouseX.current = event.clientX;
-      mouseY.current = event.clientY;
-    },
-    []
-  );
-
-  const handlePointerUp = useCallback(() => {
     mouseX.current = -1000;
     mouseY.current = -1000;
   }, []);
@@ -537,18 +428,8 @@ const Hero = () => {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handlePointerUp}
-      onTouchStartCapture={handleTouchStart}
-      onTouchMoveCapture={handleTouchMove}
-      onTouchEndCapture={handlePointerUp}
-      onPointerMove={handlePointerMove}
-      onPointerMoveCapture={handlePointerMove}
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
       className="relative z-0 w-full min-h-[100dvh] flex items-center justify-center overflow-visible"
-      style={{ touchAction: "manipulation", contentVisibility: "visible", contain: "none" }}
+      style={{ touchAction: "pan-y", contentVisibility: "visible", contain: "none" }}
     >
       {/* Background ambient glow - unclipped so it spreads seamlessly under into about section */}
       <div className="absolute inset-0 z-0 overflow-visible pointer-events-none">

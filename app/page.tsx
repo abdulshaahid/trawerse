@@ -129,31 +129,11 @@ export default function Home() {
     [cursorX, cursorY, isMobile]
   );
 
-  const handleTouchStart = useCallback(
-    (event: React.TouchEvent<HTMLDivElement>) => {
-      setIsDesktop(false);
-      // Don't track touch position for ambient light on mobile
-    },
-    []
-  );
-
-  const handleTouchMove = useCallback(
-    (event: React.TouchEvent<HTMLDivElement>) => {
-      // Don't track touch movement for ambient light on mobile
-    },
-    []
-  );
-
-  const handleTouchEnd = useCallback(() => {}, []);
-
   return (
     <div
       ref={containerRef}
       className="relative w-full overflow-x-hidden"
       onMouseMove={handleMouseMove}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
     >
       {/* Universal Interactive Wave Pattern Background - spans all sections */}
       <WavePattern

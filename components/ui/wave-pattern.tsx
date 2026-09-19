@@ -64,18 +64,19 @@ const WavePattern: React.FC<WavePatternProps> = ({
 
     let lastWidth = 0;
     let lastHeight = 0;
+    const isTouchDevice = typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
 
     const setCanvasSize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const newWidth = canvas.clientWidth || window.innerWidth;
-      const isTouch = typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
-      let newHeight = canvas.clientHeight || window.innerHeight;
-      if (isTouch) {
-        newHeight = Math.max(newHeight, window.innerHeight);
-      }
+      const newWidth = window.innerWidth;
+      
+      // On touch devices lock to maximum screen dimension so URL bar collapsing never shifts wave pattern
+      const newHeight = isTouchDevice
+        ? Math.max(window.innerHeight, (window.screen && (window.screen.availHeight || window.screen.height)) || 900)
+        : window.innerHeight;
 
-      // Ignore minor vertical height fluctuations caused by mobile address bars collapsing/expanding
-      if (lastWidth === newWidth && Math.abs(newHeight - lastHeight) < 140) {
+      // Lock vertically on mobile: ignore height changes if width hasn't changed
+      if (isTouchDevice && lastWidth === newWidth && lastHeight > 0) {
         return;
       }
 
@@ -86,6 +87,14 @@ const WavePattern: React.FC<WavePatternProps> = ({
 
       canvas.width = Math.round(cssWidth * dpr);
       canvas.height = Math.round(cssHeight * dpr);
+
+      // Lock CSS dimensions directly to prevent browser dynamic stretching or squashing
+      canvas.style.position = "fixed";
+      canvas.style.top = "0px";
+      canvas.style.left = "0px";
+      canvas.style.width = `${cssWidth}px`;
+      canvas.style.height = `${cssHeight}px`;
+
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
@@ -95,15 +104,20 @@ const WavePattern: React.FC<WavePatternProps> = ({
     const throttledResize = () => {
       clearTimeout(resizeTimeout);
       resizeTimeout = setTimeout(() => {
+        const currentWidth = window.innerWidth;
+        // On mobile/touch devices, ignore any resize where width didn't change (iOS URL bar collapse/expand)
+        if (isTouchDevice && lastWidth === currentWidth && lastHeight > 0) {
+          return;
+        }
         setCanvasSize();
         drawStaticFrame(); // Redraw static frame after resize
-      }, 100);
+      }, 150);
     };
 
     window.addEventListener("resize", throttledResize, { passive: true });
 
     let resizeObserver: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== "undefined") {
+    if (!isTouchDevice && typeof ResizeObserver !== "undefined") {
       resizeObserver = new ResizeObserver(() => {
         setCanvasSize();
         drawStaticFrame();
@@ -254,8 +268,9 @@ const WavePattern: React.FC<WavePatternProps> = ({
       }
     };
 
-    // Pointer move listener for desktop and mobile physics
+    // Pointer move listener for desktop mouse interaction only
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return; // Never track touch on wave canvas
       mousePos.current = { x: e.clientX, y: e.clientY };
       markActive();
       if (animationFrameId.current === undefined) {
@@ -263,21 +278,9 @@ const WavePattern: React.FC<WavePatternProps> = ({
       }
     };
 
-    const onTouchMove = (e: TouchEvent) => {
-      if (e.touches.length > 0) {
-        mousePos.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-        markActive();
-        if (animationFrameId.current === undefined) {
-          animationFrameId.current = requestAnimationFrame(loop);
-        }
-      }
-    };
-
-    if (interactive) {
+    if (interactive && !isTouchDevice) {
       window.addEventListener("pointermove", onPointerMove, { passive: true });
       window.addEventListener("pointerleave", handlePointerLeave, { passive: true });
-      window.addEventListener("touchmove", onTouchMove, { passive: true });
-      window.addEventListener("touchstart", onTouchMove, { passive: true });
     }
 
     // Draw initial static frame immediately — no RAF needed
@@ -305,11 +308,9 @@ const WavePattern: React.FC<WavePatternProps> = ({
       if (resizeObserver) {
         resizeObserver.disconnect();
       }
-      if (interactive) {
+      if (interactive && !isTouchDevice) {
         window.removeEventListener("pointermove", onPointerMove);
         window.removeEventListener("pointerleave", handlePointerLeave);
-        window.removeEventListener("touchmove", onTouchMove);
-        window.removeEventListener("touchstart", onTouchMove);
       }
     };
   }, [
@@ -329,14 +330,16 @@ const WavePattern: React.FC<WavePatternProps> = ({
   return (
     <canvas
       ref={canvasRef}
-      className={cn("fixed inset-0 w-full h-full pointer-events-none z-0", className)}
+      className={cn("fixed pointer-events-none z-0", className)}
       style={{
-        width: "100%",
-        height: "100%",
+        position: "fixed",
         top: 0,
         left: 0,
-        right: 0,
-        bottom: 0,
+        width: "100vw",
+        height: "100lvh",
+        transform: "translate3d(0, 0, 0)",
+        WebkitTransform: "translate3d(0, 0, 0)",
+        willChange: "transform",
       }}
     />
   );
