@@ -100,7 +100,7 @@ const WavePattern: React.FC<WavePatternProps> = ({
       ctx.clearRect(0, 0, width, height);
       const isMobile = width < 640;
       const xStep = isMobile ? 16 : 12;
-      const currentSpacing = isMobile ? rowSpacing * 0.725 : rowSpacing;
+      const currentSpacing = isMobile ? rowSpacing * 0.76 : rowSpacing;
       const rows = Math.ceil(height / currentSpacing) + 2;
       ctx.lineWidth = lineWidth;
       ctx.strokeStyle = `rgba(${strokeColor}, ${opacity})`;
@@ -132,7 +132,7 @@ const WavePattern: React.FC<WavePatternProps> = ({
 
       const isMobile = width < 640;
       const xStep = isMobile ? 16 : 12;
-      const currentSpacing = isMobile ? rowSpacing * 0.725 : rowSpacing;
+      const currentSpacing = isMobile ? rowSpacing * 0.76 : rowSpacing;
       const currentAmplitude = isMobile ? waveAmplitude * 0.75 : waveAmplitude;
       const rows = Math.ceil(height / currentSpacing) + 2;
 
