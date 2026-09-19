@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useMemo, useCallback, memo } from "react";
+import { useEffect, useRef, useMemo, useCallback, memo, forwardRef } from "react";
 import * as React from "react";
 import Image from "next/image";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useMotionValue, useSpring } from "framer-motion";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 import { GooeyText } from "@/components/ui/gooey-text-morphing";
 import TrueFocus from "@/components/ui/true-focus";
 import { ArrowDown, Eye, Code2, Palette, Layout, Database, Server, Smartphone, Globe, Cpu, Layers, Monitor, PenTool, Terminal, Cloud, Shield } from "lucide-react";
 
-// Static floating icons configuration (moved outside for performance)
+// Static floating icons configuration - 100% exact original resting positions
 const FLOATING_ICONS_CONFIG = [
   { Icon: Globe, className: "top-[9%] left-[5%] md:top-[8%] md:left-[10%]" },
   { Icon: Smartphone, className: "top-[21%] right-[5%] md:top-[12%] md:left-[28%]" },
@@ -27,22 +32,23 @@ const FLOATING_ICONS_CONFIG = [
   { Icon: Shield, className: "bottom-[9%] right-[12%] md:bottom-[16%] md:right-[15%]" },
 ] as const;
 
-// Memoized Floating Icon Component - OPTIMIZED: Start visible immediately
+// Memoized Floating Icon Component
+// Outer div holds exact CSS resting position and receives GSAP scroll translation
+// Inner badge holds spring physics for interactive mouse/touch evasion
 const FloatingIcon = memo(
-  ({
-    mouseX,
-    mouseY,
-    Icon,
-    className,
-    index,
-  }: {
-    mouseX: React.MutableRefObject<number>;
-    mouseY: React.MutableRefObject<number>;
-    Icon: React.FC<React.SVGProps<SVGSVGElement>>;
-    className: string;
-    index: number;
-  }) => {
-    const ref = useRef<HTMLDivElement>(null);
+  forwardRef<
+    HTMLDivElement,
+    {
+      mouseX: React.MutableRefObject<number>;
+      mouseY: React.MutableRefObject<number>;
+      Icon: React.FC<React.SVGProps<SVGSVGElement>>;
+      className: string;
+      index: number;
+    }
+  >(({ mouseX, mouseY, Icon, className, index }, ref) => {
+    const rootRef = useRef<HTMLDivElement>(null);
+    const badgeRef = useRef<HTMLDivElement>(null);
+    const centerRef = useRef<{ x: number; y: number } | null>(null);
     const x = useMotionValue(0);
     const y = useMotionValue(0);
     const springX = useSpring(x, {
@@ -58,8 +64,29 @@ const FloatingIcon = memo(
       restSpeed: 0.2,
     });
 
+    // Cache resting badge center on mount and resize - ZERO DOM reads during animation!
     useEffect(() => {
-      let rafId: number;
+      const updateCenter = () => {
+        const el = badgeRef.current || rootRef.current;
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          centerRef.current = {
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height / 2,
+          };
+        }
+      };
+
+      const timer = setTimeout(updateCenter, 120);
+      window.addEventListener("resize", updateCenter, { passive: true });
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener("resize", updateCenter);
+      };
+    }, []);
+
+    useEffect(() => {
+      let rafId: number = 0;
       let lastFrameTime = 0;
       const isTouchDevice =
         "ontouchstart" in window || navigator.maxTouchPoints > 0;
@@ -69,28 +96,38 @@ const FloatingIcon = memo(
       const frameInterval = 1000 / targetFPS;
 
       const updatePosition = () => {
-        if (ref.current) {
-          const rect = ref.current.getBoundingClientRect();
-          const centerX = rect.left + rect.width / 2;
-          const centerY = rect.top + rect.height / 2;
-          const distanceSq =
-            Math.pow(mouseX.current - centerX, 2) +
-            Math.pow(mouseY.current - centerY, 2);
-          const maxDistanceSq = maxDistance * maxDistance;
+        // Stop evasion immediately during page scroll to guarantee 60fps
+        if (typeof window !== "undefined" && window.scrollY > 15) {
+          if (x.get() !== 0) x.set(0);
+          if (y.get() !== 0) y.set(0);
+          return;
+        }
 
-          if (distanceSq < maxDistanceSq) {
-            const distance = Math.sqrt(distanceSq);
-            const angle = Math.atan2(
-              mouseY.current - centerY,
-              mouseX.current - centerX
-            );
-            const force = (1 - distance / maxDistance) * forceMultiplier;
-            x.set(-Math.cos(angle) * force);
-            y.set(-Math.sin(angle) * force);
-          } else {
-            x.set(0);
-            y.set(0);
-          }
+        // Mouse idle or offscreen
+        if (mouseX.current < 0 || mouseY.current < 0) {
+          if (x.get() !== 0) x.set(0);
+          if (y.get() !== 0) y.set(0);
+          return;
+        }
+
+        const center = centerRef.current;
+        if (!center) return;
+
+        // Pure arithmetic - ZERO DOM layout queries!
+        const dx = mouseX.current - center.x;
+        const dy = mouseY.current - center.y;
+        const distanceSq = dx * dx + dy * dy;
+        const maxDistanceSq = maxDistance * maxDistance;
+
+        if (distanceSq < maxDistanceSq) {
+          const distance = Math.sqrt(distanceSq);
+          const angle = Math.atan2(dy, dx);
+          const force = (1 - distance / maxDistance) * forceMultiplier;
+          x.set(-Math.cos(angle) * force);
+          y.set(-Math.sin(angle) * force);
+        } else {
+          if (x.get() !== 0) x.set(0);
+          if (y.get() !== 0) y.set(0);
         }
       };
 
@@ -115,7 +152,9 @@ const FloatingIcon = memo(
         setTimeout(() => {
           mouseX.current = -1000;
           mouseY.current = -1000;
-        }, 100);
+          if (x.get() !== 0) x.set(0);
+          if (y.get() !== 0) y.set(0);
+        }, 80);
       };
 
       if (isTouchDevice) {
@@ -143,45 +182,61 @@ const FloatingIcon = memo(
     }, [x, y, mouseX, mouseY]);
 
     return (
-      <motion.div
-        ref={ref}
-        style={{ x: springX, y: springY, willChange: "transform" }}
-        initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{
-          delay: 0,
-          duration: 0.4,
-          type: "spring",
-          stiffness: 150,
-          damping: 15,
+      <div
+        ref={(el) => {
+          rootRef.current = el;
+          if (typeof ref === "function") {
+            ref(el);
+          } else if (ref) {
+            (ref as React.MutableRefObject<HTMLDivElement | null>).current = el;
+          }
         }}
         className={`absolute ${className}`}
+        style={{
+          willChange: "transform, opacity",
+          transform: "translateZ(0)",
+          WebkitBackfaceVisibility: "hidden",
+          backfaceVisibility: "hidden",
+        }}
       >
         <motion.div
-          className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] backdrop-blur-md border border-border/10"
-          style={{
-            boxShadow:
-              "0 20px 50px rgba(0, 0, 0, 0.6), 0 10px 25px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
-            willChange: "transform",
-          }}
-          animate={{
-            y: [0, -8, 0],
-          }}
-          transition={{
-            duration: 3 + Math.random() * 2,
-            repeat: Infinity,
-            repeatType: "mirror",
-            ease: "easeInOut",
-          }}
+          style={{ x: springX, y: springY, willChange: "transform" }}
+          className="w-fit h-fit"
         >
-          <Icon
-            className="w-5 h-5 md:w-8 md:h-8"
-            style={{ filter: "drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4))" }}
-          />
+          <motion.div
+            ref={badgeRef}
+            data-floating-badge
+            className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10"
+            style={{
+              boxShadow:
+                "0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
+              willChange: "transform",
+            }}
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              y: [0, -8, 0],
+            }}
+            transition={{
+              opacity: { delay: 0, duration: 0.4 },
+              scale: { delay: 0, duration: 0.4, type: "spring", stiffness: 150, damping: 15 },
+              y: {
+                duration: 3 + (index % 3) * 0.8,
+                repeat: Infinity,
+                repeatType: "mirror",
+                ease: "easeInOut",
+              },
+            }}
+          >
+            <Icon
+              className="w-5 h-5 md:w-8 md:h-8"
+            />
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     );
-  }
+  })
 );
 FloatingIcon.displayName = "FloatingIcon";
 
@@ -193,14 +248,18 @@ const Hero = () => {
   const subheadlineRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const decorStarsRef = useRef<HTMLDivElement>(null);
-  const mouseX = useRef(0);
-  const mouseY = useRef(0);
+
+  const floatingIconsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const mouseX = useRef(-1000);
+  const mouseY = useRef(-1000);
 
   // OPTIMIZED: Faster animations, elements hidden until animation starts
   useEffect(() => {
     if (!containerRef.current) return;
 
-    const ctx = gsap.context(() => {
+    let ctx: import("gsap").gsap.Context | undefined;
+
+    ctx = gsap.context(() => {
       // Decorative stars - faster animation
       if (decorStarsRef.current) {
         gsap.to(decorStarsRef.current, {
@@ -222,50 +281,39 @@ const Hero = () => {
       // Timeline with faster sequences
       const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
 
-      // Badge - start immediately
-      tl.fromTo(
-        badgeRef.current,
-        { opacity: 0, y: -15, scale: 0.9 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.4 },
-        0
-      );
-
-      // Logo - start almost immediately after
+      // Faster sequence: Logo -> Title -> Subtitle -> CTA
       tl.fromTo(
         logoRef.current,
         { opacity: 0, y: -15, scale: 0.9 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.4 },
-        0.1
+        { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power1.out" },
+        0.05
       );
 
-      // Title - minimal delay
       tl.fromTo(
         titleRef.current,
         { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.4 },
-        0.2
+        { opacity: 1, y: 0, duration: 0.45, ease: "power1.out" },
+        0.15
       );
 
-      // Subheadline - reduced delay
       tl.fromTo(
         subheadlineRef.current,
         { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.4 },
-        0.3
+        { opacity: 1, y: 0, duration: 0.4, ease: "power1.out" },
+        0.25
       );
 
-      // CTA container - reduced delay
       tl.fromTo(
         ctaRef.current,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.3 },
-        0.4
+        { opacity: 0, y: 15 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power1.out" },
+        0.35
       );
 
-      // CTA buttons - faster stagger
+      // Trusted badge animation
       tl.fromTo(
-        ctaRef.current?.children || [],
-        { opacity: 0, y: 10, scale: 0.95 },
+        badgeRef.current,
+        { opacity: 0, y: 15, scale: 0.9 },
         {
           opacity: 1,
           y: 0,
@@ -276,6 +324,81 @@ const Hero = () => {
         },
         0.45
       );
+
+      // Scroll-driven floating icons falling into About box
+      // Hardware-accelerated with force3D for ultra-smooth 60fps on all devices
+      const activeIconEls = floatingIconsRef.current.filter(Boolean) as HTMLDivElement[];
+      if (activeIconEls.length > 0 && containerRef.current) {
+        const isMobile = window.innerWidth < 768;
+        const tlScroll = gsap.timeline({
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top top",
+            end: isMobile ? "+=520px" : "+=650px",
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        activeIconEls.forEach((el, index) => {
+          // Clean lane spread across center so they don't congest into a clump
+          const laneOffset = isMobile
+            ? ((index % 5) - 2) * 22
+            : ((index % 7) - 3) * 38;
+          const depthOffset = isMobile
+            ? Math.floor(index / 4) * 20
+            : Math.floor(index / 5) * 28;
+
+          // All 14 icons dive down into the About box
+          tlScroll.to(
+            el,
+            {
+              x: () => {
+                if (!containerRef.current || !el) return 0;
+                const containerRect = containerRef.current.getBoundingClientRect();
+                const badge = (el.querySelector("[data-floating-badge]") as HTMLElement) || el;
+                const badgeRect = badge.getBoundingClientRect();
+                const currentX = (gsap.getProperty(el, "x") as number) || 0;
+                // Natural untransformed center of the visual badge
+                const restingBadgeCenterX = badgeRect.left - containerRect.left - currentX + badgeRect.width / 2;
+                const targetX = containerRect.width * 0.5 + laneOffset;
+                return targetX - restingBadgeCenterX;
+              },
+              y: () => {
+                if (!containerRef.current || !el) return 0;
+                const containerRect = containerRef.current.getBoundingClientRect();
+                const badge = (el.querySelector("[data-floating-badge]") as HTMLElement) || el;
+                const badgeRect = badge.getBoundingClientRect();
+                const currentY = (gsap.getProperty(el, "y") as number) || 0;
+                // Natural untransformed center of the visual badge
+                const restingBadgeCenterY = badgeRect.top - containerRect.top - currentY + badgeRect.height / 2;
+                // Plunges into the About box mouth
+                const targetY = containerRect.height + (isMobile ? 100 : 160) + depthOffset;
+                return targetY - restingBadgeCenterY;
+              },
+              scale: isMobile ? 0.75 : 0.82,
+              ease: "power1.inOut",
+              force3D: true, // Hardware GPU compositor layer
+              duration: 1,
+            },
+            0
+          );
+
+          // ALL icons stay visible until entering the box, then smoothly disappear inside
+          tlScroll.to(
+            el,
+            {
+              opacity: 0,
+              ease: "power2.in",
+              force3D: true,
+              duration: 0.35,
+            },
+            0.65 // Disappear only after entering inside the box
+          );
+        });
+      }
+
+      ScrollTrigger.refresh();
     }, containerRef);
 
     return () => {
@@ -424,20 +547,27 @@ const Hero = () => {
       onPointerMoveCapture={handlePointerMove}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      className="relative w-full min-h-[100dvh] flex items-center justify-center overflow-visible"
+      className="relative z-0 w-full min-h-[100dvh] flex items-center justify-center overflow-visible"
       style={{ touchAction: "manipulation", contentVisibility: "visible", contain: "none" }}
     >
-      {/* Background decorative elements */}
+      {/* Background ambient glow - unclipped so it spreads seamlessly under into about section */}
       <div className="absolute inset-0 z-0 overflow-visible pointer-events-none">
-        {/* Ambient bottom-right glow spreading smoothly under into subsequent sections without crop */}
         <div
           className="absolute -bottom-48 -right-24 sm:-bottom-72 sm:-right-36 w-[550px] h-[550px] sm:w-[850px] sm:h-[850px] bg-accent/6 rounded-full blur-[100px] pointer-events-none -z-10"
         />
+      </div>
 
-        {/* Floating Icons */}
+      {/* Floating Icons - converges to center and moves behind About box on scroll */}
+      <div
+        className="absolute inset-0 z-0 overflow-visible pointer-events-none"
+        style={{ willChange: "transform" }}
+      >
         {FLOATING_ICONS_CONFIG.map((item, index) => (
           <FloatingIcon
             key={index}
+            ref={(el) => {
+              floatingIconsRef.current[index] = el;
+            }}
             mouseX={mouseX}
             mouseY={mouseY}
             Icon={item.Icon}

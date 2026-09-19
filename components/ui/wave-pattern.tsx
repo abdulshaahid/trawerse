@@ -62,10 +62,28 @@ const WavePattern: React.FC<WavePatternProps> = ({
     let cssWidth = 0;
     let cssHeight = 0;
 
+    let lastWidth = 0;
+    let lastHeight = 0;
+
     const setCanvasSize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cssWidth = canvas.clientWidth || window.innerWidth;
-      cssHeight = canvas.clientHeight || window.innerHeight;
+      const newWidth = canvas.clientWidth || window.innerWidth;
+      const isTouch = typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
+      let newHeight = canvas.clientHeight || window.innerHeight;
+      if (isTouch) {
+        newHeight = Math.max(newHeight, window.innerHeight);
+      }
+
+      // Ignore minor vertical height fluctuations caused by mobile address bars collapsing/expanding
+      if (lastWidth === newWidth && Math.abs(newHeight - lastHeight) < 140) {
+        return;
+      }
+
+      cssWidth = newWidth;
+      cssHeight = newHeight;
+      lastWidth = newWidth;
+      lastHeight = newHeight;
+
       canvas.width = Math.round(cssWidth * dpr);
       canvas.height = Math.round(cssHeight * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -162,7 +180,8 @@ const WavePattern: React.FC<WavePatternProps> = ({
               if (distSq < maxDistanceSq) {
                 const dist = Math.sqrt(distSq);
                 const force = Math.cos((dist / maxDistance) * (Math.PI / 2));
-                const pushY = (dy / (dist || 1)) * force * 24;
+                const pushMultiplier = isMobile ? 0 : 24;
+                const pushY = (dy / (dist || 1)) * force * pushMultiplier;
                 y += pushY;
               }
             }
@@ -204,7 +223,8 @@ const WavePattern: React.FC<WavePatternProps> = ({
               if (distSq < maxDistanceSq) {
                 const dist = Math.sqrt(distSq);
                 const force = Math.cos((dist / maxDistance) * (Math.PI / 2));
-                const pushY = (dy / (dist || 1)) * force * 24;
+                const pushMultiplier = isMobile ? 0 : 24;
+                const pushY = (dy / (dist || 1)) * force * pushMultiplier;
                 y += pushY;
               }
             }
@@ -311,10 +331,12 @@ const WavePattern: React.FC<WavePatternProps> = ({
       ref={canvasRef}
       className={cn("fixed inset-0 w-full h-full pointer-events-none z-0", className)}
       style={{
-        width: "100vw",
-        height: "100vh",
+        width: "100%",
+        height: "100%",
         top: 0,
         left: 0,
+        right: 0,
+        bottom: 0,
       }}
     />
   );

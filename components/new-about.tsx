@@ -10,25 +10,26 @@ import {
 } from "framer-motion";
 import CurvedLoop from "@/components/ui/CurvedLoop";
 
-// Memoized animation variants with constant initial values to avoid SSR mismatch
+// Responsive animation variants without excessive vertical displacement or lag
 const containerVariants = {
   hidden: {
-    y: 300,
-    scale: 0.9,
+    y: 35,
+    opacity: 0,
+    scale: 0.98,
   },
   visible: {
     y: 0,
+    opacity: 1,
     scale: 1,
   },
 };
 
 const curvedLoopVariants = {
   hidden: {
-    y: 200,
+    y: 20,
     opacity: 0,
-    scale: 0.85,
   },
-  visible: { y: 0, opacity: 1, scale: 1 },
+  visible: { y: 0, opacity: 1 },
 };
 
 const NewAbout = () => {
@@ -62,7 +63,7 @@ const NewAbout = () => {
     <section
       id="about"
       ref={sectionRef}
-      className="relative min-h-screen flex items-center justify-center pt-20 pb-32 sm:pb-36 md:py-32 overflow-visible"
+      className="relative z-10 min-h-screen flex items-center justify-center pt-8 pb-24 sm:pt-16 sm:pb-32 overflow-visible"
     >
       {/* Gradient background effects */}
       <div className="absolute inset-0 -z-10">
@@ -80,22 +81,20 @@ const NewAbout = () => {
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.05 }}
+        viewport={{ once: true, amount: 0.01 }}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           {/* Glassmorphism Container */}
           <motion.div
-            className="max-w-7xl mx-auto"
+            className="max-w-7xl mx-auto relative z-10"
             variants={containerVariants}
             transition={{ 
-              duration: 0.8,
-              type: "spring",
-              stiffness: 80,
-              damping: 20
+              duration: 0.5,
+              ease: [0.22, 1, 0.36, 1],
             }}
             style={{ willChange: 'transform, opacity' }}
           >
-            <div className="relative backdrop-blur-2xl bg-gradient-to-b from-black/95 via-black/85 via-70% to-transparent rounded-3xl md:rounded-[2.5rem] px-4 py-12 sm:px-10 sm:py-18 md:px-8 md:py-20 lg:px-10 lg:py-20 xl:px-10 xl:py-20 shadow-2xl shadow-black/50">
+            <div className="relative z-10 backdrop-blur-2xl bg-gradient-to-b from-black/95 via-black/85 via-70% to-transparent rounded-3xl md:rounded-[2.5rem] px-4 py-12 sm:px-10 sm:py-18 md:px-8 md:py-20 lg:px-10 lg:py-20 xl:px-10 xl:py-20 shadow-2xl shadow-black/50">
               {/* Multiple glass layers for depth */}
               <div className="absolute inset-0 rounded-3xl md:rounded-[2.5rem] bg-gradient-to-b from-accent/10 via-accent/5 via-70% to-transparent pointer-events-none" />
               <div className="absolute inset-0 rounded-3xl md:rounded-[2.5rem] bg-[radial-gradient(circle_at_top,rgba(74,222,128,0.12),transparent_60%)] pointer-events-none" />
