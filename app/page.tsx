@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { motion, useMotionValue } from "framer-motion";
-import { DotPattern } from "@/components/ui/dot-pattern";
+import { WavePattern } from "@/components/ui/wave-pattern";
 import NewAbout from "@/components/new-about";
 import ServicesSection from "@/components/services-section";
 import { WhyChooseTrawerse } from "@/components/why-choose-trawerse";
@@ -17,10 +17,6 @@ import FloatingContact from "@/components/floating-contact";
 const MarqueeDemo = dynamic(() => import("@/components/ui/marquee-demo"), {
   ssr: false,
   loading: () => <div className="h-32" />,
-});
-const ScrollVelocity = dynamic(() => import("@/components/ui/scroll-velocity"), {
-  ssr: false,
-  loading: () => <div className="h-24" />,
 });
 const Testimonials = dynamic(() => import("@/components/testimonials"), {
   ssr: false,
@@ -133,12 +129,15 @@ export default function Home() {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Universal Dot Pattern Background - spans all sections */}
-      <DotPattern
-        dotSize={0.9}
-        dotSpacing={18}
+      {/* Universal Interactive Wave Pattern Background - spans all sections */}
+      <WavePattern
+        strokeColor="220, 220, 220"
+        waveAmplitude={9}
+        waveLength={85}
+        rowSpacing={16}
+        lineWidth={1}
         interactive={true}
-        color="180, 180, 180"
+        opacity={0.07}
       />
 
       {/* Universal Ambient cursor light - spans all sections (desktop only) */}
@@ -211,15 +210,7 @@ export default function Home() {
                   contentVisibility: "auto",
                 }}
               >
-                <ScrollVelocity
-                  texts={["#WECODEFORFUN", "#WECODEFORFUN"]}
-                  velocity={100}
-                  className="velocity-text"
-                  damping={50}
-                  stiffness={400}
-                  numCopies={10}
-                  velocityMapping={{ input: [0, 1000], output: [0, 10] }}
-                />
+             
               </div>
 
               {/* Why Choose Trawerse Section */}
