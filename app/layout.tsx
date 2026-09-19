@@ -113,7 +113,7 @@ export default function RootLayout({
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
       </head>
-      <body className={`${bricolageGrotesque.className} font-sans antialiased`}>
+      <body className={`${bricolageGrotesque.className} font-sans antialiased`} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

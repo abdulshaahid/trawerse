@@ -202,17 +202,22 @@ const Hero = () => {
 
     const ctx = gsap.context(() => {
       // Decorative stars - faster animation
-      gsap.to(decorStarsRef.current, {
-        opacity: 1,
-        duration: 0.3,
-        ease: "power1.out",
-      });
-      gsap.from(decorStarsRef.current?.children || [], {
-        scale: 0,
-        duration: 0.3,
-        stagger: 0.05,
-        ease: "back.out(1.4)",
-      });
+      if (decorStarsRef.current) {
+        gsap.to(decorStarsRef.current, {
+          opacity: 1,
+          duration: 0.3,
+          ease: "power1.out",
+        });
+        const children = decorStarsRef.current.children;
+        if (children.length > 0) {
+          gsap.from(children, {
+            scale: 0,
+            duration: 0.3,
+            stagger: 0.05,
+            ease: "back.out(1.4)",
+          });
+        }
+      }
 
       // Timeline with faster sequences
       const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
@@ -405,6 +410,7 @@ const Hero = () => {
 
   return (
     <section
+      id="hero"
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -418,13 +424,15 @@ const Hero = () => {
       onPointerMoveCapture={handlePointerMove}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      className="relative w-full h-full flex items-center justify-center overflow-hidden"
-      style={{ touchAction: "manipulation" }}
+      className="relative w-full min-h-[100dvh] flex items-center justify-center overflow-visible"
+      style={{ touchAction: "manipulation", contentVisibility: "visible", contain: "none" }}
     >
       {/* Background decorative elements */}
-      <div className="absolute inset-0 z-0">
-        {/* Subtle gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-accent/5 -z-10" />
+      <div className="absolute inset-0 z-0 overflow-visible pointer-events-none">
+        {/* Ambient bottom-right glow spreading smoothly under into subsequent sections without crop */}
+        <div
+          className="absolute -bottom-48 -right-24 sm:-bottom-72 sm:-right-36 w-[550px] h-[550px] sm:w-[850px] sm:h-[850px] bg-accent/6 rounded-full blur-[100px] pointer-events-none -z-10"
+        />
 
         {/* Floating Icons */}
         {FLOATING_ICONS_CONFIG.map((item, index) => (
@@ -514,6 +522,7 @@ const Hero = () => {
                   width={200}
                   height={60}
                   className="h-10 sm:h-12 md:h-14 lg:h-16 xl:h-20 w-auto mx-auto lg:mx-0"
+                  style={{ width: "auto" }}
                   priority
                 />
               </div>

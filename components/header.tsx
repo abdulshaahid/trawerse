@@ -116,6 +116,7 @@ const Header = () => {
                   width={28}
                   height={28}
                   className="w-7 h-7"
+                  priority
                 />
               </Link>
             }

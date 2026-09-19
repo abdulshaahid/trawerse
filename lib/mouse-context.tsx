@@ -117,9 +117,20 @@ export function useMousePosition(id: string) {
   }
   
   const [position, setPosition] = useState(context.mousePosition);
+  const isMountedRef = useRef(false);
   
   useEffect(() => {
-    return context.subscribe(id, setPosition);
+    isMountedRef.current = true;
+    const handleUpdate = (pos: MousePosition) => {
+      if (isMountedRef.current) {
+        setPosition(pos);
+      }
+    };
+    const unsubscribe = context.subscribe(id, handleUpdate);
+    return () => {
+      isMountedRef.current = false;
+      unsubscribe();
+    };
   }, [context, id]);
   
   return { position, isTouch: context.isTouch };

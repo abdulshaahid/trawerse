@@ -80,6 +80,11 @@ export function ExpandableTabs({
         width: "fit-content",
         maxWidth: "100%",
       }}
+      initial={{
+        paddingLeft: isExpanded ? "1.5rem" : "0.25rem",
+        paddingRight: isExpanded ? "0.25rem" : "0.25rem",
+        gap: isExpanded ? "1rem" : "0.5rem",
+      }}
       animate={{
         paddingLeft: isExpanded ? "1.5rem" : "0.25rem",
         paddingRight: isExpanded ? "0.25rem" : "0.25rem",
@@ -114,6 +119,13 @@ export function ExpandableTabs({
                 ? "text-white bg-white/0 backdrop-blur-sm shadow-md"
                 : "text-gray-300 hover:text-white hover:bg-white/15"
             )}
+            initial={{
+              gap: isSelected ? ".5rem" : 0,
+              paddingLeft: isSelected ? "1rem" : ".5rem",
+              paddingRight: isSelected ? "1rem" : ".5rem",
+              paddingTop: ".5rem",
+              paddingBottom: ".5rem",
+            }}
             animate={{
               gap: isSelected ? ".5rem" : 0,
               paddingLeft: isSelected ? "1rem" : ".5rem",

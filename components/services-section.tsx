@@ -60,7 +60,7 @@ const Service = memo(({
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
-  const { position: mousePos, isTouch } = useMousePosition('service-card');
+  const { position: mousePos, isTouch } = useMousePosition(`service-card-${name}`);
   
   // Memoized device detection
   const isMobile = useMemo(() => 

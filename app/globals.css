@@ -415,6 +415,12 @@ body {
     contain-intrinsic-size: auto 500px;
   }
 
+  /* Hero section must allow ambient glow to spread seamlessly into subsequent sections */
+  #hero {
+    content-visibility: visible;
+    contain: none;
+  }
+
   /* Font rendering optimization */
   body {
     -webkit-font-smoothing: antialiased;

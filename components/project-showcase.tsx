@@ -285,8 +285,6 @@ const projects: Project[] = [
 
 const MinimalProjectCard = memo(
   ({ project, onClick }: { project: Project; onClick: () => void }) => {
-    const [imageLoaded, setImageLoaded] = useState(false);
-
     const timeText = useMemo(() => {
       const now = new Date();
       const h = now.getHours();
@@ -496,6 +494,22 @@ function ProjectModal({
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const isMountedRef = useRef(false);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
+  const handleImageLoad = useCallback(() => {
+    setTimeout(() => {
+      if (isMountedRef.current) {
+        setImageLoaded(true);
+      }
+    }, 0);
+  }, []);
 
   const timeText = useMemo(() => {
     const now = new Date();
@@ -654,7 +668,7 @@ function ProjectModal({
                             ? "eager"
                             : "lazy"
                         }
-                        onLoad={() => setImageLoaded(true)}
+                        onLoad={handleImageLoad}
                       />
 
                       {/* Shine effect on hover */}

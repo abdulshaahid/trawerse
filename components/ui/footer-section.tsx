@@ -71,7 +71,8 @@ const Footer = memo(function Footer() {
             alt="Trawerse Logo"
             width={120}
             height={24}
-            className=" h-6 w-auto"
+            className="h-6 w-auto"
+            style={{ width: "auto" }}
           />
           <p className="text-muted-foreground  text-sm md:mt-0 text-center xl:text-left">
             © {new Date().getFullYear()} Trawerse. All rights reserved.
@@ -87,6 +88,7 @@ const Footer = memo(function Footer() {
               width={120}
               height={32}
               className="h-8 w-auto ml-1"
+              style={{ width: "auto" }}
             />
           </div>
         </AnimatedContainer>

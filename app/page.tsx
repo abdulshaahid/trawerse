@@ -10,7 +10,6 @@ import { WhyChooseTrawerse } from "@/components/why-choose-trawerse";
 import ProjectShowcase from "@/components/project-showcase";
 import Header from "@/components/header";
 import Hero from "@/components/hero";
-import SlideInSection from "@/components/slide-in-section";
 import FloatingContact from "@/components/floating-contact";
 
 // Lazy load heavy components below the fold with optimized loading strategies
@@ -83,6 +82,33 @@ export default function Home() {
 
     return () => {
       if (ctx) ctx.revert();
+    };
+  }, []);
+
+  // Handle smooth scroll navigation when custom event is dispatched
+  useEffect(() => {
+    const handleNavigate = (e: Event) => {
+      const customEvent = e as CustomEvent<{ sectionId: string }>;
+      const sectionId = customEvent.detail?.sectionId;
+      if (!sectionId) return;
+
+      if (sectionId === "home" || sectionId === "hero") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const el = document.getElementById(sectionId);
+      if (el) {
+        const header = document.querySelector("header") as HTMLElement | null;
+        const headerOffset = (header?.offsetHeight ?? 84) + 8;
+        const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    };
+
+    window.addEventListener("navigateToSection", handleNavigate as EventListener);
+    return () => {
+      window.removeEventListener("navigateToSection", handleNavigate as EventListener);
     };
   }, []);
 
@@ -160,109 +186,95 @@ export default function Home() {
       <Header />
       <FloatingContact />
       <main className="relative z-10">
-        <SlideInSection
-          heroContent={<Hero />}
-          restContent={
-            <>
-              {/* New About Section */}
-              <NewAbout />
+        {/* Hero Section */}
+        <Hero />
 
-              {/* Services Section */}
-              <div
-                style={{
-                  position: "relative",
-                  contentVisibility: "auto",
-                  containIntrinsicSize: "800px 600px",
-                  contain: "layout paint style",
-                }}
-              >
-                <ServicesSection />
-              </div>
+        {/* New About Section */}
+        <NewAbout />
 
-              {/* Logos Section */}
-              <div
-                style={{
-                  position: "relative",
-                  contentVisibility: "auto",
-                  containIntrinsicSize: "160px 200px",
-                  contain: "layout paint style",
-                }}
-              >
-                <MarqueeDemo />
-              </div>
+        {/* Services Section */}
+        <div
+          style={{
+            position: "relative",
+            contentVisibility: "auto",
+            containIntrinsicSize: "800px 600px",
+            contain: "layout paint style",
+          }}
+        >
+          <ServicesSection />
+        </div>
 
-              {/* Project Showcase Section */}
-              <div
-                style={{
-                  position: "relative",
-                  contentVisibility: "auto",
-                  containIntrinsicSize: "1200px 800px",
-                  contain: "layout paint style",
-                }}
-              >
-                <ProjectShowcase />
-              </div>
+        {/* Logos Section */}
+        <div
+          style={{
+            position: "relative",
+            contentVisibility: "auto",
+            containIntrinsicSize: "160px 200px",
+            contain: "layout paint style",
+          }}
+        >
+          <MarqueeDemo />
+        </div>
 
-              {/* Scroll Velocity Section */}
-              <div
-                style={{
-                  position: "relative",
-                  contentVisibility: "auto",
-                }}
-              >
-             
-              </div>
+        {/* Project Showcase Section */}
+        <div
+          style={{
+            position: "relative",
+            contentVisibility: "auto",
+            containIntrinsicSize: "1200px 800px",
+            contain: "layout paint style",
+          }}
+        >
+          <ProjectShowcase />
+        </div>
 
-              {/* Why Choose Trawerse Section */}
-              <div
-                style={{
-                  position: "relative",
-                  contentVisibility: "auto",
-                  containIntrinsicSize: "800px 600px",
-                  contain: "layout paint style",
-                }}
-              >
-                <WhyChooseTrawerse />
-              </div>
+        {/* Why Choose Trawerse Section */}
+        <div
+          style={{
+            position: "relative",
+            contentVisibility: "auto",
+            containIntrinsicSize: "800px 600px",
+            contain: "layout paint style",
+          }}
+        >
+          <WhyChooseTrawerse />
+        </div>
 
-              {/* Testimonials Section */}
-              <div
-                style={{
-                  position: "relative",
-                  contentVisibility: "auto",
-                  containIntrinsicSize: "700px 600px",
-                  contain: "layout paint style",
-                }}
-              >
-                <Testimonials />
-              </div>
+        {/* Testimonials Section */}
+        <div
+          style={{
+            position: "relative",
+            contentVisibility: "auto",
+            containIntrinsicSize: "700px 600px",
+            contain: "layout paint style",
+          }}
+        >
+          <Testimonials />
+        </div>
 
-              {/* Contact Section */}
-              <div
-                style={{
-                  position: "relative",
-                  contentVisibility: "auto",
-                  containIntrinsicSize: "900px 600px",
-                  contain: "layout paint style",
-                }}
-              >
-                <ContactSection />
-              </div>
+        {/* Contact Section */}
+        <div
+          style={{
+            position: "relative",
+            contentVisibility: "auto",
+            containIntrinsicSize: "900px 600px",
+            contain: "layout paint style",
+          }}
+        >
+          <ContactSection />
+        </div>
 
-              {/* Footer Section */}
-              <div
-                style={{
-                  position: "relative",
-                  contentVisibility: "auto",
-                  containIntrinsicSize: "400px 600px",
-                  contain: "layout paint style",
-                }}
-              >
-                <Footer />
-              </div>
-            </>
-          }
-        />
+        {/* Footer Section */}
+        <div
+          style={{
+            position: "relative",
+            contentVisibility: "auto",
+            containIntrinsicSize: "400px 600px",
+            contain: "layout paint style",
+          }}
+        >
+          <Footer />
+        </div>
       </main>
     </div>
   );
