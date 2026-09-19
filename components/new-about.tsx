@@ -10,12 +10,12 @@ import {
 } from "framer-motion";
 import CurvedLoop from "@/components/ui/CurvedLoop";
 
-// Responsive animation variants without excessive vertical displacement or lag
+// Rise-up reveal animation variants for the glassmorphism About container
 const containerVariants = {
   hidden: {
-    y: 35,
+    y: 180,
     opacity: 0,
-    scale: 0.98,
+    scale: 0.93,
   },
   visible: {
     y: 0,
@@ -26,10 +26,15 @@ const containerVariants = {
 
 const curvedLoopVariants = {
   hidden: {
-    y: 20,
+    y: 120,
     opacity: 0,
+    scale: 0.9,
   },
-  visible: { y: 0, opacity: 1 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    scale: 1,
+  },
 };
 
 const NewAbout = () => {
@@ -81,7 +86,7 @@ const NewAbout = () => {
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.01 }}
+        viewport={{ once: true, amount: 0.05 }}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           {/* Glassmorphism Container */}
@@ -89,8 +94,8 @@ const NewAbout = () => {
             className="max-w-7xl mx-auto relative z-10"
             variants={containerVariants}
             transition={{ 
-              duration: 0.5,
-              ease: [0.22, 1, 0.36, 1],
+              duration: 0.85,
+              ease: [0.16, 1, 0.3, 1],
             }}
             style={{ willChange: 'transform, opacity' }}
           >
@@ -230,11 +235,9 @@ const NewAbout = () => {
           className="absolute bottom-20 sm:bottom-24 md:bottom-20 lg:bottom-14 left-0 right-0 w-full px-0 overflow-visible origin-center"
           variants={curvedLoopVariants}
           transition={{ 
-            duration: 0.8,
-            delay: 0.15,
-            type: "spring",
-            stiffness: 80,
-            damping: 20
+            duration: 0.85,
+            delay: 0.1,
+            ease: [0.16, 1, 0.3, 1],
           }}
           style={{ willChange: 'transform, opacity' }}
         >
