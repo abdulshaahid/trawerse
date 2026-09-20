@@ -334,7 +334,7 @@ const SlideInSection = ({ heroContent, restContent, className }: SlideInSectionP
     <>
       {/* Hero section - slides out with animation when going back */}
       <div
-        className="fixed top-0 left-0 overflow-hidden h-[100dvh]"
+        className="fixed top-0 left-0 overflow-hidden h-[100svh]"
         style={{
           width: '100vw',
           overscrollBehavior: 'none',
@@ -366,7 +366,7 @@ const SlideInSection = ({ heroContent, restContent, className }: SlideInSectionP
       {/* New page section - appears instantly, no slide-in animation */}
       <div
         ref={newPageRef}
-        className={`${transitionComplete ? 'relative' : 'fixed'} ${transitionComplete ? '' : 'top-0 left-0'} min-h-screen ${className || ''}`}
+        className={`${transitionComplete ? 'relative' : 'fixed'} ${transitionComplete ? '' : 'top-0 left-0'} min-h-[100svh] ${className || ''}`}
         style={{
           width: transitionComplete ? '100%' : '100vw',
           opacity: scrolled ? 1 : 0,

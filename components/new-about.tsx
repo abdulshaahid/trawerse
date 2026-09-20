@@ -68,7 +68,7 @@ const NewAbout = () => {
     <section
       id="about"
       ref={sectionRef}
-      className="relative z-10 min-h-screen flex items-center justify-center pt-8 pb-24 sm:pt-16 sm:pb-32 overflow-visible"
+      className="relative z-10 min-h-[100svh] flex items-center justify-center pt-8 pb-24 sm:pt-16 sm:pb-32 overflow-visible"
     >
       {/* Gradient background effects (desktop only for locked 60fps mobile scroll) */}
       <div className="hidden md:block absolute inset-0 -z-10">

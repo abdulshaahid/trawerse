@@ -33,10 +33,11 @@ const Crosshair = ({ className }: { className?: string }) => (
 // Reusable animated logo cell
 const LogoCell = ({ logo }: { logo: typeof logos[0] }) => (
   <motion.div 
-    className="border-b-2 border-r-2 border-dashed border-[#1a1a1a] aspect-square relative hover:bg-white/5 transition-colors group"
+    className="border-b-2 border-r-2 border-dashed border-[#1a1a1a] relative hover:bg-white/5 transition-colors group overflow-hidden"
     variants={{ hidden: { opacity: 0, scale: 0.95 }, visible: { opacity: 1, scale: 1 } }}
   >
-    {/* Use absolute positioning to prevent iOS flexbox blowout with aspect-square */}
+    {/* Bulletproof aspect square hack for iOS Safari */}
+    <div className="w-full pt-[100%]" />
     <div className="absolute inset-4 sm:inset-6 lg:inset-10 grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
       <Image src={logo.src} alt={logo.alt} fill className="object-contain drop-shadow-sm" />
     </div>

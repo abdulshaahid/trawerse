@@ -461,7 +461,7 @@ const Hero = () => {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative z-0 w-full min-h-[100dvh] flex items-center justify-center overflow-visible"
+      className="relative z-0 w-full min-h-[100svh] flex items-center justify-center overflow-visible"
       style={{ touchAction: "pan-y", contentVisibility: "visible", contain: "none" }}
     >
       {/* Background ambient glow - unclipped so it spreads seamlessly under into about section */}
