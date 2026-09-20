@@ -173,27 +173,8 @@ export default function Home() {
         <NewAbout />
 
         {/* Services Section */}
-        <div
-          style={{
-            position: "relative",
-            contentVisibility: "auto",
-            containIntrinsicSize: "800px 600px",
-            contain: "layout paint style",
-          }}
-        >
+        <div className="relative z-10">
           <ServicesSection />
-        </div>
-
-        {/* Logos Section */}
-        <div
-          style={{
-            position: "relative",
-            contentVisibility: "auto",
-            containIntrinsicSize: "160px 200px",
-            contain: "layout paint style",
-          }}
-        >
-          <MarqueeDemo />
         </div>
 
         {/* Project Showcase Section */}
@@ -206,6 +187,18 @@ export default function Home() {
           }}
         >
           <ProjectShowcase />
+        </div>
+
+        {/* Logos Section */}
+        <div
+          style={{
+            position: "relative",
+            contentVisibility: "auto",
+            containIntrinsicSize: "160px 200px",
+            contain: "layout paint style",
+          }}
+        >
+          <MarqueeDemo />
         </div>
 
         {/* Why Choose Trawerse Section */}

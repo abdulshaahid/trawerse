@@ -441,8 +441,10 @@ body {
     contain-intrinsic-size: auto 500px;
   }
 
-  /* Hero section must allow ambient glow to spread seamlessly into subsequent sections */
-  #hero {
+  /* Hero, about, and services must allow ambient glow and cross-boundary curved loop to spread seamlessly */
+  #hero,
+  #about,
+  #services {
     content-visibility: visible;
     contain: none;
   }

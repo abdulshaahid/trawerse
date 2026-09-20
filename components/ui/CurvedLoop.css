@@ -5,6 +5,9 @@
   position: relative;
   user-select: none;
   touch-action: none;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 .curved-loop-svg {
@@ -12,10 +15,12 @@
   height: 100%;
   display: block;
   overflow: visible;
+  pointer-events: none;
 }
 
 .curved-loop-svg text {
   font-size: 48px;
   fill: currentColor;
   dominant-baseline: middle;
+  transform: translateZ(0);
 }

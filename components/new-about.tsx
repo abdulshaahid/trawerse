@@ -68,7 +68,7 @@ const NewAbout = () => {
     <section
       id="about"
       ref={sectionRef}
-      className="relative z-10 min-h-screen flex items-center justify-center pt-8 pb-24 sm:pt-16 sm:pb-32 overflow-visible"
+      className="relative z-20 min-h-screen flex items-center justify-center pt-8 pb-24 sm:pt-16 sm:pb-32 overflow-visible"
     >
       {/* Gradient background effects (desktop only for locked 60fps mobile scroll) */}
       <div className="hidden md:block absolute inset-0 -z-10">
@@ -229,9 +229,9 @@ const NewAbout = () => {
           </motion.div>
         </div>
 
-        {/* Curved Loop Marquee - Full Width */}
+        {/* Curved Loop Marquee - Full Width - Top Layer */}
         <motion.div
-          className="absolute bottom-20 sm:bottom-24 md:bottom-20 lg:bottom-14 left-0 right-0 w-full px-0 overflow-visible origin-center"
+          className="absolute bottom-20 sm:bottom-24 md:bottom-20 lg:bottom-14 left-0 right-0 w-full px-0 overflow-visible origin-center z-30 pointer-events-none"
           variants={curvedLoopVariants}
           transition={{ 
             duration: 0.85,
