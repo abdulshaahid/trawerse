@@ -13,14 +13,12 @@ import CurvedLoop from "@/components/ui/CurvedLoop";
 // Rise-up reveal animation variants for the glassmorphism About container
 const containerVariants = {
   hidden: {
-    y: 180,
+    y: 40,
     opacity: 0,
-    scale: 0.93,
   },
   visible: {
     y: 0,
     opacity: 1,
-    scale: 1,
   },
 };
 

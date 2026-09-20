@@ -155,7 +155,6 @@ const FloatingIcon = memo(
         }}
         className={`absolute pointer-events-none select-none ${className}`}
         style={{
-          willChange: "transform, opacity",
           transform: "translate3d(0, 0, 0)",
           WebkitBackfaceVisibility: "hidden",
           backfaceVisibility: "hidden",
@@ -164,7 +163,7 @@ const FloatingIcon = memo(
         <div
           ref={badgeRef}
           data-floating-badge
-          className="floating-badge-enter flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10 shadow-md md:shadow-[0_12px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.15)]"
+          className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10 shadow-md md:shadow-[0_12px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.15)]"
         >
           <Icon className="w-5 h-5 md:w-8 md:h-8" />
         </div>
@@ -301,8 +300,9 @@ const Hero = () => {
             trigger: container,
             start: "top top",
             end: `+=${scrollDistance}px`,
-            scrub: isMobile ? 0.6 : 0.5,
-            invalidateOnRefresh: false, // Prevents snap/stuck during mobile address bar expansion/collapse
+            scrub: isMobile ? 0.15 : 0.4,
+            fastScrollEnd: true,
+            invalidateOnRefresh: false,
           },
         });
 
@@ -314,7 +314,7 @@ const Hero = () => {
               x: targetX,
               y: targetY,
               scale: isMobile ? 0.72 : 0.82,
-              ease: "power1.inOut",
+              ease: "none", // Linear 1:1 lock with finger scroll velocity
               force3D: true,
               duration: 1,
             },
@@ -326,7 +326,7 @@ const Hero = () => {
             el,
             {
               opacity: 0,
-              ease: "power2.in",
+              ease: "power1.in",
               force3D: true,
               duration: 0.35,
             },
@@ -404,8 +404,7 @@ const Hero = () => {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative z-0 w-full min-h-[100dvh] flex items-center justify-center overflow-visible"
-      style={{ touchAction: "pan-y", contentVisibility: "visible", contain: "none" }}
+      className="relative z-0 w-full min-h-[100svh] md:min-h-screen flex items-center justify-center overflow-visible"
     >
       {/* Background ambient glow - unclipped so it spreads seamlessly under into about section */}
       <div className="absolute inset-0 z-0 overflow-visible pointer-events-none">
