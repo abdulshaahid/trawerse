@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 import { GooeyText } from "@/components/ui/gooey-text-morphing";
 import TrueFocus from "@/components/ui/true-focus";

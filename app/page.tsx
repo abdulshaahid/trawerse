@@ -54,6 +54,7 @@ export default function Home() {
       const gsap = (await import("gsap")).default;
       const { ScrollTrigger } = await import("gsap/ScrollTrigger");
       gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
       ctx = gsap.context(() => {
         // Smooth scroll animations for sections with GPU-accelerated properties
