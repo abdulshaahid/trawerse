@@ -336,7 +336,7 @@ const WavePattern: React.FC<WavePatternProps> = ({
         top: 0,
         left: 0,
         width: "100vw",
-        height: "100lvh",
+        height: "var(--actual-viewport-height, 100lvh)",
         transform: "translate3d(0, 0, 0)",
         WebkitTransform: "translate3d(0, 0, 0)",
         willChange: "transform",

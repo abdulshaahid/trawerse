@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Bricolage_Grotesque } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -7,6 +7,14 @@ import { MouseProvider } from "@/lib/mouse-context"
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_TAGLINE } from "@/lib/constants"
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/seo"
 import "./globals.css"
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+}
 
 const bricolageGrotesque = Bricolage_Grotesque({ 
   subsets: ["latin"],
@@ -112,6 +120,13 @@ export default function RootLayout({
         {/* ── Structured Data ── */}
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
+
+        {/* ── Lock Large Viewport Height on Mobile (Prevents squishing when browser bars appear/disappear) ── */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var doc=document.documentElement;var isTouch='ontouchstart' in window||(navigator.maxTouchPoints>0);var lastWidth=window.innerWidth;var maxHeight=0;function measureLargeViewport(){var h=window.innerHeight;try{var probe=document.createElement('div');probe.style.cssText='position:fixed;top:0;left:0;height:100lvh;min-height:100vh;width:0;visibility:hidden;pointer-events:none;z-index:-9999;';(document.body||doc).appendChild(probe);var probeH=probe.getBoundingClientRect().height;if(probe.parentNode)probe.parentNode.removeChild(probe);if(probeH&&probeH>h){h=probeH;}}catch(e){}return h;}function initViewport(){var h=measureLargeViewport();if(h>maxHeight)maxHeight=h;doc.style.setProperty('--actual-viewport-height',maxHeight+'px');}function onResize(){var w=window.innerWidth;var h=window.innerHeight;if(Math.abs(w-lastWidth)>50){lastWidth=w;maxHeight=h;initViewport();}else if(isTouch){if(h>maxHeight){maxHeight=h;doc.style.setProperty('--actual-viewport-height',maxHeight+'px');}}else{maxHeight=h;doc.style.setProperty('--actual-viewport-height',maxHeight+'px');}}initViewport();window.addEventListener('resize',onResize,{passive:true});window.addEventListener('orientationchange',function(){setTimeout(function(){lastWidth=window.innerWidth;maxHeight=0;initViewport();},150);},{passive:true});}catch(e){}})();`,
+          }}
+        />
       </head>
       <body className={`${bricolageGrotesque.className} font-sans antialiased`} suppressHydrationWarning>
         <ThemeProvider

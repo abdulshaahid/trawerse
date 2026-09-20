@@ -213,7 +213,7 @@ const Hero = () => {
   useEffect(() => {
     if (!containerRef.current) return;
 
-    let ctx: import("gsap").gsap.Context | undefined;
+    let ctx: any;
 
     ctx = gsap.context(() => {
       // Decorative stars - faster animation
@@ -462,7 +462,7 @@ const Hero = () => {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative z-0 w-full min-h-[100svh] flex items-center justify-center overflow-visible"
+      className="relative z-0 w-full min-h-screen min-h-[100lvh] min-h-[var(--actual-viewport-height,100lvh)] flex items-center justify-center overflow-visible pt-20 pb-12 sm:py-0"
       style={{ touchAction: "pan-y", contentVisibility: "visible", contain: "none" }}
     >
       {/* Background ambient glow - unclipped so it spreads seamlessly under into about section */}

@@ -4,6 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --actual-viewport-height: 100vh;
   /* Dark mode only - Premium color palette for Trawerse */
   --background: oklch(0 0 0);
   --foreground: oklch(0.98 0 0);
@@ -40,6 +41,12 @@
   --sidebar-accent-foreground: oklch(0.98 0 0);
   --sidebar-border: oklch(0.15 0 0);
   --sidebar-ring: oklch(0.64 0.18 155);
+}
+
+@supports (height: 100lvh) {
+  :root {
+    --actual-viewport-height: 100lvh;
+  }
 }
 
 @theme inline {
