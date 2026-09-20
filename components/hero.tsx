@@ -14,22 +14,22 @@ import { GooeyText } from "@/components/ui/gooey-text-morphing";
 import TrueFocus from "@/components/ui/true-focus";
 import { ArrowDown, Eye, Code2, Palette, Layout, Database, Server, Smartphone, Globe, Cpu, Layers, Monitor, PenTool, Terminal, Cloud, Shield } from "lucide-react";
 
-// Floating icons configuration - beautifully balanced on mobile, all 14 icons on desktop
+// Static floating icons configuration - 100% exact original resting positions
 const FLOATING_ICONS_CONFIG = [
   { Icon: Globe, className: "top-[9%] left-[5%] md:top-[8%] md:left-[10%]" },
-  { Icon: Smartphone, className: "top-[21%] right-[6%] md:top-[12%] md:left-[28%]" },
-  { Icon: Palette, className: "hidden md:block md:top-[12%] md:left-[48%]" },
-  { Icon: Code2, className: "top-[24%] left-[5%] md:top-[14%] md:left-[68%]" },
+  { Icon: Smartphone, className: "top-[21%] right-[5%] md:top-[12%] md:left-[28%]" },
+  { Icon: Palette, className: "top-[15%] right-[30%] md:top-[12%] md:left-[48%]" },
+  { Icon: Code2, className: "top-[21%] left-[5%] md:top-[14%] md:left-[68%]" },
   { Icon: Layout, className: "top-[9%] right-[7%] md:top-[9%] md:right-[10%]" },
-  { Icon: Database, className: "top-[50%] left-[4%] md:top-[25%] md:left-[55%]" },
-  { Icon: Server, className: "bottom-[9%] left-[8%] md:bottom-[15%] md:left-[5%]" },
-  { Icon: Cpu, className: "bottom-[23%] right-[7%] md:top-[48%] md:left-[5%]" },
-  { Icon: Layers, className: "hidden md:block md:top-[65%] md:left-[65%]" },
-  { Icon: Monitor, className: "top-[50%] right-[4%] md:top-[49%] md:right-[12%]" },
-  { Icon: PenTool, className: "bottom-[23%] left-[7%] md:top-[78%] md:left-[22%]" },
-  { Icon: Terminal, className: "hidden md:block md:top-[70%] md:left-[52%]" },
-  { Icon: Cloud, className: "hidden md:block md:bottom-[12%] md:left-[38%]" },
-  { Icon: Shield, className: "bottom-[9%] right-[10%] md:bottom-[16%] md:right-[15%]" },
+  { Icon: Database, className: "top-[48%] left-[3%] md:top-[25%] md:left-[55%]" },
+  { Icon: Server, className: "bottom-[8%] left-[10%] md:bottom-[15%] md:left-[5%]" },
+  { Icon: Cpu, className: "bottom-[21%] right-[7%] md:top-[48%] md:left-[5%]" },
+  { Icon: Layers, className: "top-[15%] left-[28%] md:top-[65%] md:left-[65%]" },
+  { Icon: Monitor, className: "top-[48%] right-[3%] md:top-[49%] md:right-[12%]" },
+  { Icon: PenTool, className: "bottom-[21%] left-[7%] md:top-[78%] md:left-[22%]" },
+  { Icon: Terminal, className: "bottom-[22%] left-[42%] md:top-[70%] md:left-[52%]" },
+  { Icon: Cloud, className: "bottom-[10%] left-[45%] md:bottom-[12%] md:left-[38%]" },
+  { Icon: Shield, className: "bottom-[9%] right-[12%] md:bottom-[16%] md:right-[15%]" },
 ] as const;
 
 // Memoized Floating Icon Component
@@ -166,15 +166,7 @@ const FloatingIcon = memo(
           data-floating-badge
           className="floating-badge-enter flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10 shadow-md md:shadow-[0_12px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.15)]"
         >
-          <div
-            className="flex items-center justify-center float-icon-anim"
-            style={{
-              animation: `float-subtle ${3 + (index % 3) * 0.8}s ease-in-out infinite`,
-              animationDelay: `${(index % 4) * 0.4}s`,
-            }}
-          >
-            <Icon className="w-5 h-5 md:w-8 md:h-8" />
-          </div>
+          <Icon className="w-5 h-5 md:w-8 md:h-8" />
         </div>
       </div>
     );
@@ -270,9 +262,7 @@ const Hero = () => {
       // Scroll-driven floating icons falling into About box
       // Hardware-accelerated with static precomputed numbers for locked 60/120fps on iPhone & Android
       const container = containerRef.current;
-      const activeIconEls = floatingIconsRef.current.filter(
-        (el): el is HTMLDivElement => Boolean(el && el.offsetParent !== null)
-      );
+      const activeIconEls = floatingIconsRef.current.filter(Boolean) as HTMLDivElement[];
 
       if (activeIconEls.length > 0 && container) {
         const isMobile = window.innerWidth < 768;
@@ -313,10 +303,6 @@ const Hero = () => {
             end: `+=${scrollDistance}px`,
             scrub: isMobile ? 0.6 : 0.5,
             invalidateOnRefresh: false, // Prevents snap/stuck during mobile address bar expansion/collapse
-            onToggle: (self) => {
-              // Pause subtle keyframes during scroll dive to focus 100% GPU bandwidth on GSAP
-              container.classList.toggle("is-scrolling-icons", self.isActive);
-            },
           },
         });
 
