@@ -5,7 +5,7 @@ import * as React from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -14,27 +14,27 @@ import { GooeyText } from "@/components/ui/gooey-text-morphing";
 import TrueFocus from "@/components/ui/true-focus";
 import { ArrowDown, Eye, Code2, Palette, Layout, Database, Server, Smartphone, Globe, Cpu, Layers, Monitor, PenTool, Terminal, Cloud, Shield } from "lucide-react";
 
-// Static floating icons configuration - 100% exact original resting positions
+// Floating icons configuration - beautifully balanced on mobile, all 14 icons on desktop
 const FLOATING_ICONS_CONFIG = [
   { Icon: Globe, className: "top-[9%] left-[5%] md:top-[8%] md:left-[10%]" },
-  { Icon: Smartphone, className: "top-[21%] right-[5%] md:top-[12%] md:left-[28%]" },
-  { Icon: Palette, className: "top-[15%] right-[30%] md:top-[12%] md:left-[48%]" },
-  { Icon: Code2, className: "top-[21%] left-[5%] md:top-[14%] md:left-[68%]" },
+  { Icon: Smartphone, className: "top-[21%] right-[6%] md:top-[12%] md:left-[28%]" },
+  { Icon: Palette, className: "hidden md:block md:top-[12%] md:left-[48%]" },
+  { Icon: Code2, className: "top-[24%] left-[5%] md:top-[14%] md:left-[68%]" },
   { Icon: Layout, className: "top-[9%] right-[7%] md:top-[9%] md:right-[10%]" },
-  { Icon: Database, className: "top-[48%] left-[3%] md:top-[25%] md:left-[55%]" },
-  { Icon: Server, className: "bottom-[8%] left-[10%] md:bottom-[15%] md:left-[5%]" },
-  { Icon: Cpu, className: "bottom-[21%] right-[7%] md:top-[48%] md:left-[5%]" },
-  { Icon: Layers, className: "top-[15%] left-[28%] md:top-[65%] md:left-[65%]" },
-  { Icon: Monitor, className: "top-[48%] right-[3%] md:top-[49%] md:right-[12%]" },
-  { Icon: PenTool, className: "bottom-[21%] left-[7%] md:top-[78%] md:left-[22%]" },
-  { Icon: Terminal, className: "bottom-[22%] left-[42%] md:top-[70%] md:left-[52%]" },
-  { Icon: Cloud, className: "bottom-[10%] left-[45%] md:bottom-[12%] md:left-[38%]" },
-  { Icon: Shield, className: "bottom-[9%] right-[12%] md:bottom-[16%] md:right-[15%]" },
+  { Icon: Database, className: "top-[50%] left-[4%] md:top-[25%] md:left-[55%]" },
+  { Icon: Server, className: "bottom-[9%] left-[8%] md:bottom-[15%] md:left-[5%]" },
+  { Icon: Cpu, className: "bottom-[23%] right-[7%] md:top-[48%] md:left-[5%]" },
+  { Icon: Layers, className: "hidden md:block md:top-[65%] md:left-[65%]" },
+  { Icon: Monitor, className: "top-[50%] right-[4%] md:top-[49%] md:right-[12%]" },
+  { Icon: PenTool, className: "bottom-[23%] left-[7%] md:top-[78%] md:left-[22%]" },
+  { Icon: Terminal, className: "hidden md:block md:top-[70%] md:left-[52%]" },
+  { Icon: Cloud, className: "hidden md:block md:bottom-[12%] md:left-[38%]" },
+  { Icon: Shield, className: "bottom-[9%] right-[10%] md:bottom-[16%] md:right-[15%]" },
 ] as const;
 
 // Memoized Floating Icon Component
 // Outer div holds exact CSS resting position and receives GSAP scroll translation
-// Inner badge holds spring physics for interactive mouse/touch evasion
+// Inner badge holds high-performance lerp evasion on desktop (0% overhead on mobile)
 const FloatingIcon = memo(
   forwardRef<
     HTMLDivElement,
@@ -49,26 +49,30 @@ const FloatingIcon = memo(
     const rootRef = useRef<HTMLDivElement>(null);
     const badgeRef = useRef<HTMLDivElement>(null);
     const centerRef = useRef<{ x: number; y: number } | null>(null);
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-    const springX = useSpring(x, {
-      stiffness: 200,
-      damping: 30,
-      mass: 0.5,
-      restSpeed: 0.2,
-    });
-    const springY = useSpring(y, {
-      stiffness: 200,
-      damping: 30,
-      mass: 0.5,
-      restSpeed: 0.2,
-    });
 
-    // Cache resting badge center on mount and resize - ZERO DOM reads during animation!
+    // Desktop-only magnetic hover evasion using lightweight RAF lerp (bypasses Framer Motion spring overhead)
     useEffect(() => {
+      const isFinePointer =
+        typeof window !== "undefined" &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      if (!isFinePointer) return;
+
+      let rafId = 0;
+      let lastFrameTime = 0;
+      const maxDistance = 140;
+      const forceMultiplier = 35;
+      const targetFPS = 45;
+      const frameInterval = 1000 / targetFPS;
+
+      let curX = 0;
+      let curY = 0;
+      let targetX = 0;
+      let targetY = 0;
+
       const updateCenter = () => {
-        const el = badgeRef.current || rootRef.current;
-        if (el) {
+        const el = rootRef.current;
+        if (el && el.offsetParent !== null) {
           const rect = el.getBoundingClientRect();
           centerRef.current = {
             x: rect.left + rect.width / 2,
@@ -77,83 +81,67 @@ const FloatingIcon = memo(
         }
       };
 
-      const timer = setTimeout(updateCenter, 120);
+      const timer = setTimeout(updateCenter, 200);
       window.addEventListener("resize", updateCenter, { passive: true });
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener("resize", updateCenter);
-      };
-    }, []);
-
-    useEffect(() => {
-      // Mouse evasion is ONLY for fine pointer devices (desktop/laptop mouse)
-      // On touch devices (iPhone/mobile), zero rAF loops, zero touch listeners!
-      const isFinePointer =
-        typeof window !== "undefined" &&
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-      if (!isFinePointer) return;
-
-      let rafId: number = 0;
-      let lastFrameTime = 0;
-      const maxDistance = 140;
-      const forceMultiplier = 35;
-      const targetFPS = 30;
-      const frameInterval = 1000 / targetFPS;
-
-      const updatePosition = () => {
-        // Stop evasion immediately during page scroll to guarantee 60fps
-        if (typeof window !== "undefined" && window.scrollY > 15) {
-          if (x.get() !== 0) x.set(0);
-          if (y.get() !== 0) y.set(0);
-          return;
-        }
-
-        // Mouse idle or offscreen
-        if (mouseX.current < 0 || mouseY.current < 0) {
-          if (x.get() !== 0) x.set(0);
-          if (y.get() !== 0) y.set(0);
-          return;
-        }
-
-        const center = centerRef.current;
-        if (!center) return;
-
-        // Pure arithmetic - ZERO DOM layout queries!
-        const dx = mouseX.current - center.x;
-        const dy = mouseY.current - center.y;
-        const distanceSq = dx * dx + dy * dy;
-        const maxDistanceSq = maxDistance * maxDistance;
-
-        if (distanceSq < maxDistanceSq) {
-          const distance = Math.sqrt(distanceSq);
-          const angle = Math.atan2(dy, dx);
-          const force = (1 - distance / maxDistance) * forceMultiplier;
-          x.set(-Math.cos(angle) * force);
-          y.set(-Math.sin(angle) * force);
-        } else {
-          if (x.get() !== 0) x.set(0);
-          if (y.get() !== 0) y.set(0);
-        }
-      };
 
       const animate = (currentTime: number = 0) => {
         const elapsed = currentTime - lastFrameTime;
 
         if (elapsed >= frameInterval) {
           lastFrameTime = currentTime - (elapsed % frameInterval);
-          updatePosition();
+
+          // Stop evasion immediately during page scroll to guarantee 60fps
+          if (typeof window !== "undefined" && window.scrollY > 15) {
+            targetX = 0;
+            targetY = 0;
+          } else if (mouseX.current < 0 || mouseY.current < 0 || !centerRef.current) {
+            targetX = 0;
+            targetY = 0;
+          } else {
+            const center = centerRef.current;
+            const dx = mouseX.current - center.x;
+            const dy = mouseY.current - center.y;
+            const distanceSq = dx * dx + dy * dy;
+            const maxDistanceSq = maxDistance * maxDistance;
+
+            if (distanceSq < maxDistanceSq) {
+              const distance = Math.sqrt(distanceSq);
+              const angle = Math.atan2(dy, dx);
+              const force = (1 - distance / maxDistance) * forceMultiplier;
+              targetX = -Math.cos(angle) * force;
+              targetY = -Math.sin(angle) * force;
+            } else {
+              targetX = 0;
+              targetY = 0;
+            }
+          }
+
+          // Smooth lerp
+          curX += (targetX - curX) * 0.18;
+          curY += (targetY - curY) * 0.18;
+
+          if (Math.abs(targetX - curX) < 0.05 && targetX === 0) curX = 0;
+          if (Math.abs(targetY - curY) < 0.05 && targetY === 0) curY = 0;
+
+          if (badgeRef.current) {
+            badgeRef.current.style.transform =
+              curX === 0 && curY === 0
+                ? ""
+                : `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
+          }
         }
 
         rafId = requestAnimationFrame(animate);
       };
 
-      animate();
+      rafId = requestAnimationFrame(animate);
 
       return () => {
+        clearTimeout(timer);
+        window.removeEventListener("resize", updateCenter);
         if (rafId) cancelAnimationFrame(rafId);
       };
-    }, [x, y, mouseX, mouseY]);
+    }, [mouseX, mouseY]);
 
     return (
       <div
@@ -165,51 +153,29 @@ const FloatingIcon = memo(
             (ref as React.MutableRefObject<HTMLDivElement | null>).current = el;
           }
         }}
-        className={`absolute ${className}`}
+        className={`absolute pointer-events-none select-none ${className}`}
         style={{
           willChange: "transform, opacity",
-          transform: "translateZ(0)",
+          transform: "translate3d(0, 0, 0)",
           WebkitBackfaceVisibility: "hidden",
           backfaceVisibility: "hidden",
         }}
       >
-        <motion.div
-          style={{ x: springX, y: springY, willChange: "transform" }}
-          className="w-fit h-fit"
+        <div
+          ref={badgeRef}
+          data-floating-badge
+          className="floating-badge-enter flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10 shadow-md md:shadow-[0_12px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.15)]"
         >
-          <motion.div
-            ref={badgeRef}
-            data-floating-badge
-            className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10"
+          <div
+            className="flex items-center justify-center float-icon-anim"
             style={{
-              boxShadow:
-                "0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
-              willChange: "transform",
-            }}
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-            }}
-            transition={{
-              opacity: { delay: 0, duration: 0.4 },
-              scale: { delay: 0, duration: 0.4, type: "spring", stiffness: 150, damping: 15 },
+              animation: `float-subtle ${3 + (index % 3) * 0.8}s ease-in-out infinite`,
+              animationDelay: `${(index % 4) * 0.4}s`,
             }}
           >
-            <div
-              className="flex items-center justify-center"
-              style={{
-                animation: `float-subtle ${3 + (index % 3) * 0.8}s ease-in-out infinite`,
-                animationDelay: `${(index % 4) * 0.4}s`,
-                willChange: "transform",
-              }}
-            >
-              <Icon
-                className="w-5 h-5 md:w-8 md:h-8"
-              />
-            </div>
-          </motion.div>
-        </motion.div>
+            <Icon className="w-5 h-5 md:w-8 md:h-8" />
+          </div>
+        </div>
       </div>
     );
   })
@@ -302,65 +268,74 @@ const Hero = () => {
       );
 
       // Scroll-driven floating icons falling into About box
-      // Hardware-accelerated with force3D for ultra-smooth 60fps on all devices
-      const activeIconEls = floatingIconsRef.current.filter(Boolean) as HTMLDivElement[];
-      if (activeIconEls.length > 0 && containerRef.current) {
-        const isMobile = window.innerWidth < 768;
-        const tlScroll = gsap.timeline({
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top top",
-            end: isMobile ? "+=520px" : "+=650px",
-            scrub: isMobile ? true : 0.5,
-            invalidateOnRefresh: true,
-          },
-        });
+      // Hardware-accelerated with static precomputed numbers for locked 60/120fps on iPhone & Android
+      const container = containerRef.current;
+      const activeIconEls = floatingIconsRef.current.filter(
+        (el): el is HTMLDivElement => Boolean(el && el.offsetParent !== null)
+      );
 
-        activeIconEls.forEach((el, index) => {
-          // Clean lane spread across center so they don't congest into a clump
+      if (activeIconEls.length > 0 && container) {
+        const isMobile = window.innerWidth < 768;
+        const scrollDistance = isMobile ? 540 : 650;
+
+        // Single batch READ phase - absolutely ZERO DOM reads during scrolling!
+        const containerRect = container.getBoundingClientRect();
+        const containerWidth = containerRect.width;
+        const containerHeight = containerRect.height;
+
+        const iconTargets = activeIconEls.map((el, index) => {
+          const badge = (el.querySelector("[data-floating-badge]") as HTMLElement) || el;
+          const badgeRect = badge.getBoundingClientRect();
+          const currentX = (gsap.getProperty(el, "x") as number) || 0;
+          const currentY = (gsap.getProperty(el, "y") as number) || 0;
+
+          // Natural untransformed center of visual badge relative to container
+          const restingBadgeCenterX = badgeRect.left - containerRect.left - currentX + badgeRect.width / 2;
+          const restingBadgeCenterY = badgeRect.top - containerRect.top - currentY + badgeRect.height / 2;
+
           const laneOffset = isMobile
-            ? ((index % 5) - 2) * 22
+            ? ((index % 5) - 2) * 20
             : ((index % 7) - 3) * 38;
           const depthOffset = isMobile
             ? Math.floor(index / 4) * 20
             : Math.floor(index / 5) * 28;
 
-          // All 14 icons dive down into the About box
+          const targetX = containerWidth * 0.5 + laneOffset - restingBadgeCenterX;
+          const targetY = containerHeight + (isMobile ? 120 : 160) + depthOffset - restingBadgeCenterY;
+
+          return { el, targetX, targetY };
+        });
+
+        const tlScroll = gsap.timeline({
+          scrollTrigger: {
+            trigger: container,
+            start: "top top",
+            end: `+=${scrollDistance}px`,
+            scrub: isMobile ? 0.6 : 0.5,
+            invalidateOnRefresh: false, // Prevents snap/stuck during mobile address bar expansion/collapse
+            onToggle: (self) => {
+              // Pause subtle keyframes during scroll dive to focus 100% GPU bandwidth on GSAP
+              container.classList.toggle("is-scrolling-icons", self.isActive);
+            },
+          },
+        });
+
+        iconTargets.forEach(({ el, targetX, targetY }) => {
+          // Hardware-accelerated downward dive into the About box
           tlScroll.to(
             el,
             {
-              x: () => {
-                if (!containerRef.current || !el) return 0;
-                const containerRect = containerRef.current.getBoundingClientRect();
-                const badge = (el.querySelector("[data-floating-badge]") as HTMLElement) || el;
-                const badgeRect = badge.getBoundingClientRect();
-                const currentX = (gsap.getProperty(el, "x") as number) || 0;
-                // Natural untransformed center of the visual badge
-                const restingBadgeCenterX = badgeRect.left - containerRect.left - currentX + badgeRect.width / 2;
-                const targetX = containerRect.width * 0.5 + laneOffset;
-                return targetX - restingBadgeCenterX;
-              },
-              y: () => {
-                if (!containerRef.current || !el) return 0;
-                const containerRect = containerRef.current.getBoundingClientRect();
-                const badge = (el.querySelector("[data-floating-badge]") as HTMLElement) || el;
-                const badgeRect = badge.getBoundingClientRect();
-                const currentY = (gsap.getProperty(el, "y") as number) || 0;
-                // Natural untransformed center of the visual badge
-                const restingBadgeCenterY = badgeRect.top - containerRect.top - currentY + badgeRect.height / 2;
-                // Plunges into the About box mouth
-                const targetY = containerRect.height + (isMobile ? 100 : 160) + depthOffset;
-                return targetY - restingBadgeCenterY;
-              },
-              scale: isMobile ? 0.75 : 0.82,
+              x: targetX,
+              y: targetY,
+              scale: isMobile ? 0.72 : 0.82,
               ease: "power1.inOut",
-              force3D: true, // Hardware GPU compositor layer
+              force3D: true,
               duration: 1,
             },
             0
           );
 
-          // ALL icons stay visible until entering the box, then smoothly disappear inside
+          // All icons stay visible until diving inside, then fade out smoothly
           tlScroll.to(
             el,
             {
@@ -369,15 +344,30 @@ const Hero = () => {
               force3D: true,
               duration: 0.35,
             },
-            0.65 // Disappear only after entering inside the box
+            0.65
           );
         });
       }
-
-      ScrollTrigger.refresh();
     }, containerRef);
 
+    // Refresh layout targets on window width change (e.g. tablet rotation)
+    let lastWidth = typeof window !== "undefined" ? window.innerWidth : 0;
+    let resizeTimer: NodeJS.Timeout | null = null;
+    const handleResize = () => {
+      const currentWidth = window.innerWidth;
+      if (Math.abs(currentWidth - lastWidth) > 30) {
+        lastWidth = currentWidth;
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          ScrollTrigger.refresh();
+        }, 150);
+      }
+    };
+    window.addEventListener("resize", handleResize, { passive: true });
+
     return () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      window.removeEventListener("resize", handleResize);
       if (ctx) ctx.revert();
     };
   }, []);
@@ -439,10 +429,7 @@ const Hero = () => {
       </div>
 
       {/* Floating Icons - converges to center and moves behind About box on scroll */}
-      <div
-        className="absolute inset-0 z-0 overflow-visible pointer-events-none"
-        style={{ willChange: "transform" }}
-      >
+      <div className="absolute inset-0 z-0 overflow-visible pointer-events-none">
         {FLOATING_ICONS_CONFIG.map((item, index) => (
           <FloatingIcon
             key={index}

@@ -98,7 +98,7 @@ const NewAbout = () => {
             }}
             style={{ willChange: 'transform, opacity' }}
           >
-            <div className="relative z-10 backdrop-blur-xl md:backdrop-blur-2xl bg-gradient-to-b from-black/95 via-black/85 via-70% to-transparent rounded-3xl md:rounded-[2.5rem] px-4 py-12 sm:px-10 sm:py-18 md:px-8 md:py-20 lg:px-10 lg:py-20 xl:px-10 xl:py-20 shadow-2xl shadow-black/50">
+            <div className="relative z-10 backdrop-blur-none md:backdrop-blur-2xl bg-gradient-to-b from-black/95 via-black/85 via-70% to-transparent rounded-3xl md:rounded-[2.5rem] px-4 py-12 sm:px-10 sm:py-18 md:px-8 md:py-20 lg:px-10 lg:py-20 xl:px-10 xl:py-20 shadow-2xl shadow-black/50">
               {/* Multiple glass layers for depth */}
               <div className="absolute inset-0 rounded-3xl md:rounded-[2.5rem] bg-gradient-to-b from-accent/10 via-accent/5 via-70% to-transparent pointer-events-none" />
               <div className="absolute inset-0 rounded-3xl md:rounded-[2.5rem] bg-[radial-gradient(circle_at_top,rgba(74,222,128,0.12),transparent_60%)] pointer-events-none" />

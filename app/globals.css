@@ -177,11 +177,30 @@
 @keyframes float-subtle {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translate3d(0, -8px, 0);
   }
+}
+
+@keyframes badge-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.floating-badge-enter {
+  animation: badge-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.is-scrolling-icons .float-icon-anim {
+  animation-play-state: paused !important;
 }
 
 @keyframes float {
