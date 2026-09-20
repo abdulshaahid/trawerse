@@ -50,25 +50,24 @@ const FloatingIcon = memo(
     const badgeRef = useRef<HTMLDivElement>(null);
     const centerRef = useRef<{ x: number; y: number } | null>(null);
 
-    // Desktop-only magnetic hover evasion using lightweight RAF lerp (bypasses Framer Motion spring overhead)
+    // Magnetic evasion using lightweight RAF lerp — works on desktop (continuous) and mobile (on-demand while touching)
     useEffect(() => {
       const isFinePointer =
         typeof window !== "undefined" &&
         window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-      if (!isFinePointer) return;
-
       let rafId = 0;
       let lastFrameTime = 0;
-      const maxDistance = 140;
-      const forceMultiplier = 35;
-      const targetFPS = 45;
+      const maxDistance = isFinePointer ? 140 : 100;
+      const forceMultiplier = isFinePointer ? 35 : 25;
+      const targetFPS = isFinePointer ? 45 : 30;
       const frameInterval = 1000 / targetFPS;
 
       let curX = 0;
       let curY = 0;
       let targetX = 0;
       let targetY = 0;
+      let isAnimating = false;
 
       const updateCenter = () => {
         const el = rootRef.current;
@@ -90,7 +89,7 @@ const FloatingIcon = memo(
         if (elapsed >= frameInterval) {
           lastFrameTime = currentTime - (elapsed % frameInterval);
 
-          // Stop evasion immediately during page scroll to guarantee 60fps
+          // Stop evasion during page scroll to guarantee smooth scrolling
           if (typeof window !== "undefined" && window.scrollY > 15) {
             targetX = 0;
             targetY = 0;
@@ -129,16 +128,36 @@ const FloatingIcon = memo(
                 ? ""
                 : `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
           }
+
+          // On mobile, stop RAF once settled back to rest (zero overhead when not touching)
+          if (!isFinePointer && curX === 0 && curY === 0 && targetX === 0 && targetY === 0) {
+            isAnimating = false;
+            return;
+          }
         }
 
         rafId = requestAnimationFrame(animate);
       };
 
-      rafId = requestAnimationFrame(animate);
+      // Desktop: continuous RAF loop
+      if (isFinePointer) {
+        rafId = requestAnimationFrame(animate);
+      }
+
+      // Mobile: start RAF on-demand when mouseX/mouseY change (set by touch handlers in Hero)
+      // We listen for a custom event dispatched by Hero's touch handlers
+      const startIfNeeded = () => {
+        if (!isAnimating) {
+          isAnimating = true;
+          rafId = requestAnimationFrame(animate);
+        }
+      };
+      window.addEventListener("icon-touch-active", startIfNeeded, { passive: true });
 
       return () => {
         clearTimeout(timer);
         window.removeEventListener("resize", updateCenter);
+        window.removeEventListener("icon-touch-active", startIfNeeded);
         if (rafId) cancelAnimationFrame(rafId);
       };
     }, [mouseX, mouseY]);
@@ -358,13 +377,13 @@ const Hero = () => {
     };
   }, []);
 
-  // Track mouse position on desktop only for magnetic icon hover evasion
+  // Track pointer/touch position for magnetic icon evasion (desktop + mobile)
   useEffect(() => {
     const isFinePointer =
       typeof window !== "undefined" &&
       window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!isFinePointer) return;
 
+    // Desktop: track mouse
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType === "mouse") {
         mouseX.current = e.clientX;
@@ -376,12 +395,50 @@ const Hero = () => {
       mouseY.current = -1000;
     };
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerleave", onMouseLeave, { passive: true });
+    // Mobile: track touch and wake up RAF loops
+    const touchEvent = new Event("icon-touch-active");
+    const onTouchStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) {
+        mouseX.current = t.clientX;
+        mouseY.current = t.clientY;
+        window.dispatchEvent(touchEvent);
+      }
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) {
+        mouseX.current = t.clientX;
+        mouseY.current = t.clientY;
+        window.dispatchEvent(touchEvent);
+      }
+    };
+    const onTouchEnd = () => {
+      mouseX.current = -1000;
+      mouseY.current = -1000;
+      window.dispatchEvent(touchEvent);
+    };
+
+    if (isFinePointer) {
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      window.addEventListener("pointerleave", onMouseLeave, { passive: true });
+    } else {
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: true });
+      window.addEventListener("touchend", onTouchEnd, { passive: true });
+      window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    }
 
     return () => {
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerleave", onMouseLeave);
+      if (isFinePointer) {
+        window.removeEventListener("pointermove", onPointerMove);
+        window.removeEventListener("pointerleave", onMouseLeave);
+      } else {
+        window.removeEventListener("touchstart", onTouchStart);
+        window.removeEventListener("touchmove", onTouchMove);
+        window.removeEventListener("touchend", onTouchEnd);
+        window.removeEventListener("touchcancel", onTouchEnd);
+      }
     };
   }, []);
 
