@@ -170,10 +170,20 @@ export default function Home() {
         <Hero />
 
         {/* New About Section */}
-        <NewAbout />
+        <div className="relative z-20">
+          <NewAbout />
+        </div>
 
         {/* Services Section */}
-        <div className="relative z-10">
+        <div
+          className="relative z-10"
+          style={{
+            position: "relative",
+            contentVisibility: "auto",
+            containIntrinsicSize: "800px 600px",
+            contain: "layout paint style",
+          }}
+        >
           <ServicesSection />
         </div>
 

@@ -25,6 +25,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
   const textPathRef = useRef<SVGTextPathElement | null>(null);
   const pathRef = useRef<SVGPathElement | null>(null);
   const [spacing, setSpacing] = useState(0);
+  const [offset, setOffset] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const uid = useId();
@@ -36,9 +37,8 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
   const cachedOffsetRef = useRef(0);
 
   const textLength = spacing;
-  const repeatCount = textLength ? Math.ceil(2600 / textLength) + 1 : 2;
   const totalText = textLength
-    ? Array(Math.max(2, repeatCount))
+    ? Array(Math.ceil(1800 / textLength) + 2)
         .fill(text)
         .join('')
     : text;
@@ -52,7 +52,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
       (entries) => {
         setIsVisible(entries[0].isIntersecting);
       },
-      { rootMargin: '100px', threshold: 0.05 }
+      { rootMargin: '50px', threshold: 0.1 }
     );
     
     observer.observe(containerRef.current);
@@ -60,46 +60,38 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
   }, []);
 
   useEffect(() => {
-    if (measureRef.current) {
-      setSpacing(measureRef.current.getComputedTextLength());
-    }
+    if (measureRef.current) setSpacing(measureRef.current.getComputedTextLength());
   }, [text, className]);
 
   useEffect(() => {
     if (!spacing) return;
     if (textPathRef.current) {
       const initial = -spacing;
-      textPathRef.current.setAttribute('startOffset', `${initial.toFixed(1)}px`);
+      textPathRef.current.setAttribute('startOffset', initial + 'px');
       cachedOffsetRef.current = initial;
+      setOffset(initial);
     }
   }, [spacing]);
 
-  // High-performance time-based animation loop (rock-solid consistent speed regardless of scroll jank)
+  // Simple one-direction animation loop
   useEffect(() => {
     if (!spacing || !ready || !isVisible) return;
     
     let frame = 0;
-    let lastTime = performance.now();
-    const pixelsPerSecond = (speed || 4) * 60;
-    const isRight = direction === 'right';
-
-    const step = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.1);
-      lastTime = now;
-
+    const step = () => {
       if (textPathRef.current) {
-        const move = (isRight ? pixelsPerSecond : -pixelsPerSecond) * dt;
-        let newOffset = cachedOffsetRef.current + move;
+        const delta = direction === 'right' ? speed : -speed;
+        let newOffset = cachedOffsetRef.current + delta;
+        const wrapPoint = spacing;
         
-        while (newOffset <= -spacing) newOffset += spacing;
-        while (newOffset > 0) newOffset -= spacing;
+        if (newOffset <= -wrapPoint) newOffset += wrapPoint;
+        if (newOffset > 0) newOffset -= wrapPoint;
         
         cachedOffsetRef.current = newOffset;
-        textPathRef.current.setAttribute('startOffset', `${newOffset.toFixed(1)}px`);
+        textPathRef.current.setAttribute('startOffset', newOffset + 'px');
       }
       frame = requestAnimationFrame(step);
     };
-
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
   }, [spacing, speed, ready, isVisible, direction]);
@@ -110,10 +102,11 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
       className="curved-loop-jacket"
       style={{
         visibility: ready ? 'visible' : 'hidden',
+        // Performance optimizations - lightweight, non-interactive
         willChange: 'transform',
-        transform: 'translate3d(0, 0, 0)',
+        transform: 'translate3d(0, 0, 0)', // Force GPU acceleration
         userSelect: 'none',
-        pointerEvents: 'none',
+        pointerEvents: 'none', // Non-interactive
       }}
     >
       <svg
@@ -121,9 +114,9 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
         viewBox="-100 0 1840 150"
         preserveAspectRatio="xMidYMid slice"
         style={{
-          textRendering: 'optimizeSpeed',
-          shapeRendering: 'auto',
-          overflow: 'visible',
+          // Additional SVG performance hints
+          shapeRendering: 'geometricPrecision',
+          textRendering: 'geometricPrecision',
         }}
       >
         <text ref={measureRef} xmlSpace="preserve" style={{ visibility: 'hidden', opacity: 0, pointerEvents: 'none' }}>
@@ -134,7 +127,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
         </defs>
         {ready && (
           <text fontWeight="bold" xmlSpace="preserve" className={className}>
-            <textPath ref={textPathRef} href={`#${pathId}`} startOffset={`${cachedOffsetRef.current.toFixed(1)}px`} xmlSpace="preserve">
+            <textPath ref={textPathRef} href={`#${pathId}`} startOffset={offset + 'px'} xmlSpace="preserve">
               {totalText}
             </textPath>
           </text>
