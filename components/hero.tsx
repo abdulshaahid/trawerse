@@ -163,7 +163,10 @@ const FloatingIcon = memo(
         <div
           ref={badgeRef}
           data-floating-badge
-          className="floating-badge-enter flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10 shadow-md md:shadow-[0_12px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.15)]"
+          className="floating-badge-enter flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10"
+          style={{
+            boxShadow: "0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
+          }}
         >
           <Icon className="w-5 h-5 md:w-8 md:h-8" />
         </div>
@@ -306,19 +309,28 @@ const Hero = () => {
         });
 
         iconTargets.forEach(({ el, targetX, targetY }) => {
-          // Single merged tween: x, y, opacity all in one to avoid double-repaint on iOS Safari
+          // Movement tween
           tlScroll.to(
             el,
             {
               x: targetX,
               y: targetY,
-              opacity: 0,
               ...(isMobile ? {} : { scale: 0.82 }),
               ease: "power1.inOut",
               force3D: true,
               duration: 1,
             },
             0
+          );
+
+          // Late fade — icons stay visible until 65% of the dive
+          tlScroll.to(
+            el,
+            {
+              opacity: 0,
+              duration: 0.35,
+            },
+            0.65
           );
         });
       }
