@@ -163,7 +163,7 @@ const FloatingIcon = memo(
         <div
           ref={badgeRef}
           data-floating-badge
-          className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10 shadow-md md:shadow-[0_12px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.15)]"
+          className="floating-badge-enter flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10 shadow-md md:shadow-[0_12px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.15)]"
         >
           <Icon className="w-5 h-5 md:w-8 md:h-8" />
         </div>
@@ -300,37 +300,25 @@ const Hero = () => {
             trigger: container,
             start: "top top",
             end: `+=${scrollDistance}px`,
-            scrub: isMobile ? 0.15 : 0.4,
-            fastScrollEnd: true,
-            invalidateOnRefresh: false,
+            scrub: isMobile ? 0.8 : 0.5,
+            invalidateOnRefresh: false, // Prevents snap/stuck during mobile address bar expansion/collapse
           },
         });
 
         iconTargets.forEach(({ el, targetX, targetY }) => {
-          // Hardware-accelerated downward dive into the About box
+          // Single merged tween: x, y, opacity all in one to avoid double-repaint on iOS Safari
           tlScroll.to(
             el,
             {
               x: targetX,
               y: targetY,
-              scale: isMobile ? 0.72 : 0.82,
-              ease: "none", // Linear 1:1 lock with finger scroll velocity
+              opacity: 0,
+              ...(isMobile ? {} : { scale: 0.82 }),
+              ease: "power1.inOut",
               force3D: true,
               duration: 1,
             },
             0
-          );
-
-          // All icons stay visible until diving inside, then fade out smoothly
-          tlScroll.to(
-            el,
-            {
-              opacity: 0,
-              ease: "power1.in",
-              force3D: true,
-              duration: 0.35,
-            },
-            0.65
           );
         });
       }
@@ -404,7 +392,8 @@ const Hero = () => {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative z-0 w-full min-h-[100svh] md:min-h-screen flex items-center justify-center overflow-visible"
+      className="relative z-0 w-full min-h-[100dvh] flex items-center justify-center overflow-visible"
+      style={{ touchAction: "pan-y", contentVisibility: "visible", contain: "none" }}
     >
       {/* Background ambient glow - unclipped so it spreads seamlessly under into about section */}
       <div className="absolute inset-0 z-0 overflow-visible pointer-events-none">
