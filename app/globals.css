@@ -43,12 +43,6 @@
   --sidebar-ring: oklch(0.64 0.18 155);
 }
 
-@supports (height: 100lvh) {
-  :root {
-    --actual-viewport-height: 100lvh;
-  }
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

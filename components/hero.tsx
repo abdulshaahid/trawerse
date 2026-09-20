@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useMemo, useCallback, memo, forwardRef } from "react";
+import { useEffect, useState, useRef, useMemo, useCallback, memo, forwardRef } from "react";
 import * as React from "react";
 import Image from "next/image";
 import gsap from "gsap";
@@ -208,6 +208,23 @@ const Hero = () => {
   const floatingIconsRef = useRef<(HTMLDivElement | null)[]>([]);
   const mouseX = useRef(-1000);
   const mouseY = useRef(-1000);
+
+  // Direct pixel lock for mobile browsers (stops iOS Chrome from squishing)
+  const [heroMinHeight, setHeroMinHeight] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    if (isTouch && window.screen) {
+      const isPortrait = window.innerHeight > window.innerWidth;
+      const sDim = isPortrait
+        ? Math.max(window.screen.height, window.screen.width)
+        : Math.min(window.screen.height, window.screen.width);
+      const largeH = isPortrait ? sDim - 54 : sDim - 24;
+      setHeroMinHeight(`${Math.max(window.innerHeight, largeH)}px`);
+    } else {
+      setHeroMinHeight(`${window.innerHeight}px`);
+    }
+  }, []);
 
   // OPTIMIZED: Faster animations, elements hidden until animation starts
   useEffect(() => {
@@ -462,8 +479,13 @@ const Hero = () => {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative z-0 w-full min-h-screen min-h-[100lvh] min-h-[var(--actual-viewport-height,100lvh)] flex items-center justify-center overflow-visible pt-20 pb-12 sm:py-0"
-      style={{ touchAction: "pan-y", contentVisibility: "visible", contain: "none" }}
+      className="relative z-0 w-full flex items-center justify-center overflow-visible pt-20 pb-12 sm:py-0"
+      style={{
+        minHeight: heroMinHeight || "var(--actual-viewport-height, 100vh)",
+        touchAction: "pan-y",
+        contentVisibility: "visible",
+        contain: "none",
+      }}
     >
       {/* Background ambient glow - unclipped so it spreads seamlessly under into about section */}
       <div className="absolute inset-0 z-0 overflow-visible pointer-events-none">

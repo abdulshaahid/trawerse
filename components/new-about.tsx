@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, memo, useMemo } from "react";
+import { useRef, memo, useMemo, useState, useEffect } from "react";
 import {
   motion,
   useInView,
@@ -63,12 +63,29 @@ const NewAbout = () => {
   // Compute viewport width safely for SSR
   const vw = useMemo(() => (typeof window !== 'undefined' ? window.innerWidth : 1200), []);
 
+  // Direct pixel lock for mobile browsers (stops iOS Chrome from squishing)
+  const [aboutMinHeight, setAboutMinHeight] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    if (isTouch && window.screen) {
+      const isPortrait = window.innerHeight > window.innerWidth;
+      const sDim = isPortrait
+        ? Math.max(window.screen.height, window.screen.width)
+        : Math.min(window.screen.height, window.screen.width);
+      const largeH = isPortrait ? sDim - 54 : sDim - 24;
+      setAboutMinHeight(`${Math.max(window.innerHeight, largeH)}px`);
+    } else {
+      setAboutMinHeight(`${window.innerHeight}px`);
+    }
+  }, []);
 
   return (
     <section
       id="about"
       ref={sectionRef}
-      className="relative z-10 min-h-screen min-h-[100lvh] min-h-[var(--actual-viewport-height,100lvh)] flex items-center justify-center pt-8 pb-24 sm:pt-16 sm:pb-32 overflow-visible"
+      style={{ minHeight: aboutMinHeight || "var(--actual-viewport-height, 100vh)" }}
+      className="relative z-10 flex items-center justify-center pt-8 pb-24 sm:pt-16 sm:pb-32 overflow-visible"
     >
       {/* Gradient background effects (desktop only for locked 60fps mobile scroll) */}
       <div className="hidden md:block absolute inset-0 -z-10">

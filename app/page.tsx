@@ -24,7 +24,7 @@ const Testimonials = dynamic(() => import("@/components/testimonials"), {
 });
 const ContactSection = dynamic(() => import("@/components/contact-section"), {
   ssr: false,
-  loading: () => <div className="min-h-screen min-h-[100lvh]" />,
+  loading: () => <div style={{ minHeight: "var(--actual-viewport-height, 100vh)" }} />,
 });
 const Footer = dynamic(() => import("@/components/ui/footer-section"), {
   ssr: false,
