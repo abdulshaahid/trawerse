@@ -33,10 +33,11 @@ const Crosshair = ({ className }: { className?: string }) => (
 // Reusable animated logo cell
 const LogoCell = ({ logo }: { logo: typeof logos[0] }) => (
   <motion.div 
-    className="border-b-2 border-r-2 border-dashed border-[#1a1a1a] aspect-square flex items-center justify-center p-8 lg:p-12 hover:bg-white/5 transition-colors group relative"
+    className="border-b-2 border-r-2 border-dashed border-[#1a1a1a] aspect-square relative hover:bg-white/5 transition-colors group"
     variants={{ hidden: { opacity: 0, scale: 0.95 }, visible: { opacity: 1, scale: 1 } }}
   >
-    <div className="relative w-full h-full grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
+    {/* Use absolute positioning to prevent iOS flexbox blowout with aspect-square */}
+    <div className="absolute inset-4 sm:inset-6 lg:inset-10 grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
       <Image src={logo.src} alt={logo.alt} fill className="object-contain drop-shadow-sm" />
     </div>
   </motion.div>
@@ -65,7 +66,7 @@ export default function CollaboratorsGrid() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-We've partnered with leading companies worldwide to deliver innovative technology and security solutions.
+            We've partnered with leading companies worldwide to deliver innovative technology and security solutions.
           </motion.p>
         </div>
 
@@ -101,10 +102,12 @@ We've partnered with leading companies worldwide to deliver innovative technolog
 
             {/* "And More" Block (Spans 2 columns at the end) */}
             <motion.div 
-              className="col-span-2 row-span-1 border-b-2 border-r-2 border-dashed border-[#1a1a1a] bg-accent/5 flex items-center justify-center p-4 hover:bg-accent/10 transition-colors relative"
+              className="col-span-2 row-span-1 border-b-2 border-r-2 border-dashed border-[#1a1a1a] bg-accent/5 relative hover:bg-accent/10 transition-colors group"
               variants={{ hidden: { opacity: 0, scale: 0.95 }, visible: { opacity: 1, scale: 1 } }}
             >
-              <span className="text-lg md:text-xl font-medium tracking-[0.3em] text-accent/70 uppercase">And More...</span>
+              <div className="absolute inset-0 flex items-center justify-center p-2 sm:p-4">
+                <span className="text-xs sm:text-sm md:text-base lg:text-lg font-medium tracking-widest sm:tracking-[0.3em] text-accent/70 uppercase text-center">And More...</span>
+              </div>
             </motion.div>
 
           </motion.div>
