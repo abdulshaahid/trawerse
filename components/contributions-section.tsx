@@ -107,19 +107,19 @@ function ContributionCard({ item }: { item: Contribution }) {
       <div>
         <div className="flex items-center justify-between gap-2 mb-4 sm:mb-5">
           {/* Left Category Pill: Pill container with solid black circle on left + category label */}
-          <div className="inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs font-semibold bg-[#242424] text-white">
+          <div className="inline-flex items-center gap-2 pl-1 pr-3.5 h-7 rounded-full text-xs font-semibold bg-[#242424] text-white">
             <div className="w-5 h-5 rounded-full bg-black flex items-center justify-center shrink-0">
               <CategoryIcon className="w-2.5 h-2.5 text-white" />
             </div>
             <span>{item.category}</span>
           </div>
 
-          {/* Right Date Pill: Borderless solid green background with black text for all cards */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          {/* Right Date Pill: Clock circle and date pill adjacent/sticked with identical height */}
+          <div className="flex items-center gap-0.5 shrink-0">
             <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-accent text-black">
               <Clock className="w-3.5 h-3.5 text-black stroke-[2.2]" />
             </div>
-            <div className="px-3 py-1 rounded-full text-xs font-semibold bg-accent text-black">
+            <div className="h-7 px-3 rounded-full flex items-center justify-center text-xs font-semibold bg-accent text-black leading-none">
               <span>{item.date}</span>
             </div>
           </div>
