@@ -16,8 +16,6 @@ interface Contribution {
   category: string;
   categoryIcon: React.ComponentType<{ className?: string }>;
   date: string;
-  dateCircleClass: string;
-  dateBadgeClass: string;
   title: string;
   overview: string;
   percentage: string;
@@ -32,8 +30,6 @@ const row1Contributions: Contribution[] = [
     category: "Development",
     categoryIcon: Code2,
     date: "12 Nov, Wed",
-    dateCircleClass: "bg-[#203a27] text-[#7ee787] border border-[#2d5237]",
-    dateBadgeClass: "bg-[#203a27] text-[#7ee787] border border-[#2d5237]",
     title: "Vercel / Next.js Framework Core",
     overview: "Optimized viewport asset pipeline and edge hydration boundaries.",
     percentage: "99%",
@@ -48,8 +44,6 @@ const row1Contributions: Contribution[] = [
     category: "Development",
     categoryIcon: Database,
     date: "12 Nov, Wed",
-    dateCircleClass: "bg-[#8ddbbd] text-black border border-black/10",
-    dateBadgeClass: "bg-[#8ddbbd] text-black border border-black/10",
     title: "Real-Time CDC & RLS Scaling Engine",
     overview: "High-throughput WebSocket broadcast pipelines for database event streams.",
     percentage: "100%",
@@ -69,8 +63,6 @@ const row2Contributions: Contribution[] = [
     category: "FinTech",
     categoryIcon: CreditCard,
     date: "5 Nov, Tue",
-    dateCircleClass: "bg-[#3a2024] text-[#fca5a5] border border-[#522d33]",
-    dateBadgeClass: "bg-[#3a2024] text-[#fca5a5] border border-[#522d33]",
     title: "Idempotent Multi-Currency Settlement",
     overview: "Fault-tolerant webhook delivery & deduplication transaction engine.",
     percentage: "84%",
@@ -85,8 +77,6 @@ const row2Contributions: Contribution[] = [
     category: "DevOps",
     categoryIcon: Box,
     date: "10 Nov, Tue",
-    dateCircleClass: "bg-[#382b18] text-[#fde047] border border-[#503d22]",
-    dateBadgeClass: "bg-[#382b18] text-[#fde047] border border-[#503d22]",
     title: "Multi-Arch Container Tooling",
     overview: "Multistage build caching and automated CVE vulnerability mitigation.",
     percentage: "78%",
@@ -102,8 +92,6 @@ const row2Contributions: Contribution[] = [
     category: "Design",
     categoryIcon: Palette,
     date: "13 Nov, Sun",
-    dateCircleClass: "bg-[#203a27] text-[#7ee787] border border-[#2d5237]",
-    dateBadgeClass: "bg-[#203a27] text-[#7ee787] border border-[#2d5237]",
     title: "GPU-Accelerated Motion Tokens",
     overview: "Fluid subpixel micro-animation and dark mode contrast helpers for OLED.",
     percentage: "95%",
@@ -134,8 +122,8 @@ function ContributionCard({ item }: { item: Contribution }) {
           <div className={cn(
             "inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs font-semibold",
             item.isGreenCard
-              ? "bg-white/80 text-black "
-              : "bg-[#242424] text-white border border-white/10"
+              ? "bg-white/80 text-black"
+              : "bg-[#242424] text-white"
           )}>
             <div className="w-5 h-5 rounded-full bg-black flex items-center justify-center shrink-0">
               <CategoryIcon className="w-2.5 h-2.5 text-white" />
@@ -143,12 +131,12 @@ function ContributionCard({ item }: { item: Contribution }) {
             <span>{item.category}</span>
           </div>
 
-          {/* Right Date Pill: Circular Clock Icon Button + Date Capsule */}
+          {/* Right Date Pill: Borderless solid green background with black text for all cards */}
           <div className="flex items-center gap-1.5 shrink-0">
-            <div className={cn("w-7 h-7 rounded-full flex items-center justify-center shrink-0", item.dateCircleClass)}>
-              <Clock className="w-3.5 h-3.5" />
+            <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-accent text-black">
+              <Clock className="w-3.5 h-3.5 text-black stroke-[2.2]" />
             </div>
-            <div className={cn("px-3 py-1 rounded-full text-xs font-semibold", item.dateBadgeClass)}>
+            <div className="px-3 py-1 rounded-full text-xs font-semibold bg-accent text-black">
               <span>{item.date}</span>
             </div>
           </div>
