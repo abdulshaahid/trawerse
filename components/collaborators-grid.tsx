@@ -71,7 +71,7 @@ export default function CollaboratorsGrid() {
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            We&apos;ve partnered with leading companies worldwide to deliver innovative technology and security solutions.
+            We&apos;ve collaborated with leading companies worldwide to deliver innovative technology and security solutions.
           </motion.p>
         </div>
 
