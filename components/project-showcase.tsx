@@ -154,22 +154,11 @@ const projects: ProjectItem[] = [
     logoUrl: "/projlogo/trawayl.png",
   },
   {
-    id: "stain",
-    title: "Stain — VS Code Productivity Extension",
-    description:
-      "Productivity extension for VS Code that keeps developers focused across large files by highlighting active scopes, edit history, and breadcrumbs.",
-    tags: ["TypeScript", "VS Code API", "Node.js"],
-    liveUrl:
-      "https://marketplace.visualstudio.com/items?itemName=muhammedrashid.stain",
-    imageUrl: "/assets/projects/stain.png",
-    logoUrl: "/assets/projects/stainicon.png",
-  },
-  {
     id: "abdul-shaahid",
     title: "Abdul Shaahid — Personal Portfolio",
     description:
-      "Agenticpersonal portfolio showcasing software engineering craftsmanship, fluid micro-interactions, and high-performance fullstack products.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP"],
+      "Agentic AI powered personal portfolio",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "Agentic AI"],
     liveUrl: "https://abdulshaahid.com",
     imageUrl: "/assets/projects/shah.png",
     logoUrl: "/projlogo/trawerse.ico",
@@ -183,6 +172,17 @@ const projects: ProjectItem[] = [
     liveUrl: "https://dynotech.com",
     videoUrl: "/projvid/deyno.mp4",
     logoUrl: "/projlogo/deyno.ico",
+  },
+  {
+    id: "stain",
+    title: "Stain — VS Code Productivity Extension",
+    description:
+      "Productivity extension for VS Code that keeps developers focused across large files by highlighting active scopes, edit history, and breadcrumbs.",
+    tags: ["TypeScript", "VS Code API", "Node.js"],
+    liveUrl:
+      "https://marketplace.visualstudio.com/items?itemName=muhammedrashid.stain",
+    imageUrl: "/assets/projects/stain.png",
+    logoUrl: "/assets/projects/stainicon.png",
   },
   {
     id: "kerala-startup-carnival",
@@ -296,6 +296,7 @@ const stackIcons: Record<string, string> = {
   Expo: "/skills/expo.svg",
   SQLite: "/skills/sqlite.svg",
   AI: "/skills/ai.svg",
+  "Agentic AI": "/skills/ai.svg",
   Django: "/skills/django.svg",
   PostgreSQL: "/skills/postgresql.svg",
   Docker: "/skills/docker.svg",
