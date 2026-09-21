@@ -14,8 +14,10 @@ const TOPIC_SERVICE_MAP: Record<string, string[]> = {
   "SaaS": ["saas-development", "web-development"],
   "Startup": ["startup-mvp-development"],
   "Design": ["ui-ux-design"],
-  "Software Engineering": ["custom-software-development", "saas-development"],
+  "Software Engineering": ["custom-software-development", "saas-development", "cybersecurity-services"],
   "Development": ["web-development", "custom-software-development"],
+  "Cybersecurity": ["cybersecurity-services"],
+  "Security": ["cybersecurity-services"],
 
   // Common tags → service slugs
   "nextjs": ["web-development", "saas-development"],
@@ -31,7 +33,10 @@ const TOPIC_SERVICE_MAP: Record<string, string[]> = {
   "ios": ["mobile-app-development"],
   "android": ["mobile-app-development"],
   "startup": ["startup-mvp-development"],
-  "architecture": ["saas-development", "custom-software-development"],
+  "architecture": ["saas-development", "custom-software-development", "cybersecurity-services"],
+  "security": ["cybersecurity-services"],
+  "cybersecurity": ["cybersecurity-services"],
+  "devsecops": ["cybersecurity-services"],
 };
 
 // ─── Service → Blog Cross-Linking ────────────────────────────────────────────

@@ -393,6 +393,98 @@ const SERVICE_CONTENT: Record<
     ],
     relatedServices: ["saas-development", "web-development", "ui-ux-design"],
   },
+  "cybersecurity-services": {
+    hero: "Enterprise Cybersecurity & DevSecOps That Protect Your Digital Assets",
+    intro:
+      "In an era of sophisticated cyber threats, security cannot be an afterthought. At Trawerse, we engineer security into the DNA of every digital product. Our cybersecurity and DevSecOps services help businesses identify vulnerabilities, protect critical infrastructure, ensure regulatory compliance, and build resilient systems that withstand adversarial attacks.",
+    sections: [
+      {
+        title: "Security-First Engineering Philosophy",
+        content:
+          "Traditional software development often treats security as a final checklist item before launch. At Trawerse, we practice 'Shift-Left' security — embedding threat modeling, automated code analysis, and architectural hardening into the earliest phases of development. This proactive approach prevents vulnerabilities from reaching production, saving catastrophic costs and protecting brand reputation.\n\nFrom zero-trust network architectures to end-to-end data encryption, we ensure that every API endpoint, database cluster, and client session is fortified against unauthorized access and exploitation.",
+      },
+      {
+        title: "Penetration Testing & Vulnerability Assessments",
+        content:
+          "We perform comprehensive static and dynamic application security testing (SAST/DAST) along with rigorous manual penetration testing. Our security engineers simulate real-world attack vectors to uncover SQL injections, cross-site scripting (XSS), insecure direct object references (IDOR), authentication bypasses, and misconfigured cloud assets.\n\nFollowing every assessment, we deliver detailed remediation roadmaps with prioritized severity scoring, proof-of-concept exploits, and step-by-step code fixes for your engineering team.",
+      },
+      {
+        title: "Cloud & Infrastructure Hardening",
+        content:
+          "Modern cloud environments require dynamic, defense-in-depth protection. We architect and audit infrastructure across AWS, GCP, and Azure, implementing strict Identity & Access Management (IAM), network isolation via VPCs, automated secret rotation with HashiCorp Vault, Web Application Firewalls (WAF), and DDoS mitigation.\n\nWe ensure all storage buckets, databases, and microservice communications enforce modern TLS 1.3 encryption in transit and AES-256 at rest.",
+      },
+      {
+        title: "Regulatory Compliance & Data Privacy",
+        content:
+          "Navigating compliance frameworks can be daunting. We help startups and enterprises prepare for and maintain compliance with standards including SOC 2 Type II, GDPR, HIPAA, and ISO 27001. We implement data governance, audit logging, role-based access control (RBAC), and user consent workflows to keep you audit-ready.",
+      },
+    ],
+    benefits: [
+      {
+        title: "Shift-Left DevSecOps",
+        desc: "Automated vulnerability scanning in CI/CD pipelines catching flaws before code deploys.",
+      },
+      {
+        title: "Zero-Trust Architecture",
+        desc: "Strict verification for every user, device, and API call across your network.",
+      },
+      {
+        title: "End-to-End Encryption",
+        desc: "Military-grade AES-256 and TLS 1.3 encryption protecting data in transit and at rest.",
+      },
+      {
+        title: "Audit & Compliance Ready",
+        desc: "Systems engineered to satisfy SOC 2, GDPR, HIPAA, and industry-specific privacy mandates.",
+      },
+      {
+        title: "24/7 Resilience",
+        desc: "Proactive rate limiting, DDoS mitigation, and robust incident response playbooks.",
+      },
+      {
+        title: "Competitive Advantage",
+        desc: "Demonstrate verified enterprise security to close larger B2B deals and win client trust.",
+      },
+    ],
+    techStack: [
+      "OWASP ZAP",
+      "Burp Suite",
+      "Snyk",
+      "SonarQube",
+      "HashiCorp Vault",
+      "Cloudflare WAF",
+      "AWS IAM & KMS",
+      "Docker & Kubernetes Security",
+      "TLS 1.3",
+      "WireGuard",
+    ],
+    faqs: [
+      {
+        question: "How does Trawerse integrate security into the development lifecycle?",
+        answer:
+          "We follow a Shift-Left DevSecOps model. Security begins during architectural planning with threat modeling. During development, automated SAST/DAST tools and linter rules inspect every pull request. Before release, code undergoes rigorous peer review and penetration testing.",
+      },
+      {
+        question: "What types of penetration testing do you offer?",
+        answer:
+          "We offer web application penetration testing, mobile app security testing (iOS and Android), API vulnerability assessments, and cloud infrastructure audits following the OWASP Top 10 and NIST frameworks.",
+      },
+      {
+        question: "Can you assist with compliance like SOC 2, HIPAA, or GDPR?",
+        answer:
+          "Yes. We design compliant architectures with role-based access controls, immutable audit trails, encryption, and data retention policies tailored to help you pass SOC 2, HIPAA, and GDPR audits smoothly.",
+      },
+      {
+        question: "Do you offer security audits for existing codebases?",
+        answer:
+          "Absolutely. We frequently conduct code security audits and cloud infrastructure reviews for existing platforms, delivering prioritized vulnerability reports and hands-on remediation support.",
+      },
+    ],
+    relatedServices: [
+      "custom-software-development",
+      "saas-development",
+      "web-development",
+    ],
+  },
 };
 
 // ─── Metadata Generator ──────────────────────────────────────────────────────

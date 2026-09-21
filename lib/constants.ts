@@ -2,9 +2,9 @@
 
 export const SITE_URL = "https://trawerse.com";
 export const SITE_NAME = "Trawerse";
-export const SITE_TAGLINE = "Full-Stack Software & Digital Product Studio";
+export const SITE_TAGLINE = "Full-Stack Software, Cybersecurity & Digital Product Studio";
 export const SITE_DESCRIPTION =
-  "Trawerse is a full-stack software and digital product studio. We build high-performance mobile apps, SaaS platforms, ERP & CRM systems, e-commerce, custom software, and modern web applications for startups and enterprises.";
+  "Trawerse is a full-stack software, cybersecurity, and digital product studio. We build high-performance mobile apps, SaaS platforms, ERP & CRM systems, enterprise security solutions, e-commerce, custom software, and modern web applications for startups and enterprises.";
 
 export const COMPANY = {
   name: "Trawerse",
@@ -127,6 +127,22 @@ export const SERVICES: ServiceDefinition[] = [
       "enterprise software development",
       "software development agency",
       "tailored software solutions",
+    ],
+  },
+  {
+    slug: "cybersecurity-services",
+    title: "Cybersecurity & Enterprise Security Services",
+    shortTitle: "Cybersecurity",
+    description:
+      "Enterprise cybersecurity, vulnerability assessments, penetration testing, and zero-trust architectures to safeguard critical infrastructure and sensitive data.",
+    icon: "Shield",
+    keywords: [
+      "cybersecurity services",
+      "enterprise security company",
+      "application security",
+      "penetration testing services",
+      "zero trust architecture",
+      "data protection and compliance",
     ],
   },
 ];

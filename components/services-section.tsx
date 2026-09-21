@@ -12,6 +12,7 @@ import {
   Database,
   Smartphone,
   Settings,
+  ShieldCheck,
 } from "lucide-react";
 
 // Icon animation variants
@@ -249,8 +250,8 @@ const ServicesSection = () => {
               >
                 Connect seamlessly with{" "}
                 <span className="text-accent font-semibold">cutting-edge</span>{" "}
-                technologies and full-stack development services across{" "}
-                <span className="text-accent font-semibold">apps, SaaS, ERP, and software</span> to
+                technologies, <span className="text-accent font-semibold">cybersecurity</span>, and full-stack development services across{" "}
+                <span className="text-accent font-semibold">apps, SaaS, ERP, and secure software</span> to
                 scale your business.
               </motion.p>
 
@@ -278,12 +279,12 @@ const ServicesSection = () => {
                 </div>
                 <blockquote className="text-sm">
                   <p className="italic">
-                    "Trawerse delivers exceptional full-stack software, mobile apps, and enterprise platforms with cutting-edge technology and precision."
+                    "Trawerse delivers exceptional full-stack software, mobile apps, and enterprise platforms engineered with cutting-edge technology, ironclad security, and precision."
                   </p>
                   <div className="mt-2 flex gap-2">
                     <cite className="font-semibold not-italic">Trawerse</cite>
                     <p className="text-muted-foreground">
-                      Full-Stack Software Studio
+                      Full-Stack Software & Security Studio
                     </p>
                   </div>
                 </blockquote>
@@ -332,42 +333,42 @@ const ServicesSection = () => {
                 <Service
                   icon={<Smartphone className="size-9" />}
                   name="Mobile & Web Apps"
-                  description="Native iOS, Android, and responsive web apps engineered for performance."
+                  description="Native iOS, Android, and responsive web apps engineered for speed and security."
                   delay={100}
                   animationType="float"
                 />
                 <Service
                   icon={<Layers className="size-9" />}
                   name="SaaS & Cloud Platforms"
-                  description="Multi-tenant architectures, subscription engines, and scalable backends."
+                  description="Multi-tenant architectures, zero-trust cloud security, and scalable backends."
                   delay={180}
                   animationType="pulse"
                 />
                 <Service
                   icon={<Database className="size-9" />}
                   name="ERP & CRM Systems"
-                  description="Custom enterprise resource planning and CRM automation for operations."
+                  description="Custom enterprise resource planning with role-based access control (RBAC)."
                   delay={260}
                   animationType="rotate"
                 />
                 <Service
                   icon={<Code className="size-9" />}
                   name="Custom Software & CMS"
-                  description="Bespoke enterprise software, headless CMS, and robust API workflows."
+                  description="Bespoke enterprise software, hardened API workflows, and secure infrastructure."
                   delay={340}
                   animationType="bounce"
                 />
                 <Service
-                  icon={<Palette className="size-9" />}
-                  name="E-Commerce Platforms"
-                  description="High-converting digital stores with multi-currency checkout & inventory sync."
+                  icon={<ShieldCheck className="size-9 text-emerald-400" />}
+                  name="Cybersecurity & Protection"
+                  description="Penetration testing, vulnerability audits, zero-trust protocols, and compliance."
                   delay={420}
                   animationType="swing"
                 />
                 <Service
                   icon={<Settings className="size-9" />}
                   name="UI/UX & System Design"
-                  description="Intuitive digital experiences and scalable design systems that convert."
+                  description="Intuitive digital experiences, secure authentication flows, and design systems."
                   delay={500}
                   animationType="spin"
                 />

@@ -4,13 +4,15 @@ import { CTASection } from "@/components/cta-section";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata = generatePageMetadata({
-  title: "About Trawerse — Full-Stack Software & Product Studio",
+  title: "About Trawerse — Full-Stack Software, Cybersecurity & Product Studio",
   description:
-    "Learn about Trawerse, a full-stack software and digital product studio. We build mobile apps, SaaS platforms, ERP & CRM systems, custom software, and modern web applications for startups and enterprises worldwide.",
+    "Learn about Trawerse, a full-stack software, cybersecurity, and digital product studio. We build mobile apps, SaaS platforms, ERP & CRM systems, enterprise security solutions, and custom software for startups and enterprises worldwide.",
   path: "/about",
   keywords: [
     "about Trawerse",
     "software development studio",
+    "cybersecurity studio",
+    "enterprise security company",
     "mobile app development company",
     "SaaS development agency",
     "ERP and CRM software",
@@ -35,9 +37,9 @@ export default function AboutPage() {
           <span className="gradient-text">That Brands Love</span> to Show Off
         </h1>
         <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl">
-          Trawerse is a full-stack software and digital product studio. We specialize in building
-          mobile applications, scalable SaaS platforms, custom ERP & CRM systems, e-commerce, and
-          high-performance web software that help businesses automate, scale, and lead their industries.
+          Trawerse is a full-stack software, cybersecurity, and digital product studio. We specialize in building
+          secure mobile applications, scalable SaaS platforms, custom ERP & CRM systems, e-commerce, and
+          enterprise software that help businesses automate, scale, and lead their industries with confidence.
         </p>
       </header>
 
@@ -118,6 +120,10 @@ export default function AboutPage() {
             {
               title: "UI/UX & Product Design",
               desc: "Research-driven, human-centered design that converts visitors into customers and keeps them coming back.",
+            },
+            {
+              title: "Cybersecurity & Data Protection",
+              desc: "Penetration testing, vulnerability audits, zero-trust architectures, and data compliance to safeguard critical business systems.",
             },
           ].map((service) => (
             <div

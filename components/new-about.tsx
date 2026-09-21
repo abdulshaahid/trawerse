@@ -247,23 +247,24 @@ const NewAbout = () => {
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/80 leading-relaxed">
                     At Trawerse, we build high-performance web platforms, mobile
                     apps, SaaS ecosystems, ERP & CRM systems, and custom software
-                    that drive real business growth. We're digital craftsmen,
-                    engineering scalable architectures and seamless user experiences
-                    that stand out and perform. Every system is built to scale your
-                    operations and elevate your brand.
+                    with enterprise-grade security that drive real business growth.
+                    We're digital craftsmen, engineering scalable architectures,
+                    bulletproof protection, and seamless user experiences that stand
+                    out and perform. Every system is built to safeguard your data,
+                    scale your operations, and elevate your brand.
                   </p>
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/85 leading-relaxed"></p>
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/85 leading-relaxed"></p>
                   <div className="w-14 sm:w-14 md:w-16 h-0.5 bg-accent/50 mx-auto rounded-full" />
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/80 leading-relaxed"></p>
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/90 leading-relaxed font-medium">
-                    At Trawerse, innovation isn't a buzzword — it's our culture.
+                    At Trawerse, innovation and security aren't afterthoughts — they're our core foundation.
                   </p>
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-accent/90 leading-relaxed font-semibold">
-                    We build. We refine. We perfect.
+                    We engineer. We protect. We scale.
                   </p>
                   <p className="text-sm sm:text-base md:text-lg lg:text-lg text-foreground/70 leading-relaxed italic">
-                    Because your brand deserves nothing less than extraordinary.
+                    Because your brand deserves nothing less than extraordinary, ironclad performance.
                   </p>
                 </div>
               </div>
@@ -286,7 +287,7 @@ const NewAbout = () => {
         >
           <div className="scale-50 sm:scale-65 md:scale-100">
             <CurvedLoop
-              marqueeText="Trawerse ✦ Mobile & Web Apps ✦ Scalable SaaS & ERP ✦ CRM & Custom Software ✦ E-Commerce ✦ High Performance ✦"
+              marqueeText="Trawerse ✦ Mobile & Web Apps ✦ Cybersecurity & Protection ✦ Scalable SaaS & ERP ✦ CRM & Custom Software ✦ Data Security ✦ High Performance ✦"
               speed={4}
               curveAmount={100}
               direction="left"

@@ -11,6 +11,7 @@ import {
   Rocket,
   Palette,
   Settings,
+  Shield,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -20,19 +21,22 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Rocket,
   Palette,
   Settings,
+  Shield,
 };
 
 export const metadata = generatePageMetadata({
-  title: "Our Services — Apps, SaaS, ERP, CRM, Custom Software & Web Platforms",
+  title: "Our Services — Cybersecurity, Apps, SaaS, ERP, CRM & Custom Software",
   description:
-    "Trawerse offers full-stack development services across mobile apps, scalable SaaS, ERP & CRM systems, headless CMS, custom software, and modern web platforms. End-to-end digital product engineering.",
+    "Trawerse offers full-stack development and enterprise cybersecurity services across mobile apps, scalable SaaS, ERP & CRM systems, headless CMS, and custom software. Security-first digital engineering.",
   path: "/services",
   keywords: [
+    "cybersecurity services",
+    "enterprise security company",
     "mobile app development services",
     "SaaS development agency",
     "ERP and CRM development company",
     "custom software development company",
-    "e-commerce development",
+    "penetration testing services",
     "web development services",
     "startup MVP development",
     "UI/UX design services",
@@ -58,8 +62,8 @@ export default function ServicesPage() {
         </h1>
         <p className="text-xl text-muted-foreground leading-relaxed">
           From concept to launch and beyond — we offer a full spectrum of
-          services to bring your digital vision to life. Each service is backed
-          by deep technical expertise and a relentless focus on quality.
+          engineering and cybersecurity services to bring your digital vision to life. Each service is backed
+          by deep technical expertise, robust data protection, and a relentless focus on quality.
         </p>
       </header>
 
