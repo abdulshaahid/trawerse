@@ -12,6 +12,7 @@ import Header from "@/components/header";
 import Hero from "@/components/hero";
 import FloatingContact from "@/components/floating-contact";
 import CollaboratorsGrid from "@/components/collaborators-grid";
+import ContributionsSection from "@/components/contributions-section";
 
 // Lazy load heavy components below the fold with optimized loading strategies
 const MarqueeDemo = dynamic(() => import("@/components/ui/marquee-demo"), {
@@ -190,6 +191,11 @@ export default function Home() {
         {/* Project Showcase Section */}
         <div className="relative z-10">
           <ProjectShowcase />
+        </div>
+
+        {/* Our Contributions Section */}
+        <div className="relative z-10">
+          <ContributionsSection />
         </div>
 
         {/* Logos Section */}
