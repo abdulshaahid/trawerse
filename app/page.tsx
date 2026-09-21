@@ -177,88 +177,38 @@ export default function Home() {
         </div>
 
         {/* Services Section */}
-        <div
-          className="relative z-10"
-          style={{
-            position: "relative",
-            contentVisibility: "auto",
-            containIntrinsicSize: "800px 600px",
-            contain: "layout paint style",
-          }}
-        >
+        {/* Services Section */}
+        <div className="relative z-10">
           <ServicesSection />
         </div>
 
         {/* Collaborators Grid Section */}
-        <div
-          className="relative z-10"
-          style={{
-            position: "relative",
-            contentVisibility: "auto",
-            containIntrinsicSize: "1200px 400px",
-            contain: "layout paint style",
-          }}
-        >
+        <div className="relative z-10">
           <CollaboratorsGrid />
         </div>
 
         {/* Project Showcase Section */}
-        <div
-          style={{
-            position: "relative",
-            contentVisibility: "auto",
-            containIntrinsicSize: "1200px 800px",
-            contain: "layout paint style",
-          }}
-        >
+        <div className="relative z-10">
           <ProjectShowcase />
         </div>
 
         {/* Logos Section */}
-        <div
-          style={{
-            position: "relative",
-            contentVisibility: "auto",
-            containIntrinsicSize: "160px 200px",
-            contain: "layout paint style",
-          }}
-        >
+        <div className="relative z-10">
           <MarqueeDemo />
         </div>
 
         {/* Why Choose Trawerse Section */}
-        <div
-          style={{
-            position: "relative",
-            contentVisibility: "auto",
-            containIntrinsicSize: "800px 600px",
-            contain: "layout paint style",
-          }}
-        >
+        <div className="relative z-10">
           <WhyChooseTrawerse />
         </div>
 
         {/* Testimonials Section */}
-        <div
-          style={{
-            position: "relative",
-            contentVisibility: "auto",
-            containIntrinsicSize: "700px 600px",
-            contain: "layout paint style",
-          }}
-        >
+        <div className="relative z-10">
           <Testimonials />
         </div>
 
         {/* Contact Section */}
-        <div
-          style={{
-            position: "relative",
-            contentVisibility: "auto",
-            containIntrinsicSize: "900px 600px",
-            contain: "layout paint style",
-          }}
-        >
+        <div className="relative z-10">
           <ContactSection />
         </div>
 
