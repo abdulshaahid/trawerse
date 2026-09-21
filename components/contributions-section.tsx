@@ -27,12 +27,12 @@ interface Contribution {
 
 const contributions: Contribution[] = [
   {
-    id: "xtract",
+    id: "CareFlow RCM Intelligence",
     category: "Healthcare / RCM",
     categoryIcon: HeartPulse,
     date: "2026",
-    title: "Xtract",
-    overview: "Healthcare RCM automation platform that converts EOB and lockbox documents into structured EDI 835/837 data and processes 100K+ claims daily.",
+    title: "CareFlow RCM Intelligence",
+    overview: "Automated healthcare payment processing that reduces manual work and improves accuracy. Helps manage insurance and payment information quickly and efficiently.",
     percentage: "100K+",
     status: "Claims / Day",
     avatars: [
