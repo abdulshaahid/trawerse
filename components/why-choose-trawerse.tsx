@@ -264,7 +264,7 @@ export function WhyChooseTrawerse() {
                         >
                             <Card className="relative w-full h-full overflow-hidden rounded-3xl backdrop-blur-2xl bg-white/[0.02] border-white/5 transition-all duration-700" style={{ background: 'rgba(255, 255, 255, 0.02)' }}>
                                 <AmbientLight color="rgba(16, 185, 129, 0.15)" duration={8} />
-                                <CardContent className="grid h-full pt-6 sm:grid-cols-2">
+                                <CardContent className="grid h-full pt-6 sm:grid-cols-[1fr_1.15fr] xl:grid-cols-2">
                                     <div className="relative z-10 flex flex-col justify-between space-y-12 lg:space-y-6">
                                         
                                         <motion.div 
@@ -278,55 +278,57 @@ export function WhyChooseTrawerse() {
                                             <p className="text-foreground/50">Deadlines aren&apos;t optional here. We deliver on time — without cutting corners.</p>
                                         </motion.div>
                                     </div>
-                                    <div className="relative flex h-full items-center justify-center mt-3 sm:-my-6 sm:-mr-4 lg:-mt-9 min-h-[280px]">
-                                        {/* Center icon */}
-                                        <motion.div 
-                                            className="absolute size-16 rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-lg overflow-hidden"
-                                            initial={{ scale: 0, rotate: -180, opacity: 0 }}
-                                            whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
-                                            viewport={{ once: true }}
-                                            transition={{ delay: 1, duration: 0.8, type: "spring", stiffness: 180, damping: 15 }}
-                                            whileHover={{ scale: 1.15, rotate: 360, transition: { duration: 0.6, ease: "easeInOut" } }}
-                                        >
-                                            <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
-                                            <Clock className="size-8 text-gray-400 relative z-10" strokeWidth={1.5} />
-                                        </motion.div>
-                                    
-                                    {/* Outer orbit - 4 icons */}
-                                    <OrbitingCircles iconSize={48} radius={120} duration={25}>
-                                        <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-xl overflow-hidden relative">
-                                            <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
-                                            <FontAwesomeIcon icon={faCode} className="text-emerald-400 text-xl relative z-10" />
+                                    <div className="relative flex h-full items-center justify-center mt-3 sm:-my-6 lg:-mt-9 min-h-[280px]">
+                                        <div className="relative flex items-center justify-center size-[280px] shrink-0 scale-100 sm:scale-[0.8] md:scale-[0.82] lg:scale-[0.82] xl:scale-100 origin-center transition-transform duration-300">
+                                            {/* Center icon */}
+                                            <motion.div 
+                                                className="absolute size-16 rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-lg overflow-hidden"
+                                                initial={{ scale: 0, rotate: -180, opacity: 0 }}
+                                                whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
+                                                viewport={{ once: true }}
+                                                transition={{ delay: 1, duration: 0.8, type: "spring", stiffness: 180, damping: 15 }}
+                                                whileHover={{ scale: 1.15, rotate: 360, transition: { duration: 0.6, ease: "easeInOut" } }}
+                                            >
+                                                <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
+                                                <Clock className="size-8 text-gray-400 relative z-10" strokeWidth={1.5} />
+                                            </motion.div>
+                                        
+                                            {/* Outer orbit - 4 icons */}
+                                            <OrbitingCircles iconSize={48} radius={120} duration={25}>
+                                                <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-xl overflow-hidden relative">
+                                                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
+                                                    <FontAwesomeIcon icon={faCode} className="text-emerald-400 text-xl relative z-10" />
+                                                </div>
+                                                <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-xl overflow-hidden relative">
+                                                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
+                                                    <FontAwesomeIcon icon={faTerminal} className="text-blue-400 text-xl relative z-10" />
+                                                </div>
+                                                <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-xl overflow-hidden relative">
+                                                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
+                                                    <FontAwesomeIcon icon={faServer} className="text-purple-400 text-xl relative z-10" />
+                                                </div>
+                                                <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-xl overflow-hidden relative">
+                                                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
+                                                    <FontAwesomeIcon icon={faDatabase} className="text-orange-400 text-xl relative z-10" />
+                                                </div>
+                                            </OrbitingCircles>
+                                            
+                                            {/* Inner orbit - 3 icons, faster */}
+                                            <OrbitingCircles iconSize={36} radius={75} reverse speed={1.5} duration={20}>
+                                                <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-lg overflow-hidden relative">
+                                                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
+                                                    <FontAwesomeIcon icon={faCodeBranch} className="text-pink-400 text-lg relative z-10" />
+                                                </div>
+                                                <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-lg overflow-hidden relative">
+                                                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
+                                                    <FontAwesomeIcon icon={faRocket} className="text-amber-400 text-lg relative z-10" />
+                                                </div>
+                                                <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-lg overflow-hidden relative">
+                                                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
+                                                    <FontAwesomeIcon icon={faCode} className="text-cyan-400 text-lg relative z-10" />
+                                                </div>
+                                            </OrbitingCircles>
                                         </div>
-                                        <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-xl overflow-hidden relative">
-                                            <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
-                                            <FontAwesomeIcon icon={faTerminal} className="text-blue-400 text-xl relative z-10" />
-                                        </div>
-                                        <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-xl overflow-hidden relative">
-                                            <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
-                                            <FontAwesomeIcon icon={faServer} className="text-purple-400 text-xl relative z-10" />
-                                        </div>
-                                        <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-xl overflow-hidden relative">
-                                            <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
-                                            <FontAwesomeIcon icon={faDatabase} className="text-orange-400 text-xl relative z-10" />
-                                        </div>
-                                    </OrbitingCircles>
-                                    
-                                    {/* Inner orbit - 3 icons, faster */}
-                                    <OrbitingCircles iconSize={36} radius={75} reverse speed={1.5} duration={20}>
-                                        <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-lg overflow-hidden relative">
-                                            <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
-                                            <FontAwesomeIcon icon={faCodeBranch} className="text-pink-400 text-lg relative z-10" />
-                                        </div>
-                                        <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-lg overflow-hidden relative">
-                                            <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
-                                            <FontAwesomeIcon icon={faRocket} className="text-amber-400 text-lg relative z-10" />
-                                        </div>
-                                        <div className="size-full rounded-full bg-gradient-to-br from-zinc-950 to-zinc-900  flex items-center justify-center shadow-lg overflow-hidden relative">
-                                            <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-60" />
-                                            <FontAwesomeIcon icon={faCode} className="text-cyan-400 text-lg relative z-10" />
-                                        </div>
-                                    </OrbitingCircles>
                                     </div>
                                 </CardContent>
                             </Card>
