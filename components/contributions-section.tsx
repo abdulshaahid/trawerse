@@ -123,8 +123,8 @@ function ContributionCard({ item }: { item: Contribution }) {
       className={cn(
         "rounded-[32px] sm:rounded-[36px] p-6 sm:p-7 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 min-h-[220px] sm:min-h-[240px]",
         item.isGreenCard 
-          ? "bg-[#a3e6cd] text-black border border-emerald-300/40" 
-          : "bg-[#181818] text-white border border-white/10"
+          ? "bg-[#a3e6cd] text-black" 
+          : "bg-white/[0.04] backdrop-blur-md text-white border border-dashed border-white/20"
       )}
     >
       {/* Top: Pill Badges (Category on Left, Date on Right - exactly like reference) */}
@@ -134,7 +134,7 @@ function ContributionCard({ item }: { item: Contribution }) {
           <div className={cn(
             "inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs font-semibold",
             item.isGreenCard
-              ? "bg-white/80 text-black border border-black/10"
+              ? "bg-white/80 text-black "
               : "bg-[#242424] text-white border border-white/10"
           )}>
             <div className="w-5 h-5 rounded-full bg-black flex items-center justify-center shrink-0">
@@ -199,7 +199,7 @@ function ContributionCard({ item }: { item: Contribution }) {
               height={36}
               className={cn(
                 "w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover",
-                item.isGreenCard ? "border-2 border-[#a3e6cd]" : "border-2 border-[#181818]"
+                item.isGreenCard ? "border-2 border-[#a3e6cd]" : "border-2 border-neutral-900"
               )}
             />
           ))}
