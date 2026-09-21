@@ -111,11 +111,7 @@ export default function SplashScreen() {
           </div>
         </div>
 
-        {/* Numeric Progress percentage */}
-        <div className="mt-3 flex items-center justify-between w-48 sm:w-56 text-[11px] font-mono text-white/40 tracking-wider">
-          <span>INITIALIZING</span>
-          <span>{progress}%</span>
-        </div>
+       
       </div>
     </div>
   );
