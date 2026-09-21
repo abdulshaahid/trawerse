@@ -31,26 +31,21 @@ const Crosshair = ({ className }: { className?: string }) => (
   </svg>
 );
 
-// Reusable logo cell with perfect aspect-square, refined mobile sizing, and 1px border on mobile / 2px on PC
+// Reusable logo cell with perfect aspect-square and absolute inset positioning to prevent iOS Safari flexbox blowout
 const LogoCell = ({ logo, index }: { logo: typeof logos[0]; index: number }) => {
-  const isIndianGov = logo.src.includes("indian-gov");
-
   return (
     <div 
-      className="border-b sm:border-b-2 border-r sm:border-r-2 border-dashed border-[#1a1a1a] w-full aspect-square flex items-center justify-center p-[21px] sm:p-5 lg:p-7 relative hover:bg-white/5 transition-colors group min-w-0 min-h-0"
+      className="border-b sm:border-b-2 border-r sm:border-r-2 border-dashed border-[#1a1a1a] w-full aspect-square relative hover:bg-white/5 transition-colors group min-w-0 min-h-0"
     >
       <div 
-        className={cn(
-          "relative w-full h-full flex items-center justify-center opacity-85 group-hover:opacity-100 transition-opacity duration-300",
-          isIndianGov && "scale-[0.72] sm:scale-100"
-        )}
+        className="absolute inset-4 sm:inset-5 lg:inset-7 flex items-center justify-center opacity-85 group-hover:opacity-100 transition-opacity duration-300"
       >
         <Image 
           src={logo.src} 
           alt={logo.alt} 
           fill 
           unoptimized
-          sizes="(max-width: 640px) 70px, (max-width: 1024px) 160px, 200px"
+          sizes="(max-width: 640px) 80px, (max-width: 1024px) 160px, 200px"
           className="object-contain drop-shadow-sm pointer-events-none" 
           priority={index < 6}
         />

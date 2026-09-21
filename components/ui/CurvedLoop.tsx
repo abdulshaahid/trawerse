@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useEffect, useState, useMemo, useId, FC } from 'react';
 import './CurvedLoop.css';
 
@@ -22,31 +24,120 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
   }, [marqueeText]);
 
   const measureRef = useRef<SVGTextElement | null>(null);
+  const textPathRef = useRef<SVGTextPathElement | null>(null);
+  const offsetRef = useRef<number>(0);
+  const spacingRef = useRef<number>(0);
+  const lastTimeRef = useRef<number>(0);
+  const rafIdRef = useRef<number | null>(null);
+
   const [spacing, setSpacing] = useState(0);
   const uid = useId();
   const pathId = `curve-${uid}`;
   const waveHeight = curveAmount;
   const pathD = `M-200,75 Q100,${75 - waveHeight} 400,75 T1000,75 T1600,75 T2200,75`;
 
-  const textLength = spacing;
-  const totalText = textLength
-    ? Array(Math.ceil(1800 / textLength) + 2)
-        .fill(text)
-        .join('')
-    : text;
-  const ready = spacing > 0;
+  // Provide robust initial fallback so the loop is never blocked or invisible
+  const activeSpacing = spacing > 0 ? spacing : Math.max(100, text.length * 28);
+  const repeatCount = Math.max(5, Math.ceil(3200 / activeSpacing) + 3);
+  const totalText = useMemo(() => text.repeat(repeatCount), [text, repeatCount]);
 
+  // Robust multi-pass text measurement (handles web font loading, resize, orientation changes)
   useEffect(() => {
-    if (measureRef.current) {
-      setSpacing(measureRef.current.getComputedTextLength());
+    const measure = () => {
+      if (measureRef.current) {
+        try {
+          const len = measureRef.current.getComputedTextLength();
+          if (len && len > 0) {
+            spacingRef.current = len;
+            setSpacing((prev) => (Math.abs(prev - len) > 1 ? len : prev));
+          }
+        } catch {
+          // ignore measurement errors
+        }
+      }
+    };
+
+    measure();
+
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(measure).catch(() => {});
     }
+
+    window.addEventListener('resize', measure);
+    const timeoutId = setTimeout(measure, 200);
+
+    return () => {
+      window.removeEventListener('resize', measure);
+      clearTimeout(timeoutId);
+    };
   }, [text, className]);
+
+  // High-performance requestAnimationFrame loop:
+  // Replaces SVG SMIL <animate> which freezes or fails on iOS Safari, WebKit webviews, and low-power modes
+  useEffect(() => {
+    lastTimeRef.current = performance.now();
+
+    const animate = (currentTime: number) => {
+      const delta = (currentTime - (lastTimeRef.current || currentTime)) / 1000;
+      lastTimeRef.current = currentTime;
+
+      // In case spacing wasn't available on first tick, retry measuring
+      if (spacingRef.current <= 0 && measureRef.current) {
+        try {
+          const len = measureRef.current.getComputedTextLength();
+          if (len && len > 0) {
+            spacingRef.current = len;
+            setSpacing(len);
+          }
+        } catch {
+          // ignore
+        }
+      }
+
+      const currentSpacing = spacingRef.current > 0 ? spacingRef.current : Math.max(100, text.length * 28);
+      const velocity = Math.max(10, speed * 60);
+
+      if (direction === 'left') {
+        offsetRef.current -= velocity * delta;
+        if (offsetRef.current <= -currentSpacing) {
+          offsetRef.current = offsetRef.current % currentSpacing;
+        }
+      } else {
+        offsetRef.current += velocity * delta;
+        if (offsetRef.current >= 0) {
+          offsetRef.current = (offsetRef.current % currentSpacing) - currentSpacing;
+        }
+      }
+
+      if (textPathRef.current) {
+        textPathRef.current.setAttribute('startOffset', `${offsetRef.current}px`);
+      }
+
+      rafIdRef.current = requestAnimationFrame(animate);
+    };
+
+    rafIdRef.current = requestAnimationFrame(animate);
+
+    // Prevent huge delta jumps when user switches tabs or unlocks screen
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        lastTimeRef.current = performance.now();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [speed, direction, text]);
 
   return (
     <div
       className="curved-loop-jacket"
       style={{
-        visibility: ready ? 'visible' : 'hidden',
         willChange: 'transform',
         transform: 'translate3d(0, 0, 0)',
         userSelect: 'none',
@@ -62,26 +153,32 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
           textRendering: 'geometricPrecision',
         }}
       >
-        <text ref={measureRef} xmlSpace="preserve" style={{ visibility: 'hidden', opacity: 0, pointerEvents: 'none' }}>
-          {text}
-        </text>
         <defs>
           <path id={pathId} d={pathD} fill="none" stroke="transparent" />
         </defs>
-        {ready && (
-          <text fontWeight="bold" xmlSpace="preserve" className={className}>
-            <textPath href={`#${pathId}`} xmlSpace="preserve">
-              {totalText}
-              <animate 
-                attributeName="startOffset" 
-                from={direction === 'left' ? "0" : `-${spacing}`} 
-                to={direction === 'left' ? `-${spacing}` : "0"} 
-                dur={`${Math.max(1, spacing / (speed * 60))}s`} 
-                repeatCount="indefinite" 
-              />
-            </textPath>
-          </text>
-        )}
+
+        {/* Hidden text matching font size and weight for accurate length measurement */}
+        <text
+          ref={measureRef}
+          xmlSpace="preserve"
+          className={className}
+          fontWeight="bold"
+          style={{
+            position: 'absolute',
+            opacity: 0,
+            pointerEvents: 'none',
+            userSelect: 'none',
+          }}
+        >
+          {text}
+        </text>
+
+        {/* Visible animated marquee text driven by requestAnimationFrame */}
+        <text fontWeight="bold" xmlSpace="preserve" className={className}>
+          <textPath ref={textPathRef} href={`#${pathId}`} xmlSpace="preserve" startOffset="0px">
+            {totalText}
+          </textPath>
+        </text>
       </svg>
     </div>
   );
