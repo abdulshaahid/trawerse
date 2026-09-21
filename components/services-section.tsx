@@ -133,7 +133,7 @@ const Service = memo(({
         willChange: 'transform',
         transition: 'transform 0.3s ease-out',
       }}
-      className="group relative bg-[#121212] hover:bg-[#171717] space-y-4 rounded-2xl border border-[#1a1a1a] hover:border-white/5 p-4 transition-all duration-500 ease-out cursor-default"
+      className="group relative bg-[#121212] hover:bg-[#171717] space-y-2.5 sm:space-y-3.5 rounded-2xl border border-[#1a1a1a] hover:border-white/5 p-3 sm:p-4 transition-all duration-500 ease-out cursor-default"
     >
       {/* Icon layer - deepest */}
       <motion.div
@@ -162,10 +162,10 @@ const Service = memo(({
           willChange: 'transform',
         }}
       >
-        <h3 className="text-sm font-medium transition-all duration-500 ease-out group-hover:text-white group-hover:tracking-wide">
+        <h3 className="text-[13px] sm:text-sm font-medium transition-all duration-500 ease-out group-hover:text-white group-hover:tracking-wide leading-snug">
           {name}
         </h3>
-        <p className="text-muted-foreground line-clamp-2 text-sm transition-colors duration-500 ease-out group-hover:text-gray-300">
+        <p className="text-muted-foreground line-clamp-2 text-xs sm:text-sm transition-colors duration-500 ease-out group-hover:text-gray-300 leading-relaxed">
           {description}
         </p>
       </motion.div>
@@ -180,7 +180,7 @@ const ServicesSection = () => {
   return (
     <section id="services">
       <div className="pt-12 pb-12 md:pt-32 md:pb-16">
-        <div className="mx-auto flex flex-col px-6 md:grid md:max-w-5xl md:grid-cols-2 md:gap-12">
+        <div className="mx-auto flex flex-col px-6 md:grid md:max-w-5xl md:grid-cols-[1fr_1.3fr] lg:grid-cols-2 md:gap-6 lg:gap-12">
           {/* Heading for mobile - shows above service boxes */}
           <motion.h2
             className="block md:hidden text-center text-white/80 text-balance text-4xl font-semibold leading-tight mb-8"
@@ -292,7 +292,7 @@ const ServicesSection = () => {
           </motion.div>
 
           <div
-            className="-mx-6 px-6 sm:mx-auto sm:max-w-md md:-mx-6 md:ml-auto md:mr-0 overflow-visible"
+            className="-mx-6 px-6 sm:mx-auto sm:max-w-md md:mx-0 md:px-0 md:w-full md:max-w-none lg:max-w-md lg:-mx-6 lg:px-6 lg:ml-auto lg:mr-0 overflow-visible"
             style={{
               perspective: "1200px",
               WebkitMaskImage:
@@ -316,7 +316,7 @@ const ServicesSection = () => {
               style={{ willChange: 'transform', transformOrigin: 'center center', transformStyle: 'preserve-3d' }}
             >
               <motion.div
-                className="bg-[#0d0d0d] rounded-3xl border border-white/5 p-3 shadow-lg md:pb-12 overflow-visible"
+                className="bg-[#0d0d0d] rounded-3xl border border-white/5 p-2.5 sm:p-3 shadow-lg md:pb-12 overflow-visible"
                 initial={{ scale: 0.88, rotateX: 8 }}
                 whileInView={{ scale: 1, rotateX: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
@@ -328,7 +328,7 @@ const ServicesSection = () => {
                   damping: 22,
                 }}
               >
-              <div className="grid grid-cols-2 gap-2 overflow-visible">
+              <div className="grid grid-cols-2 gap-2 sm:gap-2.5 overflow-visible">
                 <Service
                   icon={<Smartphone className="size-9" />}
                   name="Mobile & Web Apps"

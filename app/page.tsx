@@ -13,6 +13,7 @@ import Hero from "@/components/hero";
 import FloatingContact from "@/components/floating-contact";
 import CollaboratorsGrid from "@/components/collaborators-grid";
 import ContributionsSection from "@/components/contributions-section";
+import SplashScreen from "@/components/splash-screen";
 
 // Lazy load heavy components below the fold with optimized loading strategies
 const MarqueeDemo = dynamic(() => import("@/components/ui/marquee-demo"), {
@@ -157,14 +158,16 @@ export default function Home() {
             left: cursorX,
             top: cursorY,
             background:
-              "radial-gradient(circle, rgba(100, 220, 150, 0.12) 0%, rgba(100, 220, 150, 0.06) 20%, rgba(100, 220, 150, 0.03) 40%, transparent 60%)",
-            filter: "blur(40px)",
+              "radial-gradient(circle, rgba(100, 220, 150, 0.09) 0%, rgba(100, 220, 150, 0.04) 25%, rgba(100, 220, 150, 0.015) 50%, transparent 70%)",
           }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.2 }}
         />
       )}
+
+      {/* Full Page Branded Splash Screen */}
+      <SplashScreen />
 
       <Header />
       <FloatingContact />

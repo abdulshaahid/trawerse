@@ -6,7 +6,7 @@ export function SiteHeader() {
   return (
     <header className="fixed top-0 w-full z-[100] py-4">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav className="flex items-center justify-between bg-[#0a0a0a]/80 backdrop-blur-2xl border border-white/5 rounded-full px-4 py-2.5">
+        <nav className="flex items-center justify-between bg-[#0c0c0e]/95 border border-white/10 rounded-full px-4 py-2.5">
           {/* Logo */}
           <Link href="/" className="flex items-center hover:opacity-80 transition-opacity">
             <Image

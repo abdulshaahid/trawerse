@@ -16,9 +16,15 @@ export function CTASection({
   return (
     <section className="relative py-24 md:py-32 overflow-hidden">
       <div className="relative max-w-4xl mx-auto px-4 text-center">
-        <div className="bg-white/[0.05] backdrop-blur-3xl rounded-[3rem] px-8 py-12 relative overflow-hidden shadow-2xl">
+        <div className="bg-[#0e0e11] border border-white/10 rounded-[3rem] px-8 py-12 relative overflow-hidden shadow-2xl">
           {/* Subtle glow inside the card */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-[400px] bg-accent/10 rounded-full blur-[100px] pointer-events-none" />
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-[400px] rounded-full pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%)",
+            }}
+          />
           
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 relative z-10">
             {headline}

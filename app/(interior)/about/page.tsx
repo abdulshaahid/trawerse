@@ -73,9 +73,15 @@ export default function AboutPage() {
       {/* Our Mission */}
       <section className="mb-16">
         <h2 className="text-2xl md:text-3xl font-bold mb-6">Our Mission</h2>
-        <div className="bg-white/[0.05] backdrop-blur-3xl rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-2xl">
+        <div className="bg-[#0e0e11] border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-2xl">
           {/* Subtle glow inside the card */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+          <div
+            className="absolute top-0 right-0 w-64 h-64 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%)",
+            }}
+          />
           <blockquote className="text-xl md:text-2xl font-medium text-white leading-relaxed relative z-10">
             "To empower businesses with premium digital products that drive
             growth, delight users, and set new standards for quality in software
@@ -116,7 +122,7 @@ export default function AboutPage() {
           ].map((service) => (
             <div
               key={service.title}
-              className="bg-white/[0.05] backdrop-blur-2xl rounded-3xl p-8 hover:bg-white/[0.08] transition-all duration-300 group shadow-xl"
+              className="bg-[#0e0e11] border border-white/5 rounded-3xl p-8 hover:bg-white/[0.06] transition-all duration-300 group shadow-xl"
             >
               <h3 className="text-lg font-semibold mb-3 group-hover:text-white transition-colors">
                 {service.title}
@@ -177,7 +183,7 @@ export default function AboutPage() {
           ].map((tech) => (
             <span
               key={tech}
-              className="px-4 py-2 text-sm text-muted-foreground bg-white/[0.08] backdrop-blur-xl rounded-full hover:bg-white/[0.12] hover:text-white transition-all duration-300"
+              className="px-4 py-2 text-sm text-muted-foreground bg-white/[0.06] border border-white/5 rounded-full hover:bg-white/[0.12] hover:text-white transition-all duration-300"
             >
               {tech}
             </span>

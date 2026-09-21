@@ -274,7 +274,7 @@ export default function SystemMonitor() {
 
   return (
     <div className="w-full h-full">
-      <Card className="w-full bg-zinc-950 backdrop-blur-sm border-none shadow-lg relative overflow-hidden" style={{ background: '#0a0a0c' }}>
+      <Card className="w-full bg-zinc-950 border-none shadow-lg relative overflow-hidden" style={{ background: '#0a0a0c' }}>
         {/* Light hitting effect */}
         <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none" />
         

@@ -14,7 +14,13 @@ export default function InteriorLayout({
         className="pointer-events-none fixed -top-32 -left-32 z-0"
         aria-hidden="true"
       >
-        <div className="h-[800px] w-[800px] rounded-full bg-[#11ae62]/[0.12] blur-[160px] animate-[pulse_4s_ease-in-out_infinite]" />
+        <div
+          className="h-[800px] w-[800px] rounded-full animate-[pulse_4s_ease-in-out_infinite]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(17, 174, 98, 0.10) 0%, transparent 70%)",
+          }}
+        />
       </div>
 
       {/* ==========  AMBIENT LIGHT — BOTTOM-RIGHT  ========== */}
@@ -22,7 +28,13 @@ export default function InteriorLayout({
         className="pointer-events-none fixed -bottom-32 -right-32 z-0"
         aria-hidden="true"
       >
-        <div className="h-[800px] w-[800px] rounded-full bg-[#11ae62]/[0.10] blur-[160px] animate-[pulse_5s_ease-in-out_infinite_1s]" />
+        <div
+          className="h-[800px] w-[800px] rounded-full animate-[pulse_5s_ease-in-out_infinite_1s]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(17, 174, 98, 0.08) 0%, transparent 70%)",
+          }}
+        />
       </div>
 
       {/* Navbar */}

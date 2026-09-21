@@ -23,7 +23,7 @@ export function RelatedArticles({
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group bg-white/[0.03] backdrop-blur-xl shadow-lg border-none rounded-2xl p-6 hover:bg-white/[0.08] transition-all duration-300"
+            className="group bg-white/[0.04] shadow-lg border border-white/5 rounded-2xl p-6 hover:bg-white/[0.08] transition-all duration-300"
           >
             <span className="text-xs text-accent font-medium">
               {post.category}
@@ -65,7 +65,7 @@ export function RelatedServices({
           <Link
             key={service.slug}
             href={`/services/${service.slug}`}
-            className="group bg-white/[0.03] backdrop-blur-xl border-none rounded-xl p-5 hover:bg-white/[0.08] transition-all duration-300"
+            className="group bg-white/[0.04] border border-white/5 rounded-xl p-5 hover:bg-white/[0.08] transition-all duration-300"
           >
             <h3 className="text-sm font-semibold mb-1.5 group-hover:text-accent transition-colors">
               {service.shortTitle}

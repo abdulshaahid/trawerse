@@ -62,7 +62,7 @@ const Footer = memo(function Footer() {
   return (
     <footer className="relative w-full flex flex-col items-center justify-center rounded-t-4xl md:rounded-t-6xl border-t bg-black px-6 py-12 lg:py-16">
       <div className="absolute inset-0 bg-[radial-gradient(35%_128px_at_50%_0%,theme(backgroundColor.white/8%),transparent)] pointer-events-none rounded-t-4xl md:rounded-t-6xl" />
-      <div className="bg-foreground/20 absolute top-0 right-1/2 left-1/2 h-px w-1/3 -translate-x-1/2 -translate-y-1/2 rounded-full blur" />
+      <div className="bg-foreground/20 absolute top-0 right-1/2 left-1/2 h-px w-1/3 -translate-x-1/2 -translate-y-1/2 rounded-full" />
 
       <div className="relative grid w-full max-w-7xl mx-auto gap-8 xl:grid-cols-3 xl:gap-8">
         <AnimatedContainer className="space-y-4 flex flex-col items-center xl:items-start">
@@ -157,8 +157,8 @@ function AnimatedContainer({
 
   return (
     <motion.div
-      initial={{ filter: "blur(4px)", translateY: -8, opacity: 0 }}
-      whileInView={{ filter: "blur(0px)", translateY: 0, opacity: 1 }}
+      initial={{ translateY: -8, opacity: 0 }}
+      whileInView={{ translateY: 0, opacity: 1 }}
       viewport={{ once: true }}
       transition={{ delay, duration: 0.8 }}
       className={className}

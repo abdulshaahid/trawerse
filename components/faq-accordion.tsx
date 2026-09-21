@@ -15,7 +15,7 @@ export function FAQAccordion({ items }: { items: FAQItem[] }) {
       {items.map((item, index) => (
         <div
           key={index}
-          className="bg-white/[0.03] backdrop-blur-xl rounded-2xl overflow-hidden hover:bg-white/[0.08] transition-all duration-300 border-none shadow-lg"
+          className="bg-white/[0.04] border border-white/5 rounded-2xl overflow-hidden hover:bg-white/[0.08] transition-all duration-300 shadow-lg"
         >
           <button
             onClick={() => setOpenIndex(openIndex === index ? null : index)}

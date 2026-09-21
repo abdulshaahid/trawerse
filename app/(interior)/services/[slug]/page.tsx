@@ -496,7 +496,7 @@ export default async function ServicePage({
           {content.benefits.map((benefit, index) => (
             <div
               key={index}
-              className="bg-white/[0.03] backdrop-blur-xl border-none shadow-lg rounded-2xl p-6 hover:bg-white/[0.08] transition-all duration-300"
+              className="bg-[#0e0e11] border border-white/5 shadow-lg rounded-2xl p-6 hover:bg-white/[0.06] transition-all duration-300"
             >
               <h3 className="text-sm font-semibold mb-2">{benefit.title}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -516,7 +516,7 @@ export default async function ServicePage({
           {content.techStack.map((tech) => (
             <span
               key={tech}
-              className="px-4 py-2 text-sm text-muted-foreground bg-white/[0.08] backdrop-blur-xl border-none rounded-full hover:bg-white/[0.12] hover:text-white transition-colors"
+              className="px-4 py-2 text-sm text-muted-foreground bg-white/[0.06] border border-white/5 rounded-full hover:bg-white/[0.12] hover:text-white transition-colors"
             >
               {tech}
             </span>
@@ -543,7 +543,7 @@ export default async function ServicePage({
               <Link
                 key={rs.slug}
                 href={`/services/${rs.slug}`}
-                className="bg-white/[0.03] backdrop-blur-xl border-none shadow-lg rounded-2xl p-6 hover:bg-white/[0.08] transition-all duration-300 group"
+                className="bg-[#0e0e11] border border-white/5 shadow-lg rounded-2xl p-6 hover:bg-white/[0.06] transition-all duration-300 group"
               >
                 <h3 className="text-sm font-semibold mb-2 group-hover:text-white transition-colors">
                   {rs.shortTitle}

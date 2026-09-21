@@ -73,7 +73,7 @@ export function ExpandableTabs({
       ref={outsideClickRef}
       className={cn(
         "flex items-center gap-2 rounded-3xl p-1 min-h-[48px]",
-        "bg-white/8 backdrop-blur-xl border border-white/4 shadow-lg",
+        "bg-[#0e0e11]/95 border border-white/10 shadow-xl",
         className
       )}
       style={{
@@ -116,7 +116,7 @@ export function ExpandableTabs({
             className={cn(
               "relative flex items-center rounded-3xl text-sm font-medium transition-colors duration-300 flex-shrink-0",
               isSelected
-                ? "text-white bg-white/0 backdrop-blur-sm shadow-md"
+                ? "text-white bg-white/15 shadow-md"
                 : "text-gray-300 hover:text-white hover:bg-white/15"
             )}
             initial={{

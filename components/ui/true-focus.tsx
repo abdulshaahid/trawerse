@@ -4,6 +4,7 @@ interface TrueFocusProps {
   sentence?: string;
   manualMode?: boolean;
   blurAmount?: number;
+  inactiveOpacity?: number;
   borderColor?: string;
   glowColor?: string;
   animationDuration?: number;
@@ -16,6 +17,7 @@ const TrueFocus: React.FC<TrueFocusProps> = ({
   sentence = 'True Focus',
   manualMode = false,
   blurAmount = 5,
+  inactiveOpacity = 0.25,
   borderColor = 'green',
   glowColor = 'rgba(0, 255, 0, 0.6)',
   animationDuration = 0.5,
@@ -108,8 +110,8 @@ const TrueFocus: React.FC<TrueFocusProps> = ({
             }}
             className={`relative cursor-pointer ${wordClassName}`}
             style={{
-              filter: isActive ? 'blur(0px)' : `blur(${blurAmount}px)`,
-              transition: `filter ${animationDuration}s ease`,
+              opacity: isActive ? 1 : inactiveOpacity,
+              transition: `opacity ${animationDuration}s ease`,
               // GPU acceleration hint
               transform: 'translateZ(0)',
             } as React.CSSProperties}

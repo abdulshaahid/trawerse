@@ -502,19 +502,7 @@ body {
     contain: content;
   }
 
-  /* Ensure backdrop-filter works on mobile browsers */
-  .backdrop-blur-2xl {
-    -webkit-backdrop-filter: blur(40px);
-    backdrop-filter: blur(40px);
-  }
 
-  /* Mobile Safari specific fix */
-  @supports (-webkit-backdrop-filter: blur(1px)) {
-    .backdrop-blur-2xl {
-      -webkit-backdrop-filter: blur(40px) saturate(180%);
-      backdrop-filter: blur(40px) saturate(180%);
-    }
-  }
 
   /* Ensure smooth transitions */
   * {

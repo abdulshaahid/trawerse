@@ -71,7 +71,7 @@ export default function ServicesPage() {
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="group bg-white/[0.05] backdrop-blur-2xl rounded-3xl p-8 hover:bg-white/[0.08] transition-all duration-300 flex flex-col relative overflow-hidden shadow-xl"
+              className="group bg-[#0e0e11] border border-white/5 rounded-3xl p-8 hover:bg-white/[0.06] transition-all duration-300 flex flex-col relative overflow-hidden shadow-xl"
             >
               <JsonLd
                 data={serviceSchema({
@@ -138,7 +138,7 @@ export default function ServicesPage() {
           ].map((phase) => (
             <div
               key={phase.step}
-              className="text-center  backdrop-blur-2xl rounded-3xl  transition-all duration-300 shadow-xl"
+              className="text-center bg-[#0e0e11] border border-white/5 rounded-3xl p-6 transition-all duration-300 shadow-xl"
             >
               <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/8 text-white text-xs font-bold tracking-widest mb-4">
                 {phase.step}

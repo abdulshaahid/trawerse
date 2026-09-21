@@ -11,7 +11,6 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
 }
-import { GooeyText } from "@/components/ui/gooey-text-morphing";
 import TrueFocus from "@/components/ui/true-focus";
 import { ArrowDown, Eye, Code2, Palette, Layout, Database, Server, Smartphone, Globe, Cpu, Layers, Monitor, PenTool, Terminal, Cloud, Shield } from "lucide-react";
 
@@ -490,7 +489,11 @@ const Hero = () => {
       {/* Background ambient glow - unclipped so it spreads seamlessly under into about section */}
       <div className="absolute inset-0 z-0 overflow-visible pointer-events-none">
         <div
-          className="absolute -bottom-48 -right-24 sm:-bottom-72 sm:-right-36 w-[550px] h-[550px] sm:w-[850px] sm:h-[850px] bg-accent/6 rounded-full blur-[100px] pointer-events-none -z-10"
+          className="absolute -bottom-48 -right-24 sm:-bottom-72 sm:-right-36 w-[550px] h-[550px] sm:w-[850px] sm:h-[850px] rounded-full pointer-events-none -z-10"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, rgba(16, 185, 129, 0.02) 40%, transparent 70%)",
+          }}
         />
       </div>
 
@@ -537,7 +540,7 @@ const Hero = () => {
                 style={{ willChange: "opacity, transform" }}
               >
                 {/* Shimmering Background */}
-                <div className="absolute inset-0 bg-white/5 border border-white/5 backdrop-blur-lg rounded-full" />
+                <div className="absolute inset-0 bg-[#141416]/90 border border-white/10 rounded-full" />
                 <motion.div
                   className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-[-20deg]"
                   animate={{
@@ -593,7 +596,6 @@ const Hero = () => {
               <TrueFocus
                 sentence="Builds Your Dream, Perfectly."
                 manualMode={false}
-                blurAmount={3.5}
                 borderColor="rgba(74, 222, 128, 0.74)"
                 glowColor="rgba(74, 222, 128, 0.74)"
                 animationDuration={0.6}

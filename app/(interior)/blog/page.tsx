@@ -51,7 +51,7 @@ export default function BlogPage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group bg-white/[0.05] shadow-xl backdrop-blur-2xl border-none rounded-3xl overflow-hidden hover:bg-white/[0.08] transition-all duration-300 flex flex-col"
+                className="group bg-[#0e0e11] border border-white/5 shadow-xl rounded-3xl overflow-hidden hover:bg-white/[0.06] transition-all duration-300 flex flex-col"
               >
                
                 <div className="p-6">
@@ -97,7 +97,7 @@ export default function BlogPage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group flex flex-col md:flex-row md:items-center gap-5 bg-white/[0.03] backdrop-blur-xl border-none shadow-lg rounded-2xl p-6 hover:bg-white/[0.08] transition-all duration-300"
+                className="group flex flex-col md:flex-row md:items-center gap-5 bg-[#0e0e11] border border-white/5 shadow-lg rounded-2xl p-6 hover:bg-white/[0.06] transition-all duration-300"
               >
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">

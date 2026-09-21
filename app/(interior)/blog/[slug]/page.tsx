@@ -109,7 +109,7 @@ const mdxComponents = {
   ),
   pre: (props: React.HTMLAttributes<HTMLPreElement>) => (
     <pre
-      className="bg-white/[0.05] shadow-inner backdrop-blur-xl border-none rounded-2xl p-5 overflow-x-auto mb-6 text-sm"
+      className="bg-[#0e0e11] border border-white/5 shadow-inner rounded-2xl p-5 overflow-x-auto mb-6 text-sm"
       {...props}
     />
   ),
@@ -259,7 +259,7 @@ export default async function BlogPostPage({
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-4 py-2 text-xs text-muted-foreground bg-white/[0.03] backdrop-blur-md border-none rounded-full"
+                  className="px-4 py-2 text-xs text-muted-foreground bg-white/[0.06] border border-white/5 rounded-full"
                 >
                   {tag}
                 </span>
@@ -278,7 +278,7 @@ export default async function BlogPostPage({
               <Link
                 key={related.slug}
                 href={`/blog/${related.slug}`}
-                className="group bg-white/[0.03] backdrop-blur-xl shadow-lg border-none rounded-2xl p-6 hover:bg-white/[0.08] transition-all duration-300"
+                className="group bg-[#0e0e11] border border-white/5 shadow-lg rounded-2xl p-6 hover:bg-white/[0.06] transition-all duration-300"
               >
                 <span className="text-xs text-accent font-medium">
                   {related.category}

@@ -166,8 +166,8 @@ function MetricCard({ metric, delay }: { metric: Metric; delay: number }) {
   return (
     <motion.div
       className="group relative flex items-center gap-3 p-1.5 rounded-xl transition-colors"
-      initial={{ opacity: 0, x: -30, filter: "blur(4px)" }}
-      whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, x: -30 }}
+      whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ 
