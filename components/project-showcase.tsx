@@ -4,7 +4,7 @@ import React, { useRef, useEffect, useState } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Github, ExternalLink } from "lucide-react"
-import { CrosshairMarker, GreenHighlight } from "@/components/ui/geometric"
+import { CrosshairMarker } from "@/components/ui/geometric"
 import { VIEWPORT_CONFIG, SMOOTH_EASE, GPU_LAYER } from "@/lib/motion"
 
 interface ProjectItem {
@@ -307,35 +307,49 @@ const stackIcons: Record<string, string> = {
 export default function ProjectShowcase() {
   return (
     <section id="work" className="relative scroll-mt-24 w-full py-16 md:py-24">
-      {/* Central Content Container with 1px border bounds */}
-      <div className="w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] md:w-[calc(100%-5rem)] lg:max-w-[1220px] xl:max-w-[1300px] mx-auto border-l border-r border-zinc-800/90 relative bg-[#09090b]/90 backdrop-blur-sm">
-        {/* Section Header Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_CONFIG}
-          transition={{ duration: 0.42, ease: SMOOTH_EASE }}
-          style={GPU_LAYER}
-          className="px-6 sm:px-10 lg:px-12 py-8 sm:py-10 border-b border-dashed border-zinc-800/90 flex flex-col md:flex-row md:items-end justify-between gap-4"
-        >
-          <div>
-            <div className="text-xs font-mono text-accent tracking-widest uppercase mb-2">
-              Featured Portfolio
-            </div>
-            <h2 className="font-bricolage text-xl sm:text-2xl lg:text-3xl text-zinc-100 leading-snug max-w-2xl text-pretty font-semibold">
-              Selected digital products,{" "}
-              <GreenHighlight delay={0.12}>
-                client systems, and technical experiments
-              </GreenHighlight>
-            </h2>
-          </div>
-          <div className="text-xs font-mono text-zinc-500 shrink-0">
-            {projects.length} PROJECTS DISPLAYED
-          </div>
-        </motion.div>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+        {/* Previous Section Title & Description Design */}
+        <div className="mb-10 space-y-2">
+          <motion.h2
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold overflow-hidden"
+            initial={{ opacity: 0, x: -100, filter: "blur(10px)" }}
+            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{
+              duration: 0.8,
+              ease: [0.22, 1, 0.36, 1],
+              delay: 0.2,
+            }}
+          >
+            <span className="bg-gradient-to-b from-gray-200 via-white to-gray-300 bg-clip-text text-transparent">
+              Our{" "}
+            </span>
+            <span className="text-accent">Projects</span>
+          </motion.h2>
+          <motion.p
+            className="text-white/70 text-lg md:text-xl max-w-2xl"
+            initial={{ opacity: 0, x: -80, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{
+              duration: 0.7,
+              ease: [0.22, 1, 0.36, 1],
+              delay: 0.4,
+            }}
+          >
+            Explore our portfolio of exceptional digital experiences
+          </motion.p>
+        </div>
 
-        {/* Grid: 1 Column on Mobile & Tablet, 2 Columns on Desktop (xl+) */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 relative">
+        {/* Central Content Container with 1px border bounds (No special background color) */}
+        <div className="border-t border-l border-r border-zinc-800/90 relative">
+          {/* Top Crosshairs */}
+          <CrosshairMarker className="top-0 left-0" />
+          <CrosshairMarker className="top-0 left-full" />
+          <CrosshairMarker className="hidden xl:flex top-0 left-1/2" />
+
+          {/* Grid: 1 Column on Mobile & Tablet, 2 Columns on Desktop (xl+) */}
+          <div className="grid grid-cols-1 xl:grid-cols-2 relative">
           {projects.map((project, index) => {
             const isLeftCol = index % 2 === 0
 
@@ -482,10 +496,14 @@ export default function ProjectShowcase() {
             )
           })}
 
-          {/* Bottom center intersection crosshair for desktop 2-column divider */}
+          {/* Bottom intersection crosshairs */}
           <CrosshairMarker className="hidden xl:flex top-full left-1/2" />
+          <CrosshairMarker className="top-full left-0" />
+          <CrosshairMarker className="top-full left-full" />
         </div>
       </div>
-    </section>
+    </div>
+  </section>
   )
 }
+
