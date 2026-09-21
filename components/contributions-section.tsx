@@ -150,7 +150,7 @@ function ContributionCard({ item }: { item: Contribution }) {
   return (
     <div
       className={cn(
-        "rounded-[32px] sm:rounded-[36px] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 bg-white/[0.04] backdrop-blur-md text-white border border-dashed border-white/20  group",
+        "rounded-[32px] sm:rounded-[36px] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 bg-white/[0.03] backdrop-blur-md text-white border border-dashed border-white/20  group",
         item.colSpanClass
       )}
     >
@@ -197,7 +197,7 @@ function ContributionCard({ item }: { item: Contribution }) {
           {item.keyAreas.map((tag) => (
             <span
               key={tag}
-              className="text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/[0.05] text-neutral-300 border border-white/[0.08] group-hover:border-white/20 transition-colors"
+              className="text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/[0.05] text-neutral-300  group-hover:border-white/20 transition-colors"
             >
               {tag}
             </span>
@@ -206,7 +206,7 @@ function ContributionCard({ item }: { item: Contribution }) {
       </div>
 
       {/* Bottom Row: Metric on Left, Avatars on Right */}
-      <div className="flex items-end justify-between pt-5 sm:pt-6 mt-6 border-t border-white/5">
+      <div className="flex items-end justify-between pt-5 sm:pt-6 mt-6 ">
         <div>
           <div className={cn(
             "font-bold tracking-tight text-white",
@@ -266,24 +266,7 @@ export default function ContributionsSection() {
           ))}
         </div>
 
-        {/* Core Technologies Pill Strip */}
-        <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-dashed border-white/15">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400 shrink-0">
-              Core Technologies:
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {coreTechnologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="text-xs font-medium px-3 py-1 rounded-full bg-white/[0.04] text-neutral-300 border border-white/10  hover:text-white transition-colors"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+        
       </div>
     </section>
   );
