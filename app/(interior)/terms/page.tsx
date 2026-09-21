@@ -36,9 +36,9 @@ export default function TermsPage() {
         <section>
           <h2 className="text-xl font-semibold mb-3">2. Services</h2>
           <p className="text-muted-foreground leading-relaxed">
-            {COMPANY.name} provides digital product development services
-            including web development, mobile app development, SaaS development,
-            UI/UX design, MVP development, and custom software development. The
+            {COMPANY.name} provides full-stack digital product and software development services
+            including mobile app development, SaaS platforms, ERP & CRM systems, e-commerce,
+            headless CMS, custom enterprise software, and web applications. The
             specific scope, deliverables, timeline, and pricing for each project
             are defined in individual project agreements.
           </p>

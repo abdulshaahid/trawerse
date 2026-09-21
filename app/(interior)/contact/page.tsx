@@ -5,14 +5,15 @@ import { COMPANY } from "@/lib/constants";
 export const metadata = generatePageMetadata({
   title: "Contact Trawerse — Get a Free Project Consultation",
   description:
-    "Get in touch with Trawerse for your next web development, mobile app, or SaaS project. Free consultation and project estimate. Let's build something amazing together.",
+    "Get in touch with Trawerse for your next mobile app, SaaS platform, ERP/CRM, custom software, or e-commerce project. Free consultation and project estimate.",
   path: "/contact",
   keywords: [
     "contact Trawerse",
-    "web development consultation",
+    "software development consultation",
     "app development quote",
-    "hire web developer",
-    "software development inquiry",
+    "SaaS development inquiry",
+    "ERP and CRM consultation",
+    "hire software developers",
   ],
 });
 

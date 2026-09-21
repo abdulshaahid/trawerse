@@ -22,8 +22,7 @@ export function SiteFooter() {
               />
             </Link>
             <p className="text-muted-foreground text-sm max-w-xs leading-relaxed">
-              Premium development studio. We build
-              high-performance websites, mobile apps, and SaaS platforms.
+              Full-stack software studio. We engineer high-performance mobile apps, SaaS platforms, ERP & CRM systems, e-commerce, and custom software.
             </p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground pt-4 border-t border-white/5">
               <span>Crafted by</span>

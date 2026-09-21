@@ -249,9 +249,9 @@ const ServicesSection = () => {
               >
                 Connect seamlessly with{" "}
                 <span className="text-accent font-semibold">cutting-edge</span>{" "}
-                web technologies and services to{" "}
-                <span className="text-accent font-semibold">elevate</span> your
-                digital presence.
+                technologies and full-stack development services across{" "}
+                <span className="text-accent font-semibold">apps, SaaS, ERP, and software</span> to
+                scale your business.
               </motion.p>
 
               <motion.div
@@ -278,13 +278,12 @@ const ServicesSection = () => {
                 </div>
                 <blockquote className="text-sm">
                   <p className="italic">
-                    "Trawerse delivers exceptional web solutions with
-                    cutting-edge technology and unmatched attention to detail."
+                    "Trawerse delivers exceptional full-stack software, mobile apps, and enterprise platforms with cutting-edge technology and precision."
                   </p>
                   <div className="mt-2 flex gap-2">
                     <cite className="font-semibold not-italic">Trawerse</cite>
                     <p className="text-muted-foreground">
-                      Premium Web Development
+                      Full-Stack Software Studio
                     </p>
                   </div>
                 </blockquote>
@@ -331,44 +330,44 @@ const ServicesSection = () => {
               >
               <div className="grid grid-cols-2 gap-2 overflow-visible">
                 <Service
-                  icon={<Palette className="size-9" />}
-                  name="Web Design & Development"
-                  description="Custom websites built with modern technologies and best practices."
+                  icon={<Smartphone className="size-9" />}
+                  name="Mobile & Web Apps"
+                  description="Native iOS, Android, and responsive web apps engineered for performance."
                   delay={100}
                   animationType="float"
                 />
                 <Service
                   icon={<Layers className="size-9" />}
-                  name="UI/UX Design"
-                  description="Intuitive user experiences that delight and convert."
+                  name="SaaS & Cloud Platforms"
+                  description="Multi-tenant architectures, subscription engines, and scalable backends."
                   delay={180}
                   animationType="pulse"
                 />
                 <Service
-                  icon={<Code className="size-9" />}
-                  name="Web Applications"
-                  description="Scalable web apps built with cutting-edge frameworks."
+                  icon={<Database className="size-9" />}
+                  name="ERP & CRM Systems"
+                  description="Custom enterprise resource planning and CRM automation for operations."
                   delay={260}
                   animationType="rotate"
                 />
                 <Service
-                  icon={<Smartphone className="size-9" />}
-                  name="Mobile App, SaaS & Softwares"
-                  description="Custom mobile apps, scalable SaaS platforms, and robust software solutions."
+                  icon={<Code className="size-9" />}
+                  name="Custom Software & CMS"
+                  description="Bespoke enterprise software, headless CMS, and robust API workflows."
                   delay={340}
                   animationType="bounce"
                 />
                 <Service
-                  icon={<Database className="size-9" />}
-                  name="CRM & Systems"
-                  description="Custom CRM and enterprise solutions for your business."
+                  icon={<Palette className="size-9" />}
+                  name="E-Commerce Platforms"
+                  description="High-converting digital stores with multi-currency checkout & inventory sync."
                   delay={420}
                   animationType="swing"
                 />
                 <Service
                   icon={<Settings className="size-9" />}
-                  name="Hosting & Maintenance"
-                  description="Reliable hosting with ongoing support and maintenance."
+                  name="UI/UX & System Design"
+                  description="Intuitive digital experiences and scalable design systems that convert."
                   delay={500}
                   animationType="spin"
                 />

@@ -23,16 +23,17 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 export const metadata = generatePageMetadata({
-  title: "Our Services — Web, Mobile, SaaS & Custom Software Development",
+  title: "Our Services — Apps, SaaS, ERP, CRM, Custom Software & Web Platforms",
   description:
-    "Trawerse offers premium web development, mobile app development, SaaS development, startup MVP development, UI/UX design, and custom software development services. End-to-end digital product development.",
+    "Trawerse offers full-stack development services across mobile apps, scalable SaaS, ERP & CRM systems, headless CMS, custom software, and modern web platforms. End-to-end digital product engineering.",
   path: "/services",
   keywords: [
-    "web development services",
-    "app development services",
+    "mobile app development services",
     "SaaS development agency",
+    "ERP and CRM development company",
     "custom software development company",
-    "digital product development",
+    "e-commerce development",
+    "web development services",
     "startup MVP development",
     "UI/UX design services",
   ],

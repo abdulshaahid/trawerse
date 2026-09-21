@@ -4,15 +4,18 @@ import { CTASection } from "@/components/cta-section";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata = generatePageMetadata({
-  title: "About Trawerse — Premium Development Studio",
+  title: "About Trawerse — Full-Stack Software & Product Studio",
   description:
-    "Learn about Trawerse, a premium web development studio founded by passionate developers. We build high-performance websites, mobile apps, SaaS platforms, and custom software for startups and enterprises worldwide.",
+    "Learn about Trawerse, a full-stack software and digital product studio. We build mobile apps, SaaS platforms, ERP & CRM systems, custom software, and modern web applications for startups and enterprises worldwide.",
   path: "/about",
   keywords: [
     "about Trawerse",
-    "web development studio",
+    "software development studio",
+    "mobile app development company",
+    "SaaS development agency",
+    "ERP and CRM software",
+    "custom software development",
     "digital product agency",
-    "software development company",
     "passionate developers developer",
   ],
 });
@@ -32,10 +35,9 @@ export default function AboutPage() {
           <span className="gradient-text">That Brands Love</span> to Show Off
         </h1>
         <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl">
-          Trawerse is a premium development studio. We specialize in creating high-performance
-          websites, mobile applications, SaaS platforms, and custom software
-          solutions that help businesses scale and succeed in the digital
-          landscape.
+          Trawerse is a full-stack software and digital product studio. We specialize in building
+          mobile applications, scalable SaaS platforms, custom ERP & CRM systems, e-commerce, and
+          high-performance web software that help businesses automate, scale, and lead their industries.
         </p>
       </header>
 
@@ -88,28 +90,28 @@ export default function AboutPage() {
         <div className="grid md:grid-cols-2 gap-6">
           {[
             {
-              title: "Web Development",
-              desc: "High-performance websites and web applications built with Next.js, React, and modern web technologies.",
-            },
-            {
               title: "Mobile App Development",
-              desc: "Native and cross-platform mobile apps for iOS and Android using React Native and Swift.",
+              desc: "Native and cross-platform mobile apps for iOS and Android using React Native, Swift, and modern mobile toolchains.",
             },
             {
-              title: "SaaS Development",
+              title: "SaaS & Cloud Platforms",
               desc: "End-to-end SaaS platform development with scalable architecture, multi-tenancy, and subscription billing.",
             },
             {
-              title: "Startup MVP Development",
-              desc: "Rapid MVP development to validate ideas and secure funding. From concept to launch in weeks, not months.",
+              title: "ERP & CRM Systems",
+              desc: "Tailored enterprise resource planning, CRM solutions, and business automation platforms that streamline operations.",
             },
             {
-              title: "UI/UX Design",
+              title: "Custom Software & CMS",
+              desc: "Enterprise-grade bespoke software, headless CMS architectures, and robust backend engineering.",
+            },
+            {
+              title: "E-Commerce & Web Platforms",
+              desc: "High-performance websites, web applications, and custom digital storefronts built with Next.js and React.",
+            },
+            {
+              title: "UI/UX & Product Design",
               desc: "Research-driven, human-centered design that converts visitors into customers and keeps them coming back.",
-            },
-            {
-              title: "Custom Software",
-              desc: "Enterprise-grade custom software tailored to your unique business processes and workflows.",
             },
           ].map((service) => (
             <div

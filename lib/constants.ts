@@ -2,9 +2,9 @@
 
 export const SITE_URL = "https://trawerse.com";
 export const SITE_NAME = "Trawerse";
-export const SITE_TAGLINE = "Premium Development Studio";
+export const SITE_TAGLINE = "Full-Stack Software & Digital Product Studio";
 export const SITE_DESCRIPTION =
-  "Trawerse is a premium web development company and digital product studio. We build high-performance websites, mobile apps, SaaS platforms, and custom software for startups and enterprises.";
+  "Trawerse is a full-stack software and digital product studio. We build high-performance mobile apps, SaaS platforms, ERP & CRM systems, e-commerce, custom software, and modern web applications for startups and enterprises.";
 
 export const COMPANY = {
   name: "Trawerse",

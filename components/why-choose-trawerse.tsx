@@ -243,7 +243,7 @@ export function WhyChooseTrawerse() {
                                             transition={{ delay: 0.7, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                                         >
                                             <h2 className="text-2xl font-medium transition">Any Project. Any Scale</h2>
-                                            <p className="text-foreground/50">From sleek landing pages to full-fledged web apps — we can handle anything you envision.</p>
+                                            <p className="text-foreground/50">From mobile apps & scalable SaaS to custom ERPs, CRMs, e-commerce & enterprise software — we build anything you envision.</p>
                                         </motion.div>
                                     </div>
                                     <div className="relative flex h-full items-center justify-center -my-3 sm:-my-6 min-h-[280px]">

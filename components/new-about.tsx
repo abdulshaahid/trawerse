@@ -219,11 +219,12 @@ const NewAbout = () => {
                   className="space-y-4 sm:space-y-7 md:space-y-8 max-w-3xl xl:max-w-5xl mx-auto text-center"
                 >
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/80 leading-relaxed">
-                    At Trawerse, we craft stunning, high-performance websites
-                    that deliver results. We're digital craftsmen, blending
-                    design and technology to build experiences that stand out
-                    and perform. Every pixel is crafted to tell your story and
-                    elevate your brand.
+                    At Trawerse, we build high-performance web platforms, mobile
+                    apps, SaaS ecosystems, ERP & CRM systems, and custom software
+                    that drive real business growth. We're digital craftsmen,
+                    engineering scalable architectures and seamless user experiences
+                    that stand out and perform. Every system is built to scale your
+                    operations and elevate your brand.
                   </p>
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/85 leading-relaxed"></p>
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/85 leading-relaxed"></p>
@@ -259,7 +260,7 @@ const NewAbout = () => {
         >
           <div className="scale-50 sm:scale-65 md:scale-100">
             <CurvedLoop
-              marqueeText="Trawerse ✦ Premium Web Development ✦ Crafting Digital Excellence ✦ Modern Design ✦ High Performance ✦"
+              marqueeText="Trawerse ✦ Mobile & Web Apps ✦ Scalable SaaS & ERP ✦ CRM & Custom Software ✦ E-Commerce ✦ High Performance ✦"
               speed={4}
               curveAmount={100}
               direction="left"
