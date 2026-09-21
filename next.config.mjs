@@ -3,6 +3,7 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  allowedDevOrigins: ["192.168.1.34"],
   images: {
     unoptimized: false,
     formats: ["image/avif", "image/webp"],
