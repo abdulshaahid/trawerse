@@ -5,16 +5,18 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 const logos = [
-  { src: "/assets/logo/logo1.svg", alt: "React" },
-  { src: "/assets/logo/logo2.svg", alt: "Next.js" },
-  { src: "/assets/logo/logo3.svg", alt: "Tailwind CSS" },
-  { src: "/assets/logo/logo4.svg", alt: "Stripe" },
-  { src: "/assets/logo/logo5.svg", alt: "VS Code" },
-  { src: "/assets/logo/logo6.svg", alt: "Vercel" },
-  { src: "/assets/logo/logo7.svg", alt: "Python" },
-  { src: "/assets/logo/logo8.svg", alt: "TypeScript" },
-  { src: "/assets/logo/logo9.svg", alt: "Razorpay" },
-  { src: "/assets/logo/logo10.svg", alt: "GitHub" },
+  { src: "/assets/logo/adobe.svg", alt: "Adobe" },
+  { src: "/assets/logo/sega.svg", alt: "Sega" },
+  { src: "/assets/logo/abb.svg", alt: "ABB" },
+  { src: "/assets/logo/deutsche-bank.svg", alt: "Deutsche Bank" },
+  { src: "/assets/logo/hyatt.svg", alt: "Hyatt Group" },
+  { src: "/assets/logo/indian-gov.svg", alt: "Indian Government" },
+  { src: "/assets/logo/expressvpn.svg", alt: "ExpressVPN" },
+  { src: "/assets/logo/jira.svg", alt: "Jira" },
+  { src: "/assets/logo/t-mobile.svg", alt: "T-Mobile" },
+  { src: "/assets/logo/cms-gov.svg", alt: "CMS.gov USA" },
+  { src: "/assets/logo/unilever.svg", alt: "Unilever" },
+  { src: "/assets/logo/eeoc.svg", alt: "Equal Employment Opportunity Commission America" },
 ];
 
 // Crosshair icon component with responsive stroke matching border thickness
@@ -50,7 +52,7 @@ const LogoCell = ({ logo, index }: { logo: typeof logos[0]; index: number }) => 
 
 export default function CollaboratorsGrid() {
   return (
-    <section className="py-20 sm:py-24 relative overflow-hidden z-10 bg-transparent">
+    <section id="collaborators" className="py-20 sm:py-24 relative overflow-hidden z-10 bg-transparent">
       <div className="mx-auto max-w-4xl lg:max-w-6xl px-4 sm:px-6 lg:px-8">
         
         {/* Separate Section Heading */}
@@ -90,19 +92,10 @@ export default function CollaboratorsGrid() {
           <Crosshair className="-bottom-[9.5px] -right-[9.5px] sm:-bottom-[11px] sm:-right-[11px]" />
 
           <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 border-t sm:border-t-2 border-l sm:border-l-2 border-dashed border-[#1a1a1a]">
-            {/* All 10 Logos */}
+            {/* All 12 Logos */}
             {logos.map((logo, index) => (
               <LogoCell key={logo.src} logo={logo} index={index} />
             ))}
-
-            {/* "And More" Block (Spans 2 columns, exactly 2:1 aspect ratio to match square row height) */}
-            <div 
-              className="col-span-2 aspect-[2/1] w-full flex items-center justify-center border-b sm:border-b-2 border-r sm:border-r-2 border-dashed border-[#1a1a1a] bg-accent/5 relative hover:bg-accent/10 transition-colors group p-3 sm:p-4 min-w-0 min-h-0"
-            >
-              <span className="text-xs sm:text-sm md:text-base lg:text-lg font-semibold tracking-widest sm:tracking-[0.3em] text-accent/90 uppercase text-center select-none">
-                And More...
-              </span>
-            </div>
           </div>
         </motion.div>
       </div>
