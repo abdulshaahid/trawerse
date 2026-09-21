@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useState } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Github, ExternalLink } from "lucide-react"
+import { CrosshairMarker } from "@/components/ui/geometric"
 import { VIEWPORT_CONFIG, SMOOTH_EASE, GPU_LAYER } from "@/lib/motion"
 
 interface ProjectItem {
@@ -167,7 +168,7 @@ const projects: ProjectItem[] = [
     id: "abdul-shaahid",
     title: "Abdul Shaahid — Personal Portfolio",
     description:
-      "A sleek personal portfolio showcasing software engineering craftsmanship, fluid micro-interactions, and high-performance fullstack products.",
+      "Agenticpersonal portfolio showcasing software engineering craftsmanship, fluid micro-interactions, and high-performance fullstack products.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP"],
     liveUrl: "https://abdulshaahid.com",
     imageUrl: "/assets/projects/shah.png",
@@ -179,6 +180,7 @@ const projects: ProjectItem[] = [
     description:
       "Multi-product SaaS ecosystem showcasing ERP solutions across industries.",
     tags: ["Next.js", "Tailwind CSS", "Framer Motion", "GSAP"],
+    liveUrl: "https://dynotech.com",
     videoUrl: "/projvid/deyno.mp4",
     logoUrl: "/projlogo/deyno.ico",
   },
@@ -340,144 +342,169 @@ export default function ProjectShowcase() {
           </motion.p>
         </div>
 
-        {/* Grid of Separate Cards with Rounded Corners and Dashed Borders */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 sm:gap-6">
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.id}
-              id={`project-${project.id}`}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_CONFIG}
-              transition={{
-                duration: 0.42,
-                ease: SMOOTH_EASE,
-                delay: (index % 2) * 0.05,
-              }}
-              style={GPU_LAYER}
-              className="relative flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 p-6 sm:p-7 rounded-[28px] sm:rounded-[32px] border border-dashed border-white/20 hover:border-white/40 bg-white/[0.03] hover:bg-white/[0.05] backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 group"
-            >
-              {/* Left Side: 16:9 Video / Image Preview */}
-              <div className="relative aspect-video w-full sm:w-[220px] md:w-[240px] xl:w-[230px] shrink-0 overflow-hidden rounded-2xl bg-zinc-950 shadow-lg shadow-black/60 group-hover:shadow-xl group-hover:shadow-black/80 transition-shadow">
-                {project.videoUrl ? (
-                  <ProjectVideo src={project.videoUrl} />
-                ) : project.imageUrl ? (
-                  <div className="relative w-full h-full">
-                    <Image
-                      src={project.imageUrl}
-                      alt={`${project.title} project preview`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 240px"
-                      className="object-cover object-center"
-                    />
-                  </div>
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-zinc-900/60 text-zinc-500 font-mono text-xs">
-                    Preview Coming Soon
-                  </div>
-                )}
-              </div>
+        {/* Central Content Container with 1px border bounds (No special background color) */}
+        <div className="border-t border-l border-r border-zinc-800/90 relative">
+          {/* Top Crosshairs */}
+          <CrosshairMarker className="top-0 left-0" />
+          <CrosshairMarker className="top-0 left-full" />
+          <CrosshairMarker className="hidden xl:flex top-0 left-1/2" />
 
-              {/* Right Side: Project Details & Action Buttons */}
-              <div className="flex-1 flex flex-col justify-between self-stretch min-w-0">
-                <div>
-                  {/* Title with Bricolage Grotesque */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      {project.logoUrl && (
-                        <div className="w-6 h-6 sm:w-[26px] sm:h-[26px] relative shrink-0 flex items-center justify-center">
-                          <Image
-                            src={project.logoUrl}
-                            alt={`${project.title} logo`}
-                            width={26}
-                            height={26}
-                            className="w-full h-full rounded-[6px] object-contain"
-                          />
-                        </div>
-                      )}
-                      <h3 className="font-bricolage text-base sm:text-lg font-bold text-white group-hover:text-accent transition-colors tracking-tight leading-snug">
-                        {project.title}
-                      </h3>
+          {/* Grid: 1 Column on Mobile & Tablet, 2 Columns on Desktop (xl+) */}
+          <div className="grid grid-cols-1 xl:grid-cols-2 relative">
+          {projects.map((project, index) => {
+            const isLeftCol = index % 2 === 0
+
+            return (
+              <motion.article
+                key={project.id}
+                id={`project-${project.id}`}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{
+                  duration: 0.42,
+                  ease: SMOOTH_EASE,
+                  delay: (index % 2) * 0.05,
+                }}
+                style={GPU_LAYER}
+                className={`relative flex flex-col sm:flex-row items-start sm:items-center gap-5 p-6 sm:p-7 md:p-8 hover:bg-white/[0.015] transition-colors duration-150 border-b border-dashed border-zinc-800/90 scroll-mt-28 group ${
+                  isLeftCol ? "xl:border-r border-dashed border-zinc-800/90" : ""
+                }`}
+              >
+                {/* Crosshair Markers: Render top-left (hidden on xl for right column to avoid duplicate center marker) and top-right */}
+                <CrosshairMarker
+                  className={`top-0 left-0 ${!isLeftCol ? "xl:hidden" : ""}`}
+                />
+                <CrosshairMarker className="top-0 left-full" />
+
+                {/* Left Side: 16:9 Video / Image Preview */}
+                <div className="relative aspect-video w-full sm:w-[220px] md:w-[250px] lg:w-[280px] xl:w-[240px] shrink-0 overflow-hidden rounded-xl bg-zinc-950 shadow-lg shadow-black/60 group-hover:shadow-xl group-hover:shadow-black/80 transition-shadow">
+                  {project.videoUrl ? (
+                    <ProjectVideo src={project.videoUrl} />
+                  ) : project.imageUrl ? (
+                    <div className="relative w-full h-full">
+                      <Image
+                        src={project.imageUrl}
+                        alt={`${project.title} project preview`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 280px"
+                        className="object-cover object-center"
+                      />
                     </div>
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-zinc-900/60 text-zinc-500 font-mono text-xs">
+                      Preview Coming Soon
+                    </div>
+                  )}
+                </div>
+
+                {/* Right Side: Project Details & Action Buttons */}
+                <div className="flex-1 flex flex-col justify-between self-stretch min-w-0">
+                  <div>
+                    {/* Title with Bricolage Grotesque */}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        {project.logoUrl && (
+                          <div className="w-6 h-6 sm:w-[26px] sm:h-[26px] relative shrink-0 flex items-center justify-center">
+                            <Image
+                              src={project.logoUrl}
+                              alt={`${project.title} logo`}
+                              width={26}
+                              height={26}
+                              className="w-full h-full rounded-[6px] object-contain"
+                            />
+                          </div>
+                        )}
+                        <h3 className="font-bricolage text-base sm:text-lg lg:text-xl font-bold text-white group-hover:text-accent transition-colors tracking-tight">
+                          {project.title}
+                        </h3>
+                      </div>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-zinc-500 group-hover:text-accent transition-colors sm:hidden"
+                          aria-label={`Visit ${project.title}`}
+                        >
+                          <ExternalLink size={15} />
+                        </a>
+                      )}
+                    </div>
+
+                    {/* Concise Description */}
+                    <p className="mt-1.5 text-[13px] sm:text-[13.5px] text-zinc-400 font-light leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    {/* Tech Pills with Stack Logos */}
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {project.tags.map((tag) => {
+                        const iconUrl = stackIcons[tag]
+                        return (
+                          <span
+                            key={tag}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 border border-zinc-800/80 px-2.5 py-1 text-[11px] font-mono text-zinc-300 leading-none hover:border-zinc-700 transition-colors"
+                          >
+                            {iconUrl && (
+                              <img
+                                src={iconUrl}
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                                className="w-3 h-3 object-contain shrink-0"
+                              />
+                            )}
+                            <span className="translate-y-[0.5px]">{tag}</span>
+                          </span>
+                        )
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="mt-4 pt-1 flex items-center gap-2">
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-mono font-medium text-zinc-200 bg-[#141418] hover:bg-zinc-800 hover:text-white border border-zinc-800 hover:border-zinc-700 transition-all"
+                      >
+                        <Github size={12} className="shrink-0" />
+                        <span className="translate-y-[1px] leading-none">
+                          GitHub
+                        </span>
+                      </a>
+                    )}
+
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-zinc-400 group-hover:text-accent transition-colors sm:hidden shrink-0"
-                        aria-label={`Visit ${project.title}`}
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium text-black bg-accent hover:brightness-110 transition-all shadow-sm"
                       >
-                        <ExternalLink size={15} />
+                        <ExternalLink size={12} className="shrink-0" />
+                        <span className="translate-y-[1px] leading-none">
+                          Visit
+                        </span>
                       </a>
                     )}
                   </div>
-
-                  {/* Concise Description */}
-                  <p className="mt-1.5 text-[13px] sm:text-[13.5px] text-zinc-400 font-light leading-relaxed line-clamp-2">
-                    {project.description}
-                  </p>
-
-                  {/* Tech Pills with Stack Logos */}
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => {
-                      const iconUrl = stackIcons[tag]
-                      return (
-                        <span
-                          key={tag}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900/80 border border-zinc-800 px-2.5 py-1 text-[11px] font-mono text-zinc-300 leading-none hover:border-zinc-700 transition-colors"
-                        >
-                          {iconUrl && (
-                            <img
-                              src={iconUrl}
-                              alt=""
-                              loading="lazy"
-                              decoding="async"
-                              className="w-3 h-3 object-contain shrink-0"
-                            />
-                          )}
-                          <span className="translate-y-[0.5px]">{tag}</span>
-                        </span>
-                      )
-                    })}
-                  </div>
                 </div>
+              </motion.article>
+            )
+          })}
 
-                {/* Action Buttons */}
-                <div className="mt-4 pt-1 flex items-center gap-2">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-mono font-medium text-zinc-200 bg-[#141418] hover:bg-zinc-800 hover:text-white border border-zinc-800 hover:border-zinc-700 transition-all"
-                    >
-                      <Github size={12} className="shrink-0" />
-                      <span className="translate-y-[1px] leading-none">
-                        GitHub
-                      </span>
-                    </a>
-                  )}
-
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium text-black bg-accent hover:brightness-110 transition-all shadow-sm"
-                    >
-                      <ExternalLink size={12} className="shrink-0" />
-                      <span className="translate-y-[1px] leading-none">
-                        Visit
-                      </span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.article>
-          ))}
+          {/* Bottom intersection crosshairs */}
+          <CrosshairMarker className="hidden xl:flex top-full left-1/2" />
+          <CrosshairMarker className="top-full left-0" />
+          <CrosshairMarker className="top-full left-full" />
         </div>
       </div>
-    </section>
+    </div>
+  </section>
   )
 }
 
