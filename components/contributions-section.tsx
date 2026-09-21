@@ -109,7 +109,7 @@ const contributions: Contribution[] = [
   },
   {
     id: "nurae",
-    category: "Booking / Payments",
+    category: "Booking",
     categoryIcon: CreditCard,
     date: "2024",
     title: "Nurae",

@@ -14,22 +14,26 @@ if (typeof window !== "undefined") {
 import TrueFocus from "@/components/ui/true-focus";
 import { ArrowDown, Eye, Code2, Palette, Layout, Database, Server, Smartphone, Globe, Cpu, Layers, Monitor, PenTool, Terminal, Cloud, Shield } from "lucide-react";
 
-// Static floating icons configuration - 100% exact original resting positions
+// Static floating icons configuration
+// Mobile: base classes (<768px)
+// iPad Mini / standard tablets: md: classes (768px - 1023px)
+// iPad Pro / large tablets: lg: classes (1024px - 1279px) — tailored so icons never collide with text
+// PC: xl: classes (>=1280px) — exact original resting positions
 const FLOATING_ICONS_CONFIG = [
-  { Icon: Globe, className: "top-[9%] left-[5%] md:top-[8%] md:left-[10%]" },
-  { Icon: Smartphone, className: "top-[21%] right-[5%] md:top-[12%] md:left-[28%]" },
-  { Icon: Palette, className: "top-[15%] right-[30%] md:top-[12%] md:left-[48%]" },
-  { Icon: Code2, className: "top-[21%] left-[5%] md:top-[14%] md:left-[68%]" },
-  { Icon: Layout, className: "top-[9%] right-[7%] md:top-[9%] md:right-[10%]" },
-  { Icon: Database, className: "top-[48%] left-[3%] md:top-[25%] md:left-[55%]" },
-  { Icon: Server, className: "bottom-[8%] left-[10%] md:bottom-[15%] md:left-[5%]" },
-  { Icon: Cpu, className: "bottom-[21%] right-[7%] md:top-[48%] md:left-[5%]" },
-  { Icon: Layers, className: "top-[15%] left-[28%] md:top-[65%] md:left-[65%]" },
-  { Icon: Monitor, className: "top-[48%] right-[3%] md:top-[49%] md:right-[12%]" },
-  { Icon: PenTool, className: "bottom-[21%] left-[7%] md:top-[78%] md:left-[22%]" },
-  { Icon: Terminal, className: "bottom-[22%] left-[42%] md:top-[70%] md:left-[52%]" },
-  { Icon: Cloud, className: "bottom-[10%] left-[45%] md:bottom-[12%] md:left-[38%]" },
-  { Icon: Shield, className: "bottom-[9%] right-[12%] md:bottom-[16%] md:right-[15%]" },
+  { id: "globe", Icon: Globe, className: "top-[9%] left-[5%] md:top-[8%] md:left-[7%] lg:top-[8%] lg:left-[8%] xl:top-[8%] xl:left-[10%]" },
+  { id: "smartphone", Icon: Smartphone, className: "top-[21%] right-[5%] md:top-[14%] md:left-[24%] md:right-auto lg:top-[13%] lg:left-[26%] lg:right-auto xl:top-[12%] xl:left-[28%] xl:right-auto" },
+  { id: "palette", Icon: Palette, className: "top-[15%] right-[30%] md:top-[9%] md:left-[48%] md:right-auto lg:top-[10%] lg:left-[48%] lg:right-auto xl:top-[12%] xl:left-[48%] xl:right-auto" },
+  { id: "code2", Icon: Code2, className: "top-[21%] left-[5%] md:top-[14%] md:left-[70%] lg:top-[13%] lg:left-[70%] xl:top-[14%] xl:left-[68%]" },
+  { id: "layout", Icon: Layout, className: "top-[9%] right-[7%] md:top-[8%] md:right-[7%] lg:top-[8%] lg:right-[8%] xl:top-[9%] xl:right-[10%]" },
+  { id: "database", Icon: Database, className: "top-[48%] left-[3%] md:top-[25%] md:right-[7%] md:left-auto lg:top-[25%] lg:right-[8%] lg:left-auto xl:top-[25%] xl:left-[55%] xl:right-auto" },
+  { id: "server", Icon: Server, className: "bottom-[8%] left-[10%] md:bottom-[10%] md:left-[7%] lg:bottom-[10%] lg:left-[7%] xl:bottom-[15%] xl:left-[5%]" },
+  { id: "cpu", Icon: Cpu, className: "bottom-[21%] right-[7%] md:top-[25%] md:left-[7%] md:bottom-auto md:right-auto lg:top-[25%] lg:left-[8%] lg:bottom-auto lg:right-auto xl:top-[48%] xl:left-[5%] xl:bottom-auto xl:right-auto" },
+  { id: "layers", Icon: Layers, className: "top-[15%] left-[28%] md:top-[62%] md:right-[7%] md:left-auto lg:top-[60%] lg:right-[10%] lg:left-auto xl:top-[65%] xl:left-[65%] xl:right-auto" },
+  { id: "monitor", Icon: Monitor, className: "top-[48%] right-[3%] md:top-[62%] md:left-[7%] md:right-auto lg:top-[68%] lg:left-[8%] lg:right-auto xl:top-[49%] xl:right-[12%] xl:left-auto" },
+  { id: "pentool", Icon: PenTool, className: "bottom-[21%] left-[7%] md:top-[74%] md:left-[18%] md:bottom-auto lg:top-[76%] lg:left-[20%] lg:bottom-auto xl:top-[78%] xl:left-[22%] lg:right-auto xl:right-auto" },
+  { id: "terminal", Icon: Terminal, className: "bottom-[22%] left-[42%] md:top-[74%] md:right-[18%] md:left-auto md:bottom-auto lg:top-[74%] lg:right-[20%] lg:left-auto lg:bottom-auto xl:top-[70%] xl:left-[52%] xl:right-auto xl:bottom-auto" },
+  { id: "cloud", Icon: Cloud, className: "bottom-[10%] left-[45%] md:bottom-[8%] md:left-[46%] lg:bottom-[8%] lg:left-[46%] xl:bottom-[12%] xl:left-[38%]" },
+  { id: "shield", Icon: Shield, className: "bottom-[9%] right-[12%] md:bottom-[11%] md:right-[10%] lg:bottom-[11%] lg:right-[10%] xl:bottom-[16%] xl:right-[15%]" },
 ] as const;
 
 // Memoized Floating Icon Component
@@ -39,13 +43,14 @@ const FloatingIcon = memo(
   forwardRef<
     HTMLDivElement,
     {
+      id?: string;
       mouseX: React.MutableRefObject<number>;
       mouseY: React.MutableRefObject<number>;
       Icon: React.FC<React.SVGProps<SVGSVGElement>>;
       className: string;
       index: number;
     }
-  >(({ mouseX, mouseY, Icon, className, index }, ref) => {
+  >(({ id, mouseX, mouseY, Icon, className, index }, ref) => {
     const rootRef = useRef<HTMLDivElement>(null);
     const badgeRef = useRef<HTMLDivElement>(null);
     const centerRef = useRef<{ x: number; y: number } | null>(null);
@@ -172,6 +177,7 @@ const FloatingIcon = memo(
             (ref as React.MutableRefObject<HTMLDivElement | null>).current = el;
           }
         }}
+        data-floating-icon={id}
         className={`absolute pointer-events-none select-none ${className}`}
         style={{
           transform: "translate3d(0, 0, 0)",
@@ -386,10 +392,12 @@ const Hero = () => {
       }
     };
     window.addEventListener("resize", handleResize, { passive: true });
+    window.addEventListener("orientationchange", handleResize, { passive: true });
 
     return () => {
       if (resizeTimer) clearTimeout(resizeTimer);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("orientationchange", handleResize);
       if (ctx) ctx.revert();
     };
   }, []);
@@ -499,9 +507,29 @@ const Hero = () => {
 
       {/* Floating Icons - converges to center and moves behind About box on scroll */}
       <div className="absolute inset-0 z-0 overflow-visible pointer-events-none">
+        <style>{`
+          @media (orientation: landscape) and (min-width: 768px) and (max-height: 1050px) and (max-width: 1400px),
+                 (orientation: landscape) and (pointer: coarse) and (min-width: 768px) and (max-height: 1050px) {
+            [data-floating-icon="globe"] { top: 7% !important; left: 6% !important; right: auto !important; bottom: auto !important; }
+            [data-floating-icon="smartphone"] { top: 11% !important; left: 26% !important; right: auto !important; bottom: auto !important; }
+            [data-floating-icon="palette"] { top: 7% !important; left: 48% !important; right: auto !important; bottom: auto !important; }
+            [data-floating-icon="code2"] { top: 11% !important; left: 70% !important; right: auto !important; bottom: auto !important; }
+            [data-floating-icon="layout"] { top: 7% !important; right: 6% !important; left: auto !important; bottom: auto !important; }
+            [data-floating-icon="database"] { top: 22% !important; right: 6% !important; left: auto !important; bottom: auto !important; }
+            [data-floating-icon="cpu"] { top: 38% !important; right: 6% !important; left: auto !important; bottom: auto !important; }
+            [data-floating-icon="monitor"] { top: 54% !important; right: 6% !important; left: auto !important; bottom: auto !important; }
+            [data-floating-icon="layers"] { top: 62% !important; left: 46% !important; right: auto !important; bottom: auto !important; }
+            [data-floating-icon="terminal"] { top: 64% !important; left: 70% !important; right: auto !important; bottom: auto !important; }
+            [data-floating-icon="server"] { bottom: 8% !important; left: 6% !important; top: auto !important; right: auto !important; }
+            [data-floating-icon="pentool"] { bottom: 10% !important; left: 26% !important; top: auto !important; right: auto !important; }
+            [data-floating-icon="cloud"] { bottom: 8% !important; left: 50% !important; top: auto !important; right: auto !important; }
+            [data-floating-icon="shield"] { bottom: 9% !important; right: 8% !important; top: auto !important; left: auto !important; }
+          }
+        `}</style>
         {FLOATING_ICONS_CONFIG.map((item, index) => (
           <FloatingIcon
             key={index}
+            id={item.id}
             ref={(el) => {
               floatingIconsRef.current[index] = el;
             }}
