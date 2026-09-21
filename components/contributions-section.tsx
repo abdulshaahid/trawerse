@@ -9,7 +9,6 @@ import {
   Palette, 
   Clock 
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 interface Contribution {
   id: string;
@@ -20,7 +19,6 @@ interface Contribution {
   overview: string;
   percentage: string;
   status: string;
-  isGreenCard?: boolean;
   avatars: string[];
 }
 
@@ -34,7 +32,6 @@ const row1Contributions: Contribution[] = [
     overview: "Optimized viewport asset pipeline and edge hydration boundaries.",
     percentage: "99%",
     status: "Review",
-    isGreenCard: false,
     avatars: [
       "https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&size=64",
     ],
@@ -48,7 +45,6 @@ const row1Contributions: Contribution[] = [
     overview: "High-throughput WebSocket broadcast pipelines for database event streams.",
     percentage: "100%",
     status: "Completed",
-    isGreenCard: true,
     avatars: [
       "https://api.dicebear.com/9.x/adventurer/svg?seed=Luna&size=64",
       "https://api.dicebear.com/9.x/adventurer/svg?seed=Milo&size=64",
@@ -67,7 +63,6 @@ const row2Contributions: Contribution[] = [
     overview: "Fault-tolerant webhook delivery & deduplication transaction engine.",
     percentage: "84%",
     status: "In progress",
-    isGreenCard: false,
     avatars: [
       "https://api.dicebear.com/9.x/adventurer/svg?seed=Milo&size=64",
     ],
@@ -81,7 +76,6 @@ const row2Contributions: Contribution[] = [
     overview: "Multistage build caching and automated CVE vulnerability mitigation.",
     percentage: "78%",
     status: "In progress",
-    isGreenCard: false,
     avatars: [
       "https://api.dicebear.com/9.x/adventurer/svg?seed=Zara&size=64",
       "https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&size=64",
@@ -96,7 +90,6 @@ const row2Contributions: Contribution[] = [
     overview: "Fluid subpixel micro-animation and dark mode contrast helpers for OLED.",
     percentage: "95%",
     status: "In progress",
-    isGreenCard: false,
     avatars: [
       "https://api.dicebear.com/9.x/adventurer/svg?seed=Luna&size=64",
     ],
@@ -108,23 +101,13 @@ function ContributionCard({ item }: { item: Contribution }) {
 
   return (
     <div
-      className={cn(
-        "rounded-[32px] sm:rounded-[36px] p-6 sm:p-7 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 min-h-[220px] sm:min-h-[240px]",
-        item.isGreenCard 
-          ? "bg-[#a3e6cd] text-black" 
-          : "bg-white/[0.04] backdrop-blur-md text-white border border-dashed border-white/20"
-      )}
+      className="rounded-[32px] sm:rounded-[36px] p-6 sm:p-7 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 min-h-[220px] sm:min-h-[240px] bg-white/[0.04] backdrop-blur-md text-white border border-dashed border-white/20"
     >
       {/* Top: Pill Badges (Category on Left, Date on Right - exactly like reference) */}
       <div>
         <div className="flex items-center justify-between gap-2 mb-4 sm:mb-5">
           {/* Left Category Pill: Pill container with solid black circle on left + category label */}
-          <div className={cn(
-            "inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs font-semibold",
-            item.isGreenCard
-              ? "bg-white/80 text-black"
-              : "bg-[#242424] text-white"
-          )}>
+          <div className="inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs font-semibold bg-[#242424] text-white">
             <div className="w-5 h-5 rounded-full bg-black flex items-center justify-center shrink-0">
               <CategoryIcon className="w-2.5 h-2.5 text-white" />
             </div>
@@ -143,18 +126,12 @@ function ContributionCard({ item }: { item: Contribution }) {
         </div>
 
         {/* Title */}
-        <h3 className={cn(
-          "text-base sm:text-lg font-bold tracking-tight leading-snug mb-1.5",
-          item.isGreenCard ? "text-black" : "text-white"
-        )}>
+        <h3 className="text-base sm:text-lg font-bold tracking-tight leading-snug mb-1.5 text-white">
           {item.title}
         </h3>
 
         {/* Overview Description */}
-        <p className={cn(
-          "text-xs sm:text-sm font-normal leading-relaxed line-clamp-2",
-          item.isGreenCard ? "text-neutral-800" : "text-neutral-400"
-        )}>
+        <p className="text-xs sm:text-sm font-normal leading-relaxed line-clamp-2 text-neutral-400">
           {item.overview}
         </p>
       </div>
@@ -162,16 +139,10 @@ function ContributionCard({ item }: { item: Contribution }) {
       {/* Bottom Row: Metric on Left, Avatars on Right */}
       <div className="flex items-end justify-between pt-6">
         <div>
-          <div className={cn(
-            "text-3xl sm:text-4xl font-bold tracking-tight",
-            item.isGreenCard ? "text-black" : "text-white"
-          )}>
+          <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
             {item.percentage}
           </div>
-          <div className={cn(
-            "text-xs font-medium mt-0.5",
-            item.isGreenCard ? "text-neutral-700" : "text-neutral-400"
-          )}>
+          <div className="text-xs font-medium mt-0.5 text-neutral-400">
             {item.status}
           </div>
         </div>
@@ -185,10 +156,7 @@ function ContributionCard({ item }: { item: Contribution }) {
               alt=""
               width={36}
               height={36}
-              className={cn(
-                "w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover",
-                item.isGreenCard ? "border-2 border-[#a3e6cd]" : "border-2 border-neutral-900"
-              )}
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-neutral-900"
             />
           ))}
         </div>
