@@ -5,7 +5,7 @@ import * as React from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -37,135 +37,104 @@ const FLOATING_ICONS_CONFIG = [
 ] as const;
 
 // Memoized Floating Icon Component
+export interface FloatingIconController {
+  handlePointer: (x: number, y: number) => void;
+  handleReset: () => void;
+  updateCenter: () => void;
+}
+
+// Memoized Floating Icon Component
 // Outer div holds exact CSS resting position and receives GSAP scroll translation
-// Inner badge holds high-performance lerp evasion on desktop (0% overhead on mobile)
+// Inner badge holds spring physics for interactive mouse/touch magnetic evasion
 const FloatingIcon = memo(
   forwardRef<
     HTMLDivElement,
     {
       id?: string;
-      mouseX: React.MutableRefObject<number>;
-      mouseY: React.MutableRefObject<number>;
       Icon: React.FC<React.SVGProps<SVGSVGElement>>;
       className: string;
       index: number;
+      onRegister?: (index: number, controller: FloatingIconController) => void;
     }
-  >(({ id, mouseX, mouseY, Icon, className, index }, ref) => {
+  >(({ id, Icon, className, index, onRegister }, ref) => {
     const rootRef = useRef<HTMLDivElement>(null);
     const badgeRef = useRef<HTMLDivElement>(null);
-    const centerRef = useRef<{ x: number; y: number } | null>(null);
+    const centerRef = useRef<{ x: number; docY: number } | null>(null);
 
-    // Magnetic evasion using lightweight RAF lerp — works on desktop (continuous) and mobile (on-demand while touching)
-    useEffect(() => {
-      const isFinePointer =
-        typeof window !== "undefined" &&
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    // Spring physics for snappy, smooth, tactile magnetic repulsion
+    const x = useMotionValue(0);
+    const y = useMotionValue(0);
+    const springX = useSpring(x, {
+      stiffness: 200,
+      damping: 26,
+      mass: 0.45,
+    });
+    const springY = useSpring(y, {
+      stiffness: 200,
+      damping: 26,
+      mass: 0.45,
+    });
 
-      let rafId = 0;
-      let lastFrameTime = 0;
-      const maxDistance = isFinePointer ? 140 : 100;
-      const forceMultiplier = isFinePointer ? 35 : 25;
-      const targetFPS = isFinePointer ? 45 : 30;
-      const frameInterval = 1000 / targetFPS;
-
-      let curX = 0;
-      let curY = 0;
-      let targetX = 0;
-      let targetY = 0;
-      let isAnimating = false;
-
-      const updateCenter = () => {
-        const el = rootRef.current;
-        if (el && el.offsetParent !== null) {
-          const rect = el.getBoundingClientRect();
-          centerRef.current = {
-            x: rect.left + rect.width / 2,
-            y: rect.top + rect.height / 2,
-          };
-        }
-      };
-
-      const timer = setTimeout(updateCenter, 200);
-      window.addEventListener("resize", updateCenter, { passive: true });
-
-      const animate = (currentTime: number = 0) => {
-        const elapsed = currentTime - lastFrameTime;
-
-        if (elapsed >= frameInterval) {
-          lastFrameTime = currentTime - (elapsed % frameInterval);
-
-          // Stop evasion during page scroll to guarantee smooth scrolling
-          if (typeof window !== "undefined" && window.scrollY > 15) {
-            targetX = 0;
-            targetY = 0;
-          } else if (mouseX.current < 0 || mouseY.current < 0 || !centerRef.current) {
-            targetX = 0;
-            targetY = 0;
-          } else {
-            const center = centerRef.current;
-            const dx = mouseX.current - center.x;
-            const dy = mouseY.current - center.y;
-            const distanceSq = dx * dx + dy * dy;
-            const maxDistanceSq = maxDistance * maxDistance;
-
-            if (distanceSq < maxDistanceSq) {
-              const distance = Math.sqrt(distanceSq);
-              const angle = Math.atan2(dy, dx);
-              const force = (1 - distance / maxDistance) * forceMultiplier;
-              targetX = -Math.cos(angle) * force;
-              targetY = -Math.sin(angle) * force;
-            } else {
-              targetX = 0;
-              targetY = 0;
-            }
-          }
-
-          // Smooth lerp
-          curX += (targetX - curX) * 0.18;
-          curY += (targetY - curY) * 0.18;
-
-          if (Math.abs(targetX - curX) < 0.05 && targetX === 0) curX = 0;
-          if (Math.abs(targetY - curY) < 0.05 && targetY === 0) curY = 0;
-
-          if (badgeRef.current) {
-            badgeRef.current.style.transform =
-              curX === 0 && curY === 0
-                ? ""
-                : `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
-          }
-
-          // On mobile, stop RAF once settled back to rest (zero overhead when not touching)
-          if (!isFinePointer && curX === 0 && curY === 0 && targetX === 0 && targetY === 0) {
-            isAnimating = false;
-            return;
-          }
-        }
-
-        rafId = requestAnimationFrame(animate);
-      };
-
-      // Desktop: continuous RAF loop
-      if (isFinePointer) {
-        rafId = requestAnimationFrame(animate);
+    const updateCenter = useCallback(() => {
+      const el = rootRef.current;
+      if (el && el.offsetParent !== null) {
+        const rect = el.getBoundingClientRect();
+        centerRef.current = {
+          x: rect.left + rect.width / 2,
+          docY: rect.top + (typeof window !== "undefined" ? window.scrollY : 0) + rect.height / 2,
+        };
       }
+    }, []);
 
-      // Mobile: start RAF on-demand when mouseX/mouseY change (set by touch handlers in Hero)
-      // We listen for a custom event dispatched by Hero's touch handlers
-      const startIfNeeded = () => {
-        if (!isAnimating) {
-          isAnimating = true;
-          rafId = requestAnimationFrame(animate);
+    const isTouchDevice =
+      typeof window !== "undefined" &&
+      ("ontouchstart" in window || navigator.maxTouchPoints > 0);
+    const maxDistance = isTouchDevice ? 240 : 160;
+    const forceMultiplier = isTouchDevice ? 55 : 40;
+    const maxDistanceSq = maxDistance * maxDistance;
+
+    const handlePointer = useCallback(
+      (clientX: number, clientY: number) => {
+        const center = centerRef.current;
+        if (!center) return;
+        const currentViewportY = center.docY - window.scrollY;
+        const dx = clientX - center.x;
+        const dy = clientY - currentViewportY;
+        const distanceSq = dx * dx + dy * dy;
+
+        if (distanceSq < maxDistanceSq) {
+          const distance = Math.sqrt(distanceSq);
+          const angle = Math.atan2(dy, dx);
+          const force = (1 - distance / maxDistance) * forceMultiplier;
+          x.set(-Math.cos(angle) * force);
+          y.set(-Math.sin(angle) * force);
+        } else {
+          if (x.get() !== 0) x.set(0);
+          if (y.get() !== 0) y.set(0);
         }
-      };
-      window.addEventListener("icon-touch-active", startIfNeeded, { passive: true });
+      },
+      [x, y, maxDistance, forceMultiplier, maxDistanceSq]
+    );
 
+    const handleReset = useCallback(() => {
+      if (x.get() !== 0) x.set(0);
+      if (y.get() !== 0) y.set(0);
+    }, [x, y]);
+
+    useEffect(() => {
+      updateCenter();
+      const timer = setTimeout(updateCenter, 150);
+      if (onRegister) {
+        onRegister(index, {
+          handlePointer,
+          handleReset,
+          updateCenter,
+        });
+      }
       return () => {
         clearTimeout(timer);
-        window.removeEventListener("resize", updateCenter);
-        window.removeEventListener("icon-touch-active", startIfNeeded);
-        if (rafId) cancelAnimationFrame(rafId);
       };
-    }, [mouseX, mouseY]);
+    }, [updateCenter, handlePointer, handleReset, onRegister, index]);
 
     return (
       <div
@@ -185,16 +154,37 @@ const FloatingIcon = memo(
           backfaceVisibility: "hidden",
         }}
       >
-        <div
-          ref={badgeRef}
-          data-floating-badge
-          className="floating-badge-enter flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10"
+        <motion.div
           style={{
-            boxShadow: "0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
+            x: springX,
+            y: springY,
           }}
+          className="pointer-events-auto cursor-pointer"
         >
-          <Icon className="w-5 h-5 md:w-8 md:h-8" />
-        </div>
+          <div
+            style={{
+              animation: `icon-idle-float ${3.2 + (index % 4) * 0.6}s ease-in-out infinite`,
+              animationDelay: `${-(index * 0.75)}s`,
+              willChange: "transform",
+            }}
+          >
+            <motion.div
+              ref={badgeRef}
+              data-floating-badge
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              style={{
+                boxShadow: "0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15)",
+              }}
+              whileHover={{ scale: 1.15 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 p-2 md:p-2.5 rounded-2xl md:rounded-3xl bg-[#1b1b1b] border border-border/10"
+            >
+              <Icon className="w-5 h-5 md:w-8 md:h-8 pointer-events-none" />
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
     );
   })
@@ -211,8 +201,14 @@ const Hero = () => {
   const decorStarsRef = useRef<HTMLDivElement>(null);
 
   const floatingIconsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const mouseX = useRef(-1000);
-  const mouseY = useRef(-1000);
+  const iconControllersRef = useRef<FloatingIconController[]>([]);
+
+  const handleRegisterIcon = useCallback(
+    (index: number, controller: FloatingIconController) => {
+      iconControllersRef.current[index] = controller;
+    },
+    []
+  );
 
   // Direct pixel lock for mobile browsers (stops iOS Chrome from squishing)
   const [heroMinHeight, setHeroMinHeight] = useState<string | undefined>(undefined);
@@ -402,90 +398,104 @@ const Hero = () => {
     };
   }, []);
 
-  // Track pointer/touch position for magnetic icon evasion (desktop + mobile)
+  // Centralized high-performance pointer/touch coordinator:
+  // Exactly 1 window listener, 1 RAF per frame, 0 layout reads during pointer moves/touch
   useEffect(() => {
-    const isFinePointer =
-      typeof window !== "undefined" &&
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let rafId: number | null = null;
+    let pendingX = -1000;
+    let pendingY = -1000;
 
-    // Desktop: track mouse
+    const flush = () => {
+      rafId = null;
+      if (typeof window !== "undefined" && window.scrollY > 400) {
+        const controllers = iconControllersRef.current;
+        for (let i = 0; i < controllers.length; i++) {
+          controllers[i]?.handleReset();
+        }
+        return;
+      }
+      if (pendingX < 0 || pendingY < 0) {
+        const controllers = iconControllersRef.current;
+        for (let i = 0; i < controllers.length; i++) {
+          controllers[i]?.handleReset();
+        }
+        return;
+      }
+      const controllers = iconControllersRef.current;
+      for (let i = 0; i < controllers.length; i++) {
+        controllers[i]?.handlePointer(pendingX, pendingY);
+      }
+    };
+
+    const schedule = (x: number, y: number) => {
+      pendingX = x;
+      pendingY = y;
+      if (rafId === null) {
+        rafId = requestAnimationFrame(flush);
+      }
+    };
+
     const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") {
-        mouseX.current = e.clientX;
-        mouseY.current = e.clientY;
-      }
-    };
-    const onMouseLeave = () => {
-      mouseX.current = -1000;
-      mouseY.current = -1000;
+      schedule(e.clientX, e.clientY);
     };
 
-    // Mobile: track touch and wake up RAF loops
-    const touchEvent = new Event("icon-touch-active");
-    const onTouchStart = (e: TouchEvent) => {
+    const onTouch = (e: TouchEvent) => {
       const t = e.touches[0];
-      if (t) {
-        mouseX.current = t.clientX;
-        mouseY.current = t.clientY;
-        window.dispatchEvent(touchEvent);
-      }
-    };
-    const onTouchMove = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (t) {
-        mouseX.current = t.clientX;
-        mouseY.current = t.clientY;
-        window.dispatchEvent(touchEvent);
-      }
-    };
-    const onTouchEnd = () => {
-      mouseX.current = -1000;
-      mouseY.current = -1000;
-      window.dispatchEvent(touchEvent);
+      if (t) schedule(t.clientX, t.clientY);
     };
 
-    if (isFinePointer) {
-      window.addEventListener("pointermove", onPointerMove, { passive: true });
-      window.addEventListener("pointerleave", onMouseLeave, { passive: true });
-    } else {
-      window.addEventListener("touchstart", onTouchStart, { passive: true });
-      window.addEventListener("touchmove", onTouchMove, { passive: true });
-      window.addEventListener("touchend", onTouchEnd, { passive: true });
-      window.addEventListener("touchcancel", onTouchEnd, { passive: true });
-    }
+    const onEnd = () => {
+      pendingX = -1000;
+      pendingY = -1000;
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = null;
+      const controllers = iconControllersRef.current;
+      for (let i = 0; i < controllers.length; i++) {
+        controllers[i]?.handleReset();
+      }
+    };
+
+    const onScroll = () => {
+      if (typeof window !== "undefined" && window.scrollY > 400) {
+        onEnd();
+      }
+    };
+
+    const onResize = () => {
+      const controllers = iconControllersRef.current;
+      for (let i = 0; i < controllers.length; i++) {
+        controllers[i]?.updateCenter();
+      }
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerleave", onEnd, { passive: true });
+    window.addEventListener("touchstart", onTouch, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    window.addEventListener("touchend", onEnd, { passive: true });
+    window.addEventListener("touchcancel", onEnd, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("orientationchange", onResize, { passive: true });
 
     return () => {
-      if (isFinePointer) {
-        window.removeEventListener("pointermove", onPointerMove);
-        window.removeEventListener("pointerleave", onMouseLeave);
-      } else {
-        window.removeEventListener("touchstart", onTouchStart);
-        window.removeEventListener("touchmove", onTouchMove);
-        window.removeEventListener("touchend", onTouchEnd);
-        window.removeEventListener("touchcancel", onTouchEnd);
-      }
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerleave", onEnd);
+      window.removeEventListener("touchstart", onTouch);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("touchend", onEnd);
+      window.removeEventListener("touchcancel", onEnd);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
     };
-  }, []);
-
-  const handleMouseMove = useCallback(
-    (event: React.MouseEvent<HTMLDivElement>) => {
-      mouseX.current = event.clientX;
-      mouseY.current = event.clientY;
-    },
-    []
-  );
-
-  const handleMouseLeave = useCallback(() => {
-    mouseX.current = -1000;
-    mouseY.current = -1000;
   }, []);
 
   return (
     <section
       id="hero"
       ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
       className="relative z-0 w-full flex items-center justify-center overflow-visible pt-20 pb-12 sm:py-0"
       style={{
         minHeight: heroMinHeight || "var(--actual-viewport-height, 100vh)",
@@ -506,7 +516,7 @@ const Hero = () => {
       </div>
 
       {/* Floating Icons - converges to center and moves behind About box on scroll */}
-      <div className="absolute inset-0 z-0 overflow-visible pointer-events-none">
+      <div className="absolute inset-0 z-10 overflow-visible pointer-events-none">
         <style>{`
           @media (orientation: landscape) and (min-width: 768px) and (max-height: 1050px) and (max-width: 1400px),
                  (orientation: landscape) and (pointer: coarse) and (min-width: 768px) and (max-height: 1050px) {
@@ -533,8 +543,7 @@ const Hero = () => {
             ref={(el) => {
               floatingIconsRef.current[index] = el;
             }}
-            mouseX={mouseX}
-            mouseY={mouseY}
+            onRegister={handleRegisterIcon}
             Icon={item.Icon}
             className={item.className}
             index={index}

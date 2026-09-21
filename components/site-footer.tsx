@@ -33,6 +33,7 @@ export function SiteFooter() {
                 width={100}
                 height={28}
                 className="h-7 w-auto ml-1"
+                style={{ width: "auto" }}
               />
             </div>
           </div>
