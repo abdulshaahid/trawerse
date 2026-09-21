@@ -531,4 +531,26 @@ body {
     -webkit-transition: all 600ms cubic-bezier(0.19, 1, 0.22, 1) !important;
     transition: all 600ms cubic-bezier(0.19, 1, 0.22, 1) !important;
   }
+
+  /* Slope-like diagonal hatching pattern divider */
+  .bg-diagonal-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.07) 1.5px,
+      transparent 1.5px,
+      transparent 7px
+    );
+  }
+
+  .bg-diagonal-hatch-subtle {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.04),
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  }
 }
+
