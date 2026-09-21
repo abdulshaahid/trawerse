@@ -75,7 +75,7 @@ const ReviewCard = memo(({ img, name, username, body, rating }: Review) => {
       <div className="flex flex-row items-center gap-2">
         <Image
           className="rounded-full w-7 h-7 sm:w-8 sm:h-8"
-          alt=""
+          alt={`${name}'s avatar`}
           src={img}
           width={32}
           height={32}

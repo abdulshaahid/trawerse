@@ -448,11 +448,11 @@ export default function ProjectShowcase() {
                             className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 border border-zinc-800/80 px-2.5 py-1 text-[11px] font-mono text-zinc-300 leading-none hover:border-zinc-700 transition-colors"
                           >
                             {iconUrl && (
-                              <img
+                              <Image
                                 src={iconUrl}
-                                alt=""
-                                loading="lazy"
-                                decoding="async"
+                                alt={`${tag} logo`}
+                                width={12}
+                                height={12}
                                 className="w-3 h-3 object-contain shrink-0"
                               />
                             )}

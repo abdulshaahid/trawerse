@@ -1,9 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  allowedDevOrigins: ["192.168.1.34"],
   images: {
     unoptimized: false,
     formats: ["image/avif", "image/webp"],
@@ -46,7 +42,6 @@ const nextConfig = {
     optimizePackageImports: [
       "lucide-react",
       "framer-motion",
-      "@radix-ui/react-dialog",
       "gsap",
     ],
     webVitalsAttribution: ["CLS", "LCP", "FCP", "FID", "TTFB", "INP"],
@@ -82,26 +77,6 @@ const nextConfig = {
       {
         source: "/:all*(svg|jpg|jpeg|png|gif|webp|avif)",
         locale: false,
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-      // Immutable cache for Next.js static assets
-      {
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-      // Immutable cache for optimized images
-      {
-        source: "/_next/image",
         headers: [
           {
             key: "Cache-Control",

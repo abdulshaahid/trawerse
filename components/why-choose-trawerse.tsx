@@ -11,18 +11,19 @@ import SystemMonitor from '@/components/ui/system-monitor'
 import ScalabilityMetrics from '@/components/ui/scalability-metrics'
 import { motion } from 'framer-motion'
 
-// Reusable subtle moving ambient light for bento cards
+// Reusable subtle moving ambient light for bento cards (GPU-composited transforms)
 function AmbientLight({ color = 'rgba(255,255,255,0.07)', duration = 8 }: { color?: string; duration?: number }) {
     return (
         <motion.div
-            className="absolute w-96 h-96 rounded-full pointer-events-none z-0"
+            className="absolute top-0 left-0 w-96 h-96 rounded-full pointer-events-none z-0 transform-gpu"
             style={{
                 background: `radial-gradient(circle, ${color} 0%, transparent 55%)`,
                 filter: 'blur(32px)',
+                willChange: 'transform',
             }}
             animate={{
-                left: ['-10%', '60%', '40%', '-5%', '-10%'],
-                top: ['-15%', '10%', '55%', '40%', '-15%'],
+                x: ['-10%', '60%', '40%', '-5%', '-10%'],
+                y: ['-15%', '10%', '55%', '40%', '-15%'],
             }}
             transition={{
                 duration,

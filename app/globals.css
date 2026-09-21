@@ -125,9 +125,12 @@
   body {
     @apply bg-background text-foreground;
   }
-  button:focus {
-    outline: none !important;
-    box-shadow: none !important;
+  button:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+  button:focus-visible {
+    @apply outline-2 outline-ring/70 outline-offset-2;
   }
 }
 

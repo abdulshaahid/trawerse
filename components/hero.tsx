@@ -564,57 +564,59 @@ const Hero = () => {
               
             </div>
 
+            {/* Trusted Badge - START HIDDEN */}
+            <div
+              ref={badgeRef}
+              className="relative inline-flex items-center gap-2 md:gap-3 mb-6 opacity-0 py-1 px-1 rounded-full overflow-hidden"
+              style={{ willChange: "opacity, transform" }}
+            >
+              {/* Shimmering Background */}
+              <div className="absolute inset-0 bg-[#141416]/90 border border-white/10 rounded-full" />
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-[-20deg]"
+                animate={{
+                  x: ["-150%", "150%"],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              />
+
+              <div className="relative flex -space-x-2">
+                {["Felix", "Luna", "Milo", "Zara"].map((seed, i) => (
+                  <Image
+                    key={i}
+                    src={`/avatars/${seed.toLowerCase()}.svg`}
+                    alt={`${seed} avatar`}
+                    width={24}
+                    height={24}
+                    className="w-6 h-6 rounded-full object-cover border border-[#121212] bg-[#282828] relative"
+                    style={{ zIndex: 4 - i }}
+                  />
+                ))}
+              </div>
+              <p
+                className="relative text-foreground/80 md:text-left pr-1"
+                style={{
+                  fontSize: "clamp(0.8rem, 2.2vw, 0.95rem)",
+                  letterSpacing: "0.03em",
+                }}
+              >
+                <span className="text-foreground font-semibold">
+                  Trusted by
+                </span>{" "}
+                Businesses
+              </p>
+            </div>
+
             {/* Main headline - START HIDDEN */}
             <h1
               ref={titleRef}
               className="mb-4 sm:mb-6 leading-tight opacity-0"
               style={{ willChange: "opacity, transform" }}
             >
-              {/* Trusted Badge - START HIDDEN */}
-              <div
-                ref={badgeRef}
-                className="relative inline-flex items-center gap-2 md:gap-3 mb-6 opacity-0 py-1 px-1 rounded-full overflow-hidden"
-                style={{ willChange: "opacity, transform" }}
-              >
-                {/* Shimmering Background */}
-                <div className="absolute inset-0 bg-[#141416]/90 border border-white/10 rounded-full" />
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-[-20deg]"
-                  animate={{
-                    x: ["-150%", "150%"],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                />
-
-                <div className="relative flex -space-x-2">
-                  {["Felix", "Luna", "Milo", "Zara"].map((seed, i) => (
-                    <img
-                      key={i}
-                      src={`https://api.dicebear.com/9.x/adventurer/svg?seed=${seed}&size=64`}
-                      alt="User avatar"
-                      className="w-6 h-6 rounded-full object-cover border border-[#121212] bg-[#282828] relative"
-                      style={{ zIndex: 4 - i }}
-                    />
-                  ))}
-                </div>
-                <p
-                  className="relative text-foreground/80 md:text-left pr-1"
-                  style={{
-                    fontSize: "clamp(0.8rem, 2.2vw, 0.95rem)",
-                    letterSpacing: "0.03em",
-                  }}
-                >
-                  <span className="text-foreground font-semibold">
-                    Trusted by
-                  </span>{" "}
-                  Businesses
-                </p>
-              </div>
-
               <div
                 ref={logoRef}
                 className="mb-4 opacity-0"

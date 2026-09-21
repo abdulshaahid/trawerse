@@ -4,7 +4,6 @@ import React, { useState, useCallback, useMemo, memo, useRef, useEffect } from "
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useMousePosition } from "@/lib/mouse-context";
 import {
   Palette,
   Code,
@@ -59,9 +58,8 @@ const Service = memo(({
   delay?: number;
   animationType?: keyof typeof iconAnimations;
 }) => {
-  const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
-  const { position: mousePos, isTouch } = useMousePosition(`service-card-${name}`);
+  const [isHovered, setIsHovered] = useState(false);
   
   // Memoized device detection
   const isMobile = useMemo(() => 
@@ -69,42 +67,41 @@ const Service = memo(({
     []
   );
 
-  // Optimized mouse tracking with CSS custom properties
-  useEffect(() => {
-    if (!cardRef.current || isMobile) return;
-    
+  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch' || isMobile) return;
     const card = cardRef.current;
+    if (!card) return;
     const rect = card.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
-    
-    const distanceThreshold = 200;
-    const distance = Math.sqrt(
-      Math.pow(mousePos.x - centerX, 2) + Math.pow(mousePos.y - centerY, 2)
-    );
-    
-    if (distance < distanceThreshold && !isTouch) {
-      const xPct = Math.max(-0.5, Math.min(0.5, (mousePos.x - centerX) / rect.width));
-      const yPct = Math.max(-0.5, Math.min(0.5, (mousePos.y - centerY) / rect.height));
-      
-      // Use CSS custom properties instead of Framer Motion transforms
-      card.style.setProperty('--mouse-x', `${xPct * 12}deg`);
-      card.style.setProperty('--mouse-y', `${yPct * -12}deg`);
-      card.style.setProperty('--translate-x', `${xPct * 8}px`);
-      card.style.setProperty('--translate-y', `${yPct * 8}px`);
-      setIsHovered(true);
-    } else {
-      card.style.setProperty('--mouse-x', '0deg');
-      card.style.setProperty('--mouse-y', '0deg');
-      card.style.setProperty('--translate-x', '0px');
-      card.style.setProperty('--translate-y', '0px');
-      setIsHovered(false);
-    }
-  }, [mousePos, isMobile, isTouch]);
+    const xPct = Math.max(-0.5, Math.min(0.5, (e.clientX - centerX) / rect.width));
+    const yPct = Math.max(-0.5, Math.min(0.5, (e.clientY - centerY) / rect.height));
+    card.style.setProperty('--mouse-x', `${xPct * 12}deg`);
+    card.style.setProperty('--mouse-y', `${yPct * -12}deg`);
+    card.style.setProperty('--translate-x', `${xPct * 8}px`);
+    card.style.setProperty('--translate-y', `${yPct * 8}px`);
+  }, [isMobile]);
+
+  const handlePointerLeave = useCallback(() => {
+    setIsHovered(false);
+    const card = cardRef.current;
+    if (!card) return;
+    card.style.setProperty('--mouse-x', '0deg');
+    card.style.setProperty('--mouse-y', '0deg');
+    card.style.setProperty('--translate-x', '0px');
+    card.style.setProperty('--translate-y', '0px');
+  }, []);
+
+  const handlePointerEnter = useCallback(() => {
+    setIsHovered(true);
+  }, []);
 
   return (
     <motion.div
       ref={cardRef}
+      onPointerEnter={handlePointerEnter}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       initial={{
         opacity: 0,
         y: 60,

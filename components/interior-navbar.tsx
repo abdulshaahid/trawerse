@@ -75,6 +75,7 @@ export function InteriorNavbar() {
               onClick={() => setOpen(!open)}
               className="relative flex items-center justify-center w-10 h-10 text-muted-foreground hover:text-white transition-colors rounded-full hover:bg-white/10"
               aria-label="Toggle menu"
+              aria-expanded={open}
             >
               <Menu
                 className={`absolute w-5 h-5 transition-all duration-300 ${

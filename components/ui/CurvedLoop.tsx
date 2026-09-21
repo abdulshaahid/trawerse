@@ -23,6 +23,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
     return (hasTrailing ? marqueeText.replace(/\s+$/, '') : marqueeText) + '\u00A0';
   }, [marqueeText]);
 
+  const jacketRef = useRef<HTMLDivElement | null>(null);
   const measureRef = useRef<SVGTextElement | null>(null);
   const textPathRef = useRef<SVGTextPathElement | null>(null);
   const offsetRef = useRef<number>(0);
@@ -72,12 +73,18 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
     };
   }, [text, className]);
 
-  // High-performance requestAnimationFrame loop:
-  // Replaces SVG SMIL <animate> which freezes or fails on iOS Safari, WebKit webviews, and low-power modes
+  // High-performance requestAnimationFrame loop with viewport-intersection pause:
+  // Replaces SVG SMIL <animate> and pauses when out of view
   useEffect(() => {
+    let isIntersecting = true;
     lastTimeRef.current = performance.now();
 
     const animate = (currentTime: number) => {
+      if (!isIntersecting || (typeof document !== 'undefined' && document.hidden)) {
+        rafIdRef.current = null;
+        return;
+      }
+
       const delta = (currentTime - (lastTimeRef.current || currentTime)) / 1000;
       lastTimeRef.current = currentTime;
 
@@ -118,10 +125,28 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
 
     rafIdRef.current = requestAnimationFrame(animate);
 
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined' && jacketRef.current) {
+      observer = new IntersectionObserver(([entry]) => {
+        const wasIntersecting = isIntersecting;
+        isIntersecting = entry.isIntersecting;
+        if (isIntersecting && !wasIntersecting) {
+          lastTimeRef.current = performance.now();
+          if (rafIdRef.current === null) {
+            rafIdRef.current = requestAnimationFrame(animate);
+          }
+        }
+      }, { rootMargin: '120px 0px' });
+      observer.observe(jacketRef.current);
+    }
+
     // Prevent huge delta jumps when user switches tabs or unlocks screen
     const handleVisibilityChange = () => {
       if (!document.hidden) {
         lastTimeRef.current = performance.now();
+        if (isIntersecting && rafIdRef.current === null) {
+          rafIdRef.current = requestAnimationFrame(animate);
+        }
       }
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -130,12 +155,16 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
       if (rafIdRef.current !== null) {
         cancelAnimationFrame(rafIdRef.current);
       }
+      if (observer) {
+        observer.disconnect();
+      }
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [speed, direction, text]);
 
   return (
     <div
+      ref={jacketRef}
       className="curved-loop-jacket"
       style={{
         willChange: 'transform',

@@ -72,6 +72,8 @@ const FloatingContact = () => {
       {/* Main Toggle Button */}
       <motion.button
         onClick={toggleOpen}
+        aria-label={isOpen ? "Close contact options" : "Open contact options"}
+        aria-expanded={isOpen}
         className="group flex items-center gap-1.5 bg-[#1a1a1a] hover:bg-[#202020] text-white pl-2 pr-3.5 py-2 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}

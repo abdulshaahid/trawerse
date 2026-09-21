@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
+import { useInView } from 'framer-motion';
 
 interface TrueFocusProps {
   sentence?: string;
@@ -29,13 +30,14 @@ const TrueFocus: React.FC<TrueFocusProps> = ({
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [lastActiveIndex, setLastActiveIndex] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const isInView = useInView(containerRef, { margin: "100px 0px" });
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [focusStyle, setFocusStyle] = useState({ left: 0, top: 0, width: 0, height: 0, opacity: 0 });
   const animationFrameRef = useRef<number | undefined>(undefined);
 
-  // Auto-cycling effect
+  // Auto-cycling effect (runs only when in viewport)
   useEffect(() => {
-    if (!manualMode) {
+    if (!manualMode && isInView) {
       const interval = setInterval(
         () => {
           setCurrentIndex(prev => (prev + 1) % words.length);
@@ -45,7 +47,7 @@ const TrueFocus: React.FC<TrueFocusProps> = ({
 
       return () => clearInterval(interval);
     }
-  }, [manualMode, animationDuration, pauseBetweenAnimations, words.length]);
+  }, [manualMode, isInView, animationDuration, pauseBetweenAnimations, words.length]);
 
   // Position update with RAF batching
   useEffect(() => {

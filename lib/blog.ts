@@ -66,7 +66,7 @@ export function getAllPosts(): BlogPostMeta[] {
         author: data.author || "passionate developers",
         category: data.category || "Development",
         tags: data.tags || [],
-        image: data.image || "/og-default.png",
+        image: data.image || "/og-image.png",
         readingTime: stats.text,
         featured: data.featured || false,
       } as BlogPostMeta;
@@ -98,7 +98,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     authorImage: data.authorImage,
     category: data.category || "Development",
     tags: data.tags || [],
-    image: data.image || "/og-default.png",
+    image: data.image || "/og-image.png",
     readingTime: stats.text,
     content,
     featured: data.featured || false,

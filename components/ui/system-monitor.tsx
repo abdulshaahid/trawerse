@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, useInView } from "framer-motion"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Shield, ShieldCheck, Lock, AlertTriangle, Activity, KeyRound } from "lucide-react"
@@ -231,8 +231,12 @@ export default function SystemMonitor() {
   ])
 
   const [isExpanded, setIsExpanded] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(containerRef, { margin: "100px 0px" })
 
   useEffect(() => {
+    if (!isInView) return
+
     const interval = setInterval(() => {
       setResourceData((prev) => {
         const maxPoints = 20
@@ -255,7 +259,7 @@ export default function SystemMonitor() {
     }, 1000)
 
     return () => clearInterval(interval)
-  }, [agents])
+  }, [isInView, agents])
 
   const currentCodeScans = resourceData.codeScans[resourceData.codeScans.length - 1]?.value || 0
   const currentVulnerabilities = resourceData.vulnerabilities[resourceData.vulnerabilities.length - 1]?.value || 0
@@ -273,7 +277,7 @@ export default function SystemMonitor() {
   ].some((d) => d.isSpike)
 
   return (
-    <div className="w-full h-full">
+    <div ref={containerRef} className="w-full h-full">
       <Card className="w-full bg-zinc-950 border-none shadow-lg relative overflow-hidden" style={{ background: '#0a0a0c' }}>
         {/* Light hitting effect */}
         <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none" />

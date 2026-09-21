@@ -15,23 +15,11 @@ import CollaboratorsGrid from "@/components/collaborators-grid";
 import ContributionsSection from "@/components/contributions-section";
 import SplashScreen from "@/components/splash-screen";
 
-// Lazy load heavy components below the fold with optimized loading strategies
-const MarqueeDemo = dynamic(() => import("@/components/ui/marquee-demo"), {
-  ssr: false,
-  loading: () => <div className="h-32" />,
-});
-const Testimonials = dynamic(() => import("@/components/testimonials"), {
-  ssr: false,
-  loading: () => <div className="min-h-[60vh]" />,
-});
-const ContactSection = dynamic(() => import("@/components/contact-section"), {
-  ssr: false,
-  loading: () => <div style={{ minHeight: "var(--actual-viewport-height, 100vh)" }} />,
-});
-const Footer = dynamic(() => import("@/components/ui/footer-section"), {
-  ssr: false,
-  loading: () => <div className="h-64" />,
-});
+// Load below-the-fold components with standard SSR for SEO and seamless rendering
+const MarqueeDemo = dynamic(() => import("@/components/ui/marquee-demo"));
+const Testimonials = dynamic(() => import("@/components/testimonials"));
+const ContactSection = dynamic(() => import("@/components/contact-section"));
+const Footer = dynamic(() => import("@/components/ui/footer-section"));
 
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null);

@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next"
 import { Bricolage_Grotesque } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
-import { MouseProvider } from "@/lib/mouse-context"
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_TAGLINE } from "@/lib/constants"
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/seo"
 import "./globals.css"
@@ -114,10 +113,6 @@ export default function RootLayout({
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         {/* ── Resource Hints for Critical Third-Party Origins ── */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
         <link rel="dns-prefetch" href="https://va.vercel-scripts.com" />
         <link rel="dns-prefetch" href="https://vitals.vercel-insights.com" />
 
@@ -140,10 +135,8 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <MouseProvider>
-            {children}
-            <Analytics />
-          </MouseProvider>
+          {children}
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

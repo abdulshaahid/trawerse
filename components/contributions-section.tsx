@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { 
   HeartPulse,
   PhoneCall,
@@ -36,8 +37,8 @@ const contributions: Contribution[] = [
     percentage: "100K+",
     status: "Claims / Day",
     avatars: [
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&size=64",
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Zara&size=64",
+      "/avatars/felix.svg",
+      "/avatars/zara.svg",
     ],
     keyAreas: ["EDI", "Automation", "AWS", "PostgreSQL", "Celery", "Elasticsearch"],
     colSpanClass: "lg:col-span-2",
@@ -52,9 +53,9 @@ const contributions: Contribution[] = [
     percentage: "99.9%",
     status: "Telecom SLA",
     avatars: [
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Luna&size=64",
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Milo&size=64",
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&size=64",
+      "/avatars/luna.svg",
+      "/avatars/milo.svg",
+      "/avatars/felix.svg",
     ],
     keyAreas: ["AI", "ASR", "WebSockets", "Django Channels", "Redis"],
     colSpanClass: "lg:col-span-1",
@@ -69,8 +70,8 @@ const contributions: Contribution[] = [
     percentage: "100%",
     status: "Plugin Verified",
     avatars: [
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Zara&size=64",
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Luna&size=64",
+      "/avatars/zara.svg",
+      "/avatars/luna.svg",
     ],
     keyAreas: ["AI Chatbot", "Document AI", "Multilingual Support", "WordPress", "API Integrations"],
     colSpanClass: "lg:col-span-1",
@@ -85,8 +86,8 @@ const contributions: Contribution[] = [
     percentage: "24/7",
     status: "Sensor Telemetry",
     avatars: [
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&size=64",
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Milo&size=64",
+      "/avatars/felix.svg",
+      "/avatars/milo.svg",
     ],
     keyAreas: ["IoT", "Sensor Integration", "Web Dashboards", "Data Monitoring", "Government Systems"],
     colSpanClass: "lg:col-span-2",
@@ -101,8 +102,8 @@ const contributions: Contribution[] = [
     percentage: "96%",
     status: "Route Efficiency",
     avatars: [
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Luna&size=64",
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Zara&size=64",
+      "/avatars/luna.svg",
+      "/avatars/zara.svg",
     ],
     keyAreas: ["GPS Tracking", "Real-time Location", "Route Planning", "Route Optimization", "Logistics"],
     colSpanClass: "lg:col-span-2",
@@ -117,8 +118,8 @@ const contributions: Contribution[] = [
     percentage: "100%",
     status: "Escrow Secured",
     avatars: [
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Milo&size=64",
-      "https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&size=64",
+      "/avatars/milo.svg",
+      "/avatars/felix.svg",
     ],
     keyAreas: ["Booking Systems", "KYC", "Stripe Connect", "Escrow Payments", "Security"],
     colSpanClass: "lg:col-span-1",
@@ -222,10 +223,10 @@ function ContributionCard({ item }: { item: Contribution }) {
         {/* Stacked Round Avatars */}
         <div className="flex -space-x-2">
           {item.avatars.map((avatar, idx) => (
-            <img
+            <Image
               key={idx}
               src={avatar}
-              alt=""
+              alt="Contributor avatar"
               width={36}
               height={36}
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-neutral-900"
