@@ -11,7 +11,7 @@ interface CurvedLoopProps {
 
 const CurvedLoop: FC<CurvedLoopProps> = ({
   marqueeText = '',
-  speed = 2,
+  speed = 1,
   className,
   curveAmount = 400,
   direction = 'left',
@@ -22,19 +22,11 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
   }, [marqueeText]);
 
   const measureRef = useRef<SVGTextElement | null>(null);
-  const textPathRef = useRef<SVGTextPathElement | null>(null);
-  const pathRef = useRef<SVGPathElement | null>(null);
   const [spacing, setSpacing] = useState(0);
-  const [offset, setOffset] = useState(0);
-  const [isVisible, setIsVisible] = useState(true);
-  const containerRef = useRef<HTMLDivElement>(null);
   const uid = useId();
   const pathId = `curve-${uid}`;
   const waveHeight = curveAmount;
   const pathD = `M-200,75 Q100,${75 - waveHeight} 400,75 T1000,75 T1600,75 T2200,75`;
-
-  // Performance optimization: Cache the current offset value
-  const cachedOffsetRef = useRef(0);
 
   const textLength = spacing;
   const totalText = textLength
@@ -44,69 +36,21 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
     : text;
   const ready = spacing > 0;
 
-  // Intersection Observer to pause animations when off-screen
   useEffect(() => {
-    if (!containerRef.current) return;
-    
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setIsVisible(entries[0].isIntersecting);
-      },
-      { rootMargin: '50px', threshold: 0.1 }
-    );
-    
-    observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (measureRef.current) setSpacing(measureRef.current.getComputedTextLength());
-  }, [text, className]);
-
-  useEffect(() => {
-    if (!spacing) return;
-    if (textPathRef.current) {
-      const initial = -spacing;
-      textPathRef.current.setAttribute('startOffset', initial + 'px');
-      cachedOffsetRef.current = initial;
-      setOffset(initial);
+    if (measureRef.current) {
+      setSpacing(measureRef.current.getComputedTextLength());
     }
-  }, [spacing]);
-
-  // Simple one-direction animation loop
-  useEffect(() => {
-    if (!spacing || !ready || !isVisible) return;
-    
-    let frame = 0;
-    const step = () => {
-      if (textPathRef.current) {
-        const delta = direction === 'right' ? speed : -speed;
-        let newOffset = cachedOffsetRef.current + delta;
-        const wrapPoint = spacing;
-        
-        if (newOffset <= -wrapPoint) newOffset += wrapPoint;
-        if (newOffset > 0) newOffset -= wrapPoint;
-        
-        cachedOffsetRef.current = newOffset;
-        textPathRef.current.setAttribute('startOffset', newOffset + 'px');
-      }
-      frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [spacing, speed, ready, isVisible, direction]);
+  }, [text, className]);
 
   return (
     <div
-      ref={containerRef}
       className="curved-loop-jacket"
       style={{
         visibility: ready ? 'visible' : 'hidden',
-        // Performance optimizations - lightweight, non-interactive
         willChange: 'transform',
-        transform: 'translate3d(0, 0, 0)', // Force GPU acceleration
+        transform: 'translate3d(0, 0, 0)',
         userSelect: 'none',
-        pointerEvents: 'none', // Non-interactive
+        pointerEvents: 'none',
       }}
     >
       <svg
@@ -114,7 +58,6 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
         viewBox="-100 0 1840 150"
         preserveAspectRatio="xMidYMid slice"
         style={{
-          // Additional SVG performance hints
           shapeRendering: 'geometricPrecision',
           textRendering: 'geometricPrecision',
         }}
@@ -123,12 +66,19 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
           {text}
         </text>
         <defs>
-          <path ref={pathRef} id={pathId} d={pathD} fill="none" stroke="transparent" />
+          <path id={pathId} d={pathD} fill="none" stroke="transparent" />
         </defs>
         {ready && (
           <text fontWeight="bold" xmlSpace="preserve" className={className}>
-            <textPath ref={textPathRef} href={`#${pathId}`} startOffset={offset + 'px'} xmlSpace="preserve">
+            <textPath href={`#${pathId}`} xmlSpace="preserve">
               {totalText}
+              <animate 
+                attributeName="startOffset" 
+                from={direction === 'left' ? "0" : `-${spacing}`} 
+                to={direction === 'left' ? `-${spacing}` : "0"} 
+                dur={`${Math.max(1, spacing / (speed * 60))}s`} 
+                repeatCount="indefinite" 
+              />
             </textPath>
           </text>
         )}

@@ -276,7 +276,7 @@ const NewAbout = () => {
 
         {/* Curved Loop Marquee - Full Width */}
         <motion.div
-          className="absolute z-30 bottom-20 sm:bottom-24 md:bottom-20 lg:bottom-14 left-0 right-0 w-full px-0 overflow-visible origin-center"
+          className="absolute z-30 bottom-11 sm:bottom-24 md:bottom-20 lg:bottom-14 left-0 right-0 w-full px-0 overflow-visible origin-center"
           variants={curvedLoopVariants}
           transition={{ 
             duration: 0.85,
@@ -288,7 +288,7 @@ const NewAbout = () => {
           <div className="scale-50 sm:scale-65 md:scale-100">
             <CurvedLoop
               marqueeText="Trawerse ✦ Mobile & Web Apps ✦ Cybersecurity & Protection ✦ Scalable SaaS & ERP ✦ CRM & Custom Software ✦ Data Security ✦ High Performance ✦"
-              speed={4}
+              speed={1.5}
               curveAmount={100}
               direction="left"
               className="text-accent/80 text-sm sm:text-base md:text-4xl lg:text-5xl xl:text-6xl font-bold"

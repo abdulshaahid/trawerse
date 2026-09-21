@@ -297,9 +297,9 @@ const ServicesSection = () => {
             style={{
               perspective: "1200px",
               WebkitMaskImage:
-                'radial-gradient(ellipse 100% 100% at 50% 0%, #000 70%, transparent 100%)',
+                'radial-gradient(ellipse 100% 100% at 50% 0%, #000 78%, transparent 100%)',
               maskImage:
-                'radial-gradient(ellipse 100% 100% at 50% 0%, #000 70%, transparent 100%)',
+                'radial-gradient(ellipse 100% 100% at 50% 0%, #000 78%, transparent 100%)',
               WebkitMaskRepeat: 'no-repeat',
               maskRepeat: 'no-repeat',
             }}
@@ -331,7 +331,7 @@ const ServicesSection = () => {
               >
               <div className="grid grid-cols-2 gap-2 sm:gap-2.5 overflow-visible">
                 <Service
-                  icon={<Smartphone className="size-9" />}
+                  icon={<Smartphone className="size-9 text-accent" />}
                   name="Mobile & Web Apps"
                   description="Native iOS, Android, and responsive web apps engineered for speed and security."
                   delay={100}
@@ -351,20 +351,21 @@ const ServicesSection = () => {
                   delay={260}
                   animationType="rotate"
                 />
-                <Service
-                  icon={<Code className="size-9" />}
-                  name="Custom Software & CMS"
-                  description="Bespoke enterprise software, hardened API workflows, and secure infrastructure."
-                  delay={340}
-                  animationType="bounce"
-                />
-                <Service
-                  icon={<ShieldCheck className="size-9 text-emerald-400" />}
+                  <Service
+                  icon={<ShieldCheck className="size-9 text-accent" />}
                   name="Cybersecurity & Protection"
                   description="Penetration testing, vulnerability audits, zero-trust protocols, and compliance."
                   delay={420}
                   animationType="swing"
                 />
+                <Service
+                  icon={<Code className="size-9 text-accent" />}
+                  name="Custom Software & CMS"
+                  description="Bespoke enterprise software, hardened API workflows, and secure infrastructure."
+                  delay={340}
+                  animationType="bounce"
+                />
+              
                 <Service
                   icon={<Settings className="size-9" />}
                   name="UI/UX & System Design"
