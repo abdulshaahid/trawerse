@@ -323,7 +323,7 @@ export default function ProjectShowcase() {
               delay: 0.2,
             }}
           >
-            <span className="bg-gradient-to-b from-gray-200 via-white to-gray-300 bg-clip-text text-transparent">
+            <span className="bg-white/80 bg-clip-text text-transparent">
               Our{" "}
             </span>
             <span className="text-accent">Projects</span>
@@ -344,7 +344,7 @@ export default function ProjectShowcase() {
         </div>
 
         {/* Central Content Container with 1px border bounds (No special background color) */}
-        <div className="border-t border-l border-r border-zinc-800/90 relative">
+        <div className="border-t border-l border-r border-dashed border-zinc-800/90 relative">
           {/* Top Crosshairs */}
           <CrosshairMarker className="top-0 left-0" />
           <CrosshairMarker className="top-0 left-full" />

@@ -222,16 +222,7 @@ export default function ScalabilityMetrics() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <motion.div
-          className="w-1.5 h-1.5 rounded-full"
-          style={{ backgroundColor: "#10b981" }}
-          animate={{
-            opacity: [1, 0.4, 1],
-            scale: [1, 0.85, 1],
-          }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <span className="text-[10px] font-medium text-white/30 uppercase tracking-widest">Live metrics</span>
+      
       </motion.div>
 
       {/* Metric cards */}

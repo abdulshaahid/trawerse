@@ -63,7 +63,7 @@ export function WhyChooseTrawerse() {
                             delay: 0.2
                         }}
                     >
-                        <span className="bg-gradient-to-b from-gray-200 via-white to-gray-300 bg-clip-text text-transparent">
+                        <span className="bg-white/80 bg-clip-text text-transparent">
                             Why Choose{" "}
                         </span>
                         <span className="text-accent">

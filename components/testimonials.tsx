@@ -124,7 +124,7 @@ export function Testimonials() {
             delay: 0.2,
           }}
         >
-          <span className="bg-gradient-to-b from-gray-200 via-white to-gray-300 bg-clip-text text-transparent">
+          <span className="bg-white/80 bg-clip-text text-transparent">
             Built with passion.{" "}
           </span>
           <span className="text-accent">Loved by clients.</span>

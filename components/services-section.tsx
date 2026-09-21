@@ -183,7 +183,7 @@ const ServicesSection = () => {
         <div className="mx-auto flex flex-col px-6 md:grid md:max-w-5xl md:grid-cols-2 md:gap-12">
           {/* Heading for mobile - shows above service boxes */}
           <motion.h2
-            className="block md:hidden text-center text-white/90 text-balance text-4xl font-semibold leading-tight mb-8"
+            className="block md:hidden text-center text-white/80 text-balance text-4xl font-semibold leading-tight mb-8"
             initial={{ opacity: 0, y: 30, scale: 0.95 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -195,7 +195,7 @@ const ServicesSection = () => {
               damping: 20,
             }}
           >
-            Our <span className="text-accent">Premium</span> Services
+            Our <span className="text-accent">Services</span> 
           </motion.h2>
 
           <motion.div
@@ -213,7 +213,7 @@ const ServicesSection = () => {
             <div className="space-y-6">
               {/* Heading for desktop - hidden on mobile */}
               <motion.h2
-                className="hidden md:block text-white/90 text-balance text-4xl font-semibold leading-tight md:text-5xl lg:text-6xl"
+                className="hidden md:block text-white/80 text-balance text-4xl font-semibold leading-tight md:text-5xl lg:text-6xl"
                 initial={{
                   opacity: 0,
                   y: 30,
@@ -233,7 +233,7 @@ const ServicesSection = () => {
                   damping: 20,
                 }}
               >
-                Our <span className="text-accent">Premium</span> Services
+                Our <span className="text-accent">Services</span> 
               </motion.h2>
 
               <motion.p
