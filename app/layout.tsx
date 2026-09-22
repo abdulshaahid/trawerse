@@ -110,7 +110,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className="dark relative" suppressHydrationWarning>
       <head>
         {/* ── Resource Hints for Critical Third-Party Origins ── */}
         <link rel="dns-prefetch" href="https://va.vercel-scripts.com" />
@@ -127,7 +127,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${bricolageGrotesque.className} font-sans antialiased`} suppressHydrationWarning>
+      <body className={`${bricolageGrotesque.className} font-sans antialiased relative`} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
