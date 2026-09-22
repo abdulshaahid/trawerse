@@ -3,8 +3,10 @@ import type { Metadata, Viewport } from "next"
 import { Bricolage_Grotesque } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
+import { SmoothScrollProvider } from "@/components/smooth-scroll-provider"
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_TAGLINE } from "@/lib/constants"
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/seo"
+import "lenis/dist/lenis.css"
 import "./globals.css"
 
 export const viewport: Viewport = {
@@ -135,7 +137,9 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          {children}
+          <SmoothScrollProvider>
+            {children}
+          </SmoothScrollProvider>
           <Analytics />
         </ThemeProvider>
       </body>

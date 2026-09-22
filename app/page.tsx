@@ -40,11 +40,18 @@ export default function Home() {
   useEffect(() => {
     // Lazy load GSAP only when needed for scroll animations
     let ctx: any;
+    let onLenisScroll: any;
     const initGSAP = async () => {
       const gsap = (await import("gsap")).default;
       const { ScrollTrigger } = await import("gsap/ScrollTrigger");
       gsap.registerPlugin(ScrollTrigger);
       ScrollTrigger.config({ ignoreMobileResize: true });
+
+      // Synchronize ScrollTrigger with Lenis
+      if (window.__lenis) {
+        onLenisScroll = () => ScrollTrigger.update();
+        window.__lenis.on("scroll", onLenisScroll);
+      }
 
       ctx = gsap.context(() => {
         // Smooth scroll animations for sections with GPU-accelerated properties
@@ -73,6 +80,9 @@ export default function Home() {
     }
 
     return () => {
+      if (window.__lenis && onLenisScroll) {
+        window.__lenis.off("scroll", onLenisScroll);
+      }
       if (ctx) ctx.revert();
     };
   }, []);
@@ -84,8 +94,14 @@ export default function Home() {
       const sectionId = customEvent.detail?.sectionId;
       if (!sectionId) return;
 
+      const lenis = window.__lenis;
+
       if (sectionId === "home" || sectionId === "hero") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (lenis) {
+          lenis.scrollTo(0, { duration: 1.2 });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
         return;
       }
 
@@ -93,8 +109,12 @@ export default function Home() {
       if (el) {
         const header = document.querySelector("header") as HTMLElement | null;
         const headerOffset = (header?.offsetHeight ?? 84) + 8;
-        const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
-        window.scrollTo({ top, behavior: "smooth" });
+        if (lenis) {
+          lenis.scrollTo(el, { offset: -headerOffset, duration: 1.2 });
+        } else {
+          const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
       }
     };
 
