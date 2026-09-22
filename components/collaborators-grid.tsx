@@ -68,7 +68,7 @@ export default function CollaboratorsGrid() {
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5 }}
           >
-            We <span className="text-accent">Collaborated</span> with
+            We&apos;ve <span className="text-accent">Collaborated</span> With
           </motion.h2>
           <motion.p
             className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
