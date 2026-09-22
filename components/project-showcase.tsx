@@ -160,8 +160,8 @@ const projects: ProjectItem[] = [
       "Agentic AI powered personal portfolio",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "Agentic AI"],
     liveUrl: "https://abdulshaahid.com",
-    imageUrl: "/assets/projects/shah.png",
-    logoUrl: "/projlogo/trawerse.ico",
+    imageUrl: "/projvid/abdulshahid.webp",
+    logoUrl: "/projlogo/abdulshahid_logo.webp",
   },
   {
     id: "deyno-technologies",
@@ -169,7 +169,7 @@ const projects: ProjectItem[] = [
     description:
       "Multi-product SaaS ecosystem showcasing ERP solutions across industries.",
     tags: ["Next.js", "Tailwind CSS", "Framer Motion", "GSAP"],
-    liveUrl: "https://dynotech.com",
+    liveUrl: "https://deynotech.com",
     videoUrl: "/projvid/deyno.mp4",
     logoUrl: "/projlogo/deyno.ico",
   },
@@ -181,7 +181,7 @@ const projects: ProjectItem[] = [
     tags: ["TypeScript", "VS Code API", "Node.js"],
     liveUrl:
       "https://marketplace.visualstudio.com/items?itemName=muhammedrashid.stain",
-    imageUrl: "/assets/projects/stain.png",
+    imageUrl: "/projvid/stain.webp",
     logoUrl: "/assets/projects/stainicon.png",
   },
   {
