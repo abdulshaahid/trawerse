@@ -77,9 +77,14 @@ const Footer = memo(function Footer() {
           <p className="text-muted-foreground  text-sm md:mt-0 text-center xl:text-left">
             © {new Date().getFullYear()} Trawerse. All rights reserved.
           </p>
-          <div className="flex items-center gap-2 text-base text-muted-foreground pt-4 border-t border-white/5">
+          <a
+            href="https://abdulshahid.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-base text-muted-foreground pt-4 border-t border-white/5 hover:text-white transition-colors group cursor-pointer"
+          >
             <span>Crafted by</span>
-            <span className="font-semibold text-white text-lg">
+            <span className="font-semibold text-white text-lg group-hover:text-accent transition-colors">
               Abdul Shahid
             </span>
             <Image
@@ -87,10 +92,10 @@ const Footer = memo(function Footer() {
               alt="Abdul Shahid Signature"
               width={120}
               height={32}
-              className="h-8 w-auto ml-1"
+              className="h-8 w-auto ml-1 group-hover:opacity-90 transition-opacity"
               style={{ width: "auto" }}
             />
-          </div>
+          </a>
         </AnimatedContainer>
 
         <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2 xl:mt-0">
