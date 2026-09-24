@@ -244,13 +244,13 @@ export function ContactSection() {
                 </div>
 
                 {status === "error" && (
-                  <div className="p-3 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs sm:text-sm">
+                  <div className="p-3 rounded-2xl bg-red-500/5 text-red-400 text-xs sm:text-sm">
                     {errorMessage}
                   </div>
                 )}
 
                 {status === "success" && (
-                  <div className="p-3 rounded-2xl bg-accent/10 border border-accent/20 text-accent text-xs sm:text-sm flex items-center gap-2">
+                  <div className="p-3 rounded-2xl bg-accent/5 text-accent text-xs sm:text-sm flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                     <span>Thank you! Your inquiry has been sent successfully.</span>
                   </div>
