@@ -1,6 +1,7 @@
 import { generatePageMetadata, JsonLd, localBusinessSchema } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { COMPANY } from "@/lib/constants";
+import { ContactForm } from "./contact-form";
 
 export const metadata = generatePageMetadata({
   title: "Contact Trawerse — Get a Free Project Consultation",
@@ -51,66 +52,7 @@ export default function ContactPage() {
               }}
             />
             <h2 className="text-xl font-semibold mb-6 relative z-10">Project Inquiry</h2>
-            <form action={`mailto:${COMPANY.email}`} method="POST" encType="text/plain" className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium mb-2 text-muted-foreground"
-                  >
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    className="w-full bg-white/[0.08] shadow-inner rounded-xl px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:bg-white/[0.12] transition-all"
-                    placeholder="John Doe"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium mb-2 text-muted-foreground relative z-10"
-                  >
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    className="w-full bg-white/[0.08] shadow-inner rounded-xl px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:bg-white/[0.12] transition-all"
-                    placeholder="john@company.com"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium mb-2 text-muted-foreground relative z-10"
-                >
-                  Tell Us About Your Project *
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={6}
-                  className="w-full bg-white/[0.08] shadow-inner rounded-xl px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:bg-white/[0.12] transition-all resize-none relative z-10"
-                  placeholder="Describe your project, goals, and any specific requirements..."
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full px-8 py-3.5 rounded-full bg-accent text-black font-semibold text-base hover:shadow-[0_0_30px_rgba(17,174,98,0.3)] transition-all hover:scale-[1.01] active:scale-[0.99]"
-              >
-                Send Inquiry
-              </button>
-            </form>
+            <ContactForm />
           </div>
         </div>
 

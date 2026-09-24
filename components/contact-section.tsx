@@ -1,10 +1,53 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, Phone, MapPin } from "lucide-react";
+import { ArrowRight, Mail, Phone, MapPin, Loader2, CheckCircle2 } from "lucide-react";
 import { COMPANY } from "@/lib/constants";
 
 export function ContactSection() {
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus("loading");
+    setErrorMessage("");
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const payload = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      subject: formData.get("subject"),
+      message: formData.get("message"),
+      _gotcha: formData.get("_gotcha"),
+    };
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        setStatus("error");
+        setErrorMessage(data.error || "Failed to send message. Please try again.");
+        return;
+      }
+
+      setStatus("success");
+      form.reset();
+    } catch {
+      setStatus("error");
+      setErrorMessage("Network error. Please check your connection or contact hello@trawerse.com.");
+    }
+  };
   return (
     <section
       id="contact"
@@ -117,7 +160,17 @@ export function ContactSection() {
             }}
           >
             <div className="relative w-full overflow-hidden rounded-3xl bg-[#111111]/90 p-6 shadow-2xl">
-              <form action={`mailto:${COMPANY.email}`} method="POST" encType="text/plain" className="relative space-y-4">
+              <form onSubmit={handleSubmit} className="relative space-y-4">
+                {/* Honeypot field for bot protection */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
                 <div>
                   <label
                     htmlFor="name"
@@ -132,6 +185,7 @@ export function ContactSection() {
                     className="w-full px-4 py-2.5 rounded-3xl bg-white/[0.05] border border-white/5 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all"
                     placeholder="Your name"
                     required
+                    disabled={status === "loading"}
                   />
                 </div>
 
@@ -149,6 +203,7 @@ export function ContactSection() {
                     className="w-full px-4 py-2.5 rounded-3xl bg-white/[0.05] border border-white/5 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all"
                     placeholder="your.email@example.com"
                     required
+                    disabled={status === "loading"}
                   />
                 </div>
 
@@ -166,6 +221,7 @@ export function ContactSection() {
                     className="w-full px-4 py-2.5 rounded-3xl bg-white/[0.05] border border-white/5 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all"
                     placeholder="How can we help?"
                     required
+                    disabled={status === "loading"}
                   />
                 </div>
 
@@ -183,17 +239,41 @@ export function ContactSection() {
                     className="w-full px-4 py-2.5 rounded-3xl bg-white/[0.05] border border-white/5 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all resize-none"
                     placeholder="Tell us about your project..."
                     required
+                    disabled={status === "loading"}
                   />
                 </div>
 
+                {status === "error" && (
+                  <div className="p-3 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs sm:text-sm">
+                    {errorMessage}
+                  </div>
+                )}
+
+                {status === "success" && (
+                  <div className="p-3 rounded-2xl bg-accent/10 border border-accent/20 text-accent text-xs sm:text-sm flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                    <span>Thank you! Your inquiry has been sent successfully.</span>
+                  </div>
+                )}
+
                 <motion.button
                   type="submit"
-                  className="w-full px-6 py-3 rounded-3xl bg-accent hover:bg-accent/90 text-black font-semibold flex items-center justify-center gap-2 transition-all group"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  disabled={status === "loading"}
+                  className="w-full px-6 py-3 rounded-3xl bg-accent hover:bg-accent/90 text-black font-semibold flex items-center justify-center gap-2 transition-all group disabled:opacity-70 disabled:cursor-not-allowed"
+                  whileHover={status === "loading" ? undefined : { scale: 1.02 }}
+                  whileTap={status === "loading" ? undefined : { scale: 0.98 }}
                 >
-                  Submit
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  {status === "loading" ? (
+                    <>
+                      <span>Sending...</span>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                    </>
+                  ) : (
+                    <>
+                      Submit
+                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    </>
+                  )}
                 </motion.button>
               </form>
             </div>
