@@ -694,6 +694,7 @@ const Hero = () => {
                   <ArrowDown
                     className="w-4 h-4 sm:w-4 sm:h-4 text-accent relative z-10"
                     strokeWidth={2.5}
+                    aria-hidden="true"
                   />
                 </div>
                 <span className="whitespace-nowrap text-black font-semibold relative z-10">
@@ -716,6 +717,7 @@ const Hero = () => {
                   <Eye
                     className="w-4 h-4 sm:w-4 sm:h-4 text-black relative z-10"
                     strokeWidth={2}
+                    aria-hidden="true"
                   />
                 </div>
                 <span className="whitespace-nowrap text-foreground font-semibold relative z-10">

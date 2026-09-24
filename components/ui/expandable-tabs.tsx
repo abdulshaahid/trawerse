@@ -9,6 +9,7 @@ interface Tab {
   title: string;
   icon: LucideIcon;
   type?: never;
+  ariaLabel?: string;
 }
 
 interface Separator {
@@ -126,6 +127,8 @@ export function ExpandableTabs({
           <motion.button
             key={tab.title}
             onClick={() => handleSelect(index)}
+            aria-label={tab.ariaLabel || tab.title}
+            aria-expanded={isSelected}
             className={cn(
               "relative flex items-center rounded-3xl text-sm font-medium transition-colors duration-300 flex-shrink-0",
               isSelected
@@ -148,7 +151,7 @@ export function ExpandableTabs({
             }}
             transition={transition}
           >
-            <Icon size={20} className="flex-shrink-0" />
+            <Icon size={20} className="flex-shrink-0" aria-hidden="true" />
             <AnimatePresence initial={false}>
               {isSelected && (
                 <motion.span

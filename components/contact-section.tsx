@@ -251,7 +251,7 @@ export function ContactSection() {
 
                 {status === "success" && (
                   <div className="p-3 rounded-2xl bg-accent/5 text-accent text-xs sm:text-sm flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                     <span>Thank you! Your inquiry has been sent successfully.</span>
                   </div>
                 )}
@@ -266,12 +266,12 @@ export function ContactSection() {
                   {status === "loading" ? (
                     <>
                       <span>Sending...</span>
-                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
                     </>
                   ) : (
                     <>
                       Submit
-                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </>
                   )}
                 </motion.button>

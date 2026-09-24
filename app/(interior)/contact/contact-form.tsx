@@ -122,7 +122,7 @@ export function ContactForm() {
 
       {status === "success" && (
         <div className="p-3.5 rounded-xl bg-accent/10  text-accent text-sm flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+          <CheckCircle2 className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
           <span>Thank you! Your inquiry has been sent successfully. We will respond within 24 hours.</span>
         </div>
       )}
@@ -135,7 +135,7 @@ export function ContactForm() {
         {status === "loading" ? (
           <>
             <span>Sending Inquiry...</span>
-            <Loader2 className="w-5 h-5 animate-spin" />
+            <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
           </>
         ) : (
           <span>Send Inquiry</span>

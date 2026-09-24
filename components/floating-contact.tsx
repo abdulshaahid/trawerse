@@ -58,10 +58,10 @@ const FloatingContact = () => {
                   className="group flex items-center gap-1.5 bg-[#1a1a1a] hover:bg-[#202020] text-white pl-2 pr-3 py-1.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
                 >
                   <div className="w-7 h-7 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-3.5 h-3.5 text-black" />
+                    <Icon className="w-3.5 h-3.5 text-black" aria-hidden="true" />
                   </div>
                   <span className="text-xs font-semibold whitespace-nowrap">{option.name}</span>
-                  <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
+                  <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" aria-hidden="true" />
                 </motion.a>
               );
             })}
@@ -83,7 +83,7 @@ const FloatingContact = () => {
           transition={{ duration: 0.3 }}
           className="w-7 h-7 bg-accent rounded-full flex items-center justify-center flex-shrink-0"
         >
-          <ArrowRight className="w-4 h-4 text-black" />
+          <ArrowRight className="w-4 h-4 text-black" aria-hidden="true" />
         </motion.div>
         <span className="font-bold text-xs whitespace-nowrap">
           {isOpen ? "Close" : "Contact"}
