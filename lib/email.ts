@@ -27,7 +27,7 @@ function escapeHtml(str: string): string {
 
 /**
  * Sends a contact form notification email using either:
- * 1. SMTP (via nodemailer if SMTP_H OST and credentials exist)
+ * 1. SMTP (via nodemailer if SMTP_HOST and credentials exist)
  * 2. Resend API (via HTTPS fetch if RESEND_API_KEY exists)
  * 3. Fallback mock in development when credentials are not yet set
  */
@@ -66,43 +66,80 @@ export async function sendContactEmail(
 
   const htmlBody = `
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #0c0d0e; color: #f3f4f6; margin: 0; padding: 24px; }
-    .card { background-color: #16181a; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; max-width: 600px; margin: 0 auto; padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-    .header { border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 20px; margin-bottom: 24px; }
-    .badge { display: inline-block; background-color: rgba(16, 185, 129, 0.15); color: #10b981; font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
-    h1 { font-size: 20px; margin: 0; color: #ffffff; font-weight: 600; }
-    .meta-row { display: flex; margin-bottom: 12px; font-size: 14px; }
-    .meta-label { color: #9ca3af; width: 80px; flex-shrink: 0; }
-    .meta-value { color: #ffffff; font-weight: 500; }
-    .message-box { background-color: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 20px; margin-top: 20px; font-size: 15px; line-height: 1.6; color: #e5e7eb; }
-    .footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: #6b7280; text-align: center; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Inquiry</title>
 </head>
-<body>
-  <div class="card">
-    <div class="header">
-      <div class="badge">New Contact Message</div>
-      <h1>Project Inquiry via Trawerse</h1>
-    </div>
-    <div class="meta-row">
-      <span class="meta-label">From:</span>
-      <span class="meta-value">${safeName} &lt;<a href="mailto:${safeEmail}" style="color: #10b981; text-decoration: none;">${safeEmail}</a>&gt;</span>
-    </div>
-    <div class="meta-row">
-      <span class="meta-label">Subject:</span>
-      <span class="meta-value">${safeSubject}</span>
-    </div>
-    <div class="message-box">
-      ${safeMessage}
-    </div>
-    <div class="footer">
-      Sent via trawerse.com contact form on ${new Date().toUTCString()}
-    </div>
-  </div>
+<body style="margin: 0; padding: 24px 12px; background-color: #09090b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #e4e4e7;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 560px; margin: 0 auto; background-color: #121214; border: 1px solid #27272a; border-radius: 12px; overflow: hidden;">
+    <!-- Header -->
+    <tr>
+      <td style="padding: 24px 24px 16px; border-bottom: 1px solid #27272a;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td>
+              <span style="font-size: 16px; font-weight: 700; color: #ffffff; letter-spacing: -0.02em;">
+                Trawerse<span style="color: #10b981;">.</span>
+              </span>
+            </td>
+            <td align="right">
+              <span style="font-size: 12px; color: #10b981; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">New Inquiry</span>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Details -->
+    <tr>
+      <td style="padding: 20px 24px 0;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size: 14px; line-height: 1.5;">
+          <tr>
+            <td style="padding-bottom: 10px; color: #71717a; width: 70px; vertical-align: top;">Name</td>
+            <td style="padding-bottom: 10px; color: #ffffff; font-weight: 500;">${safeName}</td>
+          </tr>
+          <tr>
+            <td style="padding-bottom: 10px; color: #71717a; width: 70px; vertical-align: top;">Email</td>
+            <td style="padding-bottom: 10px;">
+              <a href="mailto:${safeEmail}" style="color: #10b981; text-decoration: none;">${safeEmail}</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding-bottom: 10px; color: #71717a; width: 70px; vertical-align: top;">Subject</td>
+            <td style="padding-bottom: 10px; color: #ffffff;">${safeSubject}</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Message Section -->
+    <tr>
+      <td style="padding: 8px 24px 20px;">
+        <div style="font-size: 12px; color: #71717a; margin-bottom: 8px;">Message</div>
+        <div style="background-color: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 16px; font-size: 14px; line-height: 1.6; color: #e4e4e7; word-break: break-word;">
+          ${safeMessage}
+        </div>
+      </td>
+    </tr>
+
+    <!-- Action Button -->
+    <tr>
+      <td style="padding: 0 24px 24px;">
+        <a href="mailto:${safeEmail}?subject=Re:%20${encodeURIComponent(subject)}" style="display: inline-block; background-color: #10b981; color: #000000; font-weight: 600; font-size: 13px; text-decoration: none; padding: 10px 22px; border-radius: 9999px;">
+          Reply to ${safeName} &rarr;
+        </a>
+      </td>
+    </tr>
+
+    <!-- Footer -->
+    <tr>
+      <td style="padding: 16px 24px; border-top: 1px solid #27272a; font-size: 11px; color: #52525b;">
+        Sent via trawerse.com contact form
+      </td>
+    </tr>
+  </table>
 </body>
 </html>
 `;
