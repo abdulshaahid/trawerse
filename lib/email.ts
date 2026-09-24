@@ -27,7 +27,7 @@ function escapeHtml(str: string): string {
 
 /**
  * Sends a contact form notification email using either:
- * 1. SMTP (via nodemailer if SMTP_HOST and credentials exist)
+ * 1. SMTP (via nodemailer if SMTP_H OST and credentials exist)
  * 2. Resend API (via HTTPS fetch if RESEND_API_KEY exists)
  * 3. Fallback mock in development when credentials are not yet set
  */
