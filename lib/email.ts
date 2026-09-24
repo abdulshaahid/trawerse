@@ -36,11 +36,13 @@ export async function sendContactEmail(
 ): Promise<SendEmailResult> {
   const { name, email, subject, message } = params;
 
-  const toEmail = process.env.CONTACT_TO_EMAIL || "hello@trawerse.com";
+  const rawTo = process.env.CONTACT_TO_EMAIL?.trim().replace(/^["']|["']$/g, "");
+  const toEmail = rawTo || "hello@trawerse.com";
   const defaultFrom = `Trawerse Website <${
     process.env.SMTP_USER || "hello@trawerse.com"
   }>`;
-  const fromEmail = process.env.CONTACT_FROM_EMAIL || defaultFrom;
+  const rawFrom = process.env.CONTACT_FROM_EMAIL?.trim().replace(/^["']|["']$/g, "");
+  const fromEmail = rawFrom || defaultFrom;
   const replyTo = `"${name.replace(/"/g, "")}" <${email}>`;
   const formattedSubject = `[Website Inquiry] ${subject}`;
 
