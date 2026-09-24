@@ -121,7 +121,7 @@ export function ContactForm() {
       )}
 
       {status === "success" && (
-        <div className="p-3.5 rounded-xl bg-accent/10 border border-accent/20 text-accent text-sm flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-accent/10  text-accent text-sm flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
           <span>Thank you! Your inquiry has been sent successfully. We will respond within 24 hours.</span>
         </div>
