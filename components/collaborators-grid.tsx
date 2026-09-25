@@ -71,7 +71,7 @@ export default function CollaboratorsGrid() {
             We&apos;ve <span className="text-accent">Collaborated</span> With
           </motion.h2>
           <motion.p
-            className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
+            className="text-gray-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}

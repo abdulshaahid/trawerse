@@ -98,7 +98,7 @@ export function ContactSection() {
                 </span>
                 <span className="text-accent">Us</span>
               </h2>
-              <p className="text-white/70 text-base md:text-lg max-w-lg mx-auto lg:mx-0">
+              <p className="text-white/70 text-sm sm:text-base md:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed">
                 Let&apos;s turn your <strong className="font-semibold text-white/80">vision into reality</strong>. Whether you&apos;re
                 starting from scratch or need to <strong className="font-semibold text-white/80">elevate your existing platform</strong>.
               </p>

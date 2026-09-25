@@ -245,12 +245,9 @@ const NewAbout = () => {
                   className="space-y-4 sm:space-y-7 md:space-y-8 max-w-3xl xl:max-w-5xl mx-auto text-center"
                 >
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/80 leading-relaxed">
-                    At Trawerse, we build <strong className="font-semibold text-white/80">high-performance web platforms</strong>, <strong className="font-semibold text-white/80">mobile apps</strong>, <strong className="font-semibold text-white/80">SaaS ecosystems</strong>, <strong className="font-semibold text-white/80">ERP & CRM systems</strong>, and <strong className="font-semibold text-white/80">custom software</strong> with <strong className="font-semibold text-white/80">enterprise-grade security</strong> that drive real business growth. We&apos;re digital craftsmen, engineering <strong className="font-semibold text-white/80">scalable architectures</strong>, <strong className="font-semibold text-white/80">bulletproof protection</strong>, and <strong className="font-semibold text-white/80">seamless user experiences</strong> that stand out and perform. Every system is built to safeguard your data, scale your operations, and elevate your brand.
+                    At Trawerse, we build <strong className="font-semibold text-white/80">high-performance web & mobile apps</strong>, <strong className="font-semibold text-white/80">SaaS ecosystems</strong>, and <strong className="font-semibold text-white/80">custom software</strong>, paired with <strong className="font-semibold text-white/80">security audits</strong> and <strong className="font-semibold text-white/80">technical consultation</strong>. We engineer <strong className="font-semibold text-white/80">scalable architectures</strong> and <strong className="font-semibold text-white/80">seamless user experiences</strong> designed to scale your operations and protect your data.
                   </p>
-                  <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/85 leading-relaxed"></p>
-                  <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/85 leading-relaxed"></p>
                   <div className="w-14 sm:w-14 md:w-16 h-0.5 bg-accent/50 mx-auto rounded-full" />
-                  <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/80 leading-relaxed"></p>
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/90 leading-relaxed font-medium">
                     At Trawerse, innovation and security aren't afterthoughts — they're our core foundation.
                   </p>

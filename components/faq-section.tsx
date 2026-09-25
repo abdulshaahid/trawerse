@@ -77,7 +77,7 @@ export default function FaqSection() {
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-white/80 tracking-tight">
             Frequently Asked <span className="text-accent">Questions</span>
           </h2>
-          <p className="text-white/70 text-base md:text-lg mt-3 max-w-xl mx-auto">
+          <p className="text-white/70 text-sm sm:text-base md:text-lg mt-3 max-w-xl mx-auto leading-relaxed">
             Everything you need to know about our <strong className="font-semibold text-white/80">services</strong>, <strong className="font-semibold text-white/80">development process</strong>, and <strong className="font-semibold text-white/80">transparent pricing</strong>.
           </p>
         </div>

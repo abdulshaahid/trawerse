@@ -329,7 +329,7 @@ export default function ProjectShowcase() {
             <span className="text-accent">Projects</span>
           </motion.h2>
           <motion.p
-            className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto md:mx-0"
+            className="text-white/70 text-sm sm:text-base md:text-xl max-w-2xl mx-auto md:mx-0 leading-relaxed"
             initial={{ opacity: 0, x: -80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}

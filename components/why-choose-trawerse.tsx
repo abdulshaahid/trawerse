@@ -73,7 +73,7 @@ export function WhyChooseTrawerse() {
                         </span>
                     </motion.h2>
                     <motion.p
-                        className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto md:mx-0"
+                        className="text-white/70 text-sm sm:text-base md:text-xl max-w-2xl mx-auto md:mx-0 leading-relaxed"
                         initial={{ opacity: 0, y: 18 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}

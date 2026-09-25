@@ -255,7 +255,7 @@ export default function ContributionsSection() {
               6
             </span>
           </div>
-          <p className="text-neutral-400 text-base md:text-lg max-w-4xl mx-auto md:mx-0 leading-relaxed">
+          <p className="text-neutral-400 text-sm sm:text-base md:text-lg max-w-4xl mx-auto md:mx-0 leading-relaxed">
             Experience building <strong className="font-semibold text-white/80">production-grade platforms</strong> across healthcare, AI, telecom, payments, logistics, government, and IoT, with a focus on <strong className="font-semibold text-white/80">scalable backend systems</strong>, <strong className="font-semibold text-white/80">real-time communication</strong>, <strong className="font-semibold text-white/80">cloud infrastructure</strong>, and <strong className="font-semibold text-white/80">intelligent workflows</strong>.
           </p>
         </div>

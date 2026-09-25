@@ -235,7 +235,7 @@ const ServicesSection = () => {
               </motion.h2>
 
               <motion.p
-                className="text-muted-foreground text-base md:text-lg max-w-xl text-center md:text-left mx-auto md:mx-0"
+                className="text-muted-foreground text-base md:text-lg max-w-xl text-center md:text-left mx-auto md:mx-0 leading-relaxed"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.8 }}
