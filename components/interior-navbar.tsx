@@ -69,7 +69,7 @@ export function InteriorNavbar() {
             ))}
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile  Menu Toggle */}
           <div className="flex md:hidden pl-3 pr-1">
             <button
               onClick={() => setOpen(!open)}
