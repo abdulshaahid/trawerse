@@ -311,7 +311,7 @@ export default function ProjectShowcase() {
     <section id="work" className="relative scroll-mt-24 w-full py-16 md:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Previous Section Title & Description Design */}
-        <div className="mb-10 space-y-2">
+        <div className="mb-10 space-y-2 text-center md:text-left">
           <motion.h2
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold overflow-hidden"
             initial={{ opacity: 0, x: -100 }}
@@ -329,7 +329,7 @@ export default function ProjectShowcase() {
             <span className="text-accent">Projects</span>
           </motion.h2>
           <motion.p
-            className="text-white/70 text-lg md:text-xl max-w-2xl"
+            className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto md:mx-0"
             initial={{ opacity: 0, x: -80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -339,7 +339,7 @@ export default function ProjectShowcase() {
               delay: 0.4,
             }}
           >
-            Explore our portfolio of exceptional digital experiences
+            Explore our portfolio of <strong className="font-semibold text-white/80">exceptional digital experiences</strong> and <strong className="font-semibold text-white/80">scalable products</strong>.
           </motion.p>
         </div>
 

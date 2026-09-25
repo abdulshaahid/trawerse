@@ -211,7 +211,7 @@ const NewAbout = () => {
               <div className="relative z-10 space-y-6 sm:space-y-8 md:space-y-6">
                 {/* Title */}
                 <div ref={titleRef} className="text-center">
-                  <h2 className="text-4xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl font-bold leading-[1.1] tracking-tight">
+                  <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.1] tracking-tight">
                     <span className="bg-gradient-to-b from-gray-200 via-white to-gray-300 bg-clip-text text-transparent [text-shadow:0_1px_2px_rgba(0,0,0,0.2)]">
                       We Build{" "}
                     </span>
@@ -245,13 +245,7 @@ const NewAbout = () => {
                   className="space-y-4 sm:space-y-7 md:space-y-8 max-w-3xl xl:max-w-5xl mx-auto text-center"
                 >
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/80 leading-relaxed">
-                    At Trawerse, we build high-performance web platforms, mobile
-                    apps, SaaS ecosystems, ERP & CRM systems, and custom software
-                    with enterprise-grade security that drive real business growth.
-                    We're digital craftsmen, engineering scalable architectures,
-                    bulletproof protection, and seamless user experiences that stand
-                    out and perform. Every system is built to safeguard your data,
-                    scale your operations, and elevate your brand.
+                    At Trawerse, we build <strong className="font-semibold text-white/80">high-performance web platforms</strong>, <strong className="font-semibold text-white/80">mobile apps</strong>, <strong className="font-semibold text-white/80">SaaS ecosystems</strong>, <strong className="font-semibold text-white/80">ERP & CRM systems</strong>, and <strong className="font-semibold text-white/80">custom software</strong> with <strong className="font-semibold text-white/80">enterprise-grade security</strong> that drive real business growth. We&apos;re digital craftsmen, engineering <strong className="font-semibold text-white/80">scalable architectures</strong>, <strong className="font-semibold text-white/80">bulletproof protection</strong>, and <strong className="font-semibold text-white/80">seamless user experiences</strong> that stand out and perform. Every system is built to safeguard your data, scale your operations, and elevate your brand.
                   </p>
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/85 leading-relaxed"></p>
                   <p className="text-base sm:text-lg md:text-xl lg:text-xl text-foreground/85 leading-relaxed"></p>

@@ -7,7 +7,7 @@ const FAQ_ITEMS = [
   {
     question: "What services does Trawerse offer?",
     answer:
-      "Trawerse offers comprehensive full-stack development services across mobile apps (iOS & Android), SaaS platforms, custom ERP & CRM systems, headless CMS, e-commerce, custom enterprise software, and modern web applications. We handle everything from architecture and UI/UX design through to deployment, testing, and scaling.",
+      "Trawerse offers comprehensive full-stack development services across mobile apps (iOS & Android), SaaS platforms, custom ERP & CRM systems, security audits, technical consultation, headless CMS, e-commerce, custom enterprise software, and modern web applications. We handle everything from architecture and UI/UX design through to deployment, security testing, and scaling.",
   },
   {
     question: "How much does it cost to build software, an app, or an ERP/CRM system with Trawerse?",

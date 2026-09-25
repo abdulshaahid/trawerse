@@ -112,7 +112,7 @@ export function Testimonials() {
   return (
     <section className="relative py-20 sm:py-32 overflow-hidden w-full">
       {/* Section Header */}
-      <div className="mx-auto max-w-7xl px-3 sm:px-4 md:px-6 mb-10 space-y-2">
+      <div className="mx-auto max-w-7xl px-3 sm:px-4 md:px-6 mb-10 space-y-2 text-center md:text-left">
         <motion.h2
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold overflow-hidden"
           initial={{ opacity: 0, x: -100 }}
@@ -130,7 +130,7 @@ export function Testimonials() {
           <span className="text-accent">Loved by clients.</span>
         </motion.h2>
         <motion.p
-          className="text-white/70 text-lg md:text-xl max-w-2xl"
+          className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto md:mx-0"
           initial={{ opacity: 0, x: -80 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -140,8 +140,7 @@ export function Testimonials() {
             delay: 0.4,
           }}
         >
-          From startups to enterprises — our work speaks through the people who
-          use it. Here's what they say about partnering with Trawerse.
+          From <strong className="font-semibold text-white/80">startups to enterprises</strong> — our work speaks through the <strong className="font-semibold text-white/80">people who use it</strong>. Here&apos;s what they say about <strong className="font-semibold text-white/80">partnering with Trawerse</strong>.
         </motion.p>
       </div>
 

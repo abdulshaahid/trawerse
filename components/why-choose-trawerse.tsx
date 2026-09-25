@@ -54,7 +54,7 @@ export function WhyChooseTrawerse() {
             />
             <div className="relative mx-auto max-w-7xl px-3 sm:px-4 md:px-6">
                 {/* Section Header */}
-                <div className="mb-10 space-y-2">
+                <div className="mb-10 space-y-2 text-center md:text-left">
                     <motion.h2
                         className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold overflow-hidden"
                         initial={{ opacity: 0, y: 24 }}
@@ -69,11 +69,11 @@ export function WhyChooseTrawerse() {
                             Why Choose{" "}
                         </span>
                         <span className="text-accent">
-                            Trawerse
+                            Us
                         </span>
                     </motion.h2>
                     <motion.p
-                        className="text-white/70 text-lg md:text-xl max-w-2xl"
+                        className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto md:mx-0"
                         initial={{ opacity: 0, y: 18 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
@@ -83,7 +83,7 @@ export function WhyChooseTrawerse() {
                             ease: [0.16, 1, 0.3, 1],
                         }}
                     >
-                        At Trawerse, uncompromising quality and ironclad security aren&apos;t promises. They&apos;re our baseline.
+                        At Trawerse, <strong className="font-semibold text-white/80">uncompromising quality</strong> and <strong className="font-semibold text-white/80">ironclad security</strong> aren&apos;t promises. They&apos;re our <strong className="font-semibold text-white/80">baseline</strong>.
                     </motion.p>
                 </div>
 

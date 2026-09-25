@@ -181,7 +181,7 @@ const ServicesSection = () => {
         <div className="mx-auto flex flex-col px-6 md:grid md:max-w-5xl md:grid-cols-[1fr_1.3fr] lg:grid-cols-2 md:gap-6 lg:gap-12">
           {/* Heading for mobile - shows above service boxes */}
           <motion.h2
-            className="block md:hidden text-center text-white/80 text-balance text-4xl font-semibold leading-tight mb-8"
+            className="block md:hidden text-center text-white/80 text-balance text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight mb-8"
             initial={{ opacity: 0, y: 30, scale: 0.95 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -211,7 +211,7 @@ const ServicesSection = () => {
             <div className="space-y-6">
               {/* Heading for desktop - hidden on mobile */}
               <motion.h2
-                className="hidden md:block text-white/80 text-balance text-4xl font-semibold leading-tight md:text-5xl lg:text-6xl"
+                className="hidden md:block text-white/80 text-balance text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight"
                 initial={{
                   opacity: 0,
                   y: 30,
@@ -235,7 +235,7 @@ const ServicesSection = () => {
               </motion.h2>
 
               <motion.p
-                className="text-muted-foreground text-base md:text-lg max-w-xl"
+                className="text-muted-foreground text-base md:text-lg max-w-xl text-center md:text-left mx-auto md:mx-0"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.8 }}
@@ -246,9 +246,10 @@ const ServicesSection = () => {
                 }}
               >
                 Connect seamlessly with{" "}
-                <span className="text-accent font-semibold">cutting-edge</span>{" "}
-                technologies, <span className="text-accent font-semibold">cybersecurity</span>, and full-stack development services across{" "}
-                <span className="text-accent font-semibold">apps, SaaS, ERP, and secure software</span> to
+                <strong className="font-semibold text-white/80">cutting-edge technologies</strong>,{" "}
+                <strong className="font-semibold text-white/80">cybersecurity</strong>, and{" "}
+                <strong className="font-semibold text-white/80">full-stack development</strong> across{" "}
+                <strong className="font-semibold text-white/80">apps, SaaS, ERP, and secure software</strong> to
                 scale your business.
               </motion.p>
 

@@ -82,7 +82,7 @@ export function ContactSection() {
           {/* Left side - Title and Info */}
           <div className="space-y-8">
             <motion.div
-              className="space-y-4"
+              className="space-y-4 text-center lg:text-left"
               initial={{ opacity: 0, x: -100 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -98,9 +98,9 @@ export function ContactSection() {
                 </span>
                 <span className="text-accent">Us</span>
               </h2>
-              <p className="text-white/70 text-base md:text-lg max-w-lg">
-                Let&apos;s turn your vision into reality. Whether you&apos;re
-                starting from scratch or need to elevate your existing platform.
+              <p className="text-white/70 text-base md:text-lg max-w-lg mx-auto lg:mx-0">
+                Let&apos;s turn your <strong className="font-semibold text-white/80">vision into reality</strong>. Whether you&apos;re
+                starting from scratch or need to <strong className="font-semibold text-white/80">elevate your existing platform</strong>.
               </p>
             </motion.div>
 

@@ -18,6 +18,7 @@ import SplashScreen from "@/components/splash-screen";
 // Load below-the-fold components with standard SSR for SEO and seamless rendering
 const MarqueeDemo = dynamic(() => import("@/components/ui/marquee-demo"));
 const Testimonials = dynamic(() => import("@/components/testimonials"));
+const FaqSection = dynamic(() => import("@/components/faq-section"));
 const ContactSection = dynamic(() => import("@/components/contact-section"));
 const Footer = dynamic(() => import("@/components/ui/footer-section"));
 
@@ -222,6 +223,11 @@ export default function Home() {
         {/* Testimonials Section */}
         <div className="relative z-10">
           <Testimonials />
+        </div>
+
+        {/* FAQ Section */}
+        <div className="relative z-10">
+          <FaqSection />
         </div>
 
         {/* Contact Section */}

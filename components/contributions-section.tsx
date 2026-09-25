@@ -246,17 +246,17 @@ export default function ContributionsSection() {
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Header */}
-        <div className="mb-8 sm:mb-12">
-          <div className="flex items-baseline gap-2.5 mb-3">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+        <div className="mb-8 sm:mb-12 text-center md:text-left">
+          <div className="flex items-baseline justify-center md:justify-start gap-2.5 mb-3">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-white">
               Contributions
             </h2>
             <span className="text-base sm:text-xl font-normal text-neutral-400">
               6
             </span>
           </div>
-          <p className="text-neutral-400 text-sm sm:text-base max-w-4xl leading-relaxed">
-            Experience building production-grade platforms across healthcare, AI, telecom, payments, logistics, government, and IoT, with a focus on scalable backend systems, real-time communication, automation, data processing, cloud infrastructure, APIs, and intelligent workflows.
+          <p className="text-neutral-400 text-base md:text-lg max-w-4xl mx-auto md:mx-0 leading-relaxed">
+            Experience building <strong className="font-semibold text-white/80">production-grade platforms</strong> across healthcare, AI, telecom, payments, logistics, government, and IoT, with a focus on <strong className="font-semibold text-white/80">scalable backend systems</strong>, <strong className="font-semibold text-white/80">real-time communication</strong>, <strong className="font-semibold text-white/80">cloud infrastructure</strong>, and <strong className="font-semibold text-white/80">intelligent workflows</strong>.
           </p>
         </div>
 

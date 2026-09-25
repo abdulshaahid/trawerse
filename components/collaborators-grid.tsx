@@ -62,7 +62,7 @@ export default function CollaboratorsGrid() {
         {/* Separate Section Heading */}
         <div className="mb-12 sm:mb-16 text-center">
           <motion.h2
-            className="text-3xl md:text-5xl lg:text-6xl font-bold text-white/80 mb-4 sm:mb-6"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-white/80 mb-4 sm:mb-6"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
@@ -77,7 +77,7 @@ export default function CollaboratorsGrid() {
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            We&apos;ve collaborated with leading companies worldwide to deliver innovative technology and security solutions.
+            We&apos;ve collaborated with <strong className="font-semibold text-white/80">leading companies worldwide</strong> to deliver <strong className="font-semibold text-white/80">innovative technology</strong> and <strong className="font-semibold text-white/80">security solutions</strong>.
           </motion.p>
         </div>
 
