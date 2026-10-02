@@ -2,15 +2,16 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { Landmark } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const logos = [
+const logos: { src?: string; alt: string }[] = [
   { src: "/assets/logo/adobe.svg", alt: "Adobe" },
   { src: "/assets/logo/sega.svg", alt: "Sega" },
   { src: "/assets/logo/abb.svg", alt: "ABB" },
   { src: "/assets/logo/deutsche-bank.svg", alt: "Deutsche Bank" },
   { src: "/assets/logo/hyatt.svg", alt: "Hyatt Group" },
-  { src: "/assets/logo/indian-gov.svg", alt: "Indian Government" },
+  { alt: "Govt of India" },
   { src: "/assets/logo/expressvpn.svg", alt: "ExpressVPN" },
   { src: "/assets/logo/jira.svg", alt: "Jira" },
   { src: "/assets/logo/t-mobile.svg", alt: "T-Mobile" },
@@ -40,15 +41,24 @@ const LogoCell = ({ logo, index }: { logo: typeof logos[0]; index: number }) => 
       <div 
         className="absolute inset-4 sm:inset-5 lg:inset-7 flex items-center justify-center opacity-85 group-hover:opacity-100 transition-opacity duration-300"
       >
-        <Image 
-          src={logo.src} 
-          alt={logo.alt} 
-          fill 
-          unoptimized
-          sizes="(max-width: 640px) 80px, (max-width: 1024px) 160px, 200px"
-          className="object-contain drop-shadow-sm pointer-events-none" 
-          priority={index < 6}
-        />
+        {logo.src ? (
+          <Image
+            src={logo.src}
+            alt={logo.alt}
+            fill
+            unoptimized
+            sizes="(max-width: 640px) 80px, (max-width: 1024px) 160px, 200px"
+            className="object-contain drop-shadow-sm pointer-events-none"
+            priority={index < 6}
+          />
+        ) : (
+          <div className="flex flex-col items-center justify-center gap-1.5 sm:gap-2 text-white">
+            <Landmark className="w-6 h-6 sm:w-9 sm:h-9 lg:w-10 lg:h-10" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-center font-semibold text-xs sm:text-base lg:text-lg leading-tight">
+              {logo.alt}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -98,7 +108,7 @@ export default function CollaboratorsGrid() {
           <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 border-t sm:border-t-2 border-l sm:border-l-2 border-dashed border-[#1a1a1a]">
             {/* All 12 Logos */}
             {logos.map((logo, index) => (
-              <LogoCell key={logo.src} logo={logo} index={index} />
+              <LogoCell key={logo.alt} logo={logo} index={index} />
             ))}
           </div>
         </motion.div>
