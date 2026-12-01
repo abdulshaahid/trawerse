@@ -78,12 +78,13 @@ export default function ContactPage() {
 
           <div className="bg-[#0e0e11] border border-white/10 shadow-xl rounded-3xl p-8 relative overflow-hidden">
             <h3 className="text-lg font-semibold mb-4 text-white relative z-10">Location</h3>
-            <p className="text-[15px] text-muted-foreground leading-relaxed relative z-10">
-               {COMPANY.address.state},
-               
-             
+            <address className="text-[15px] text-muted-foreground leading-relaxed relative z-10 not-italic">
+              {COMPANY.address.building} <br />
+              {COMPANY.address.street} <br />
+              {COMPANY.address.city}, {COMPANY.address.district} <br />
+              {COMPANY.address.state} {COMPANY.address.zip} <br />
               {COMPANY.address.country}
-            </p>
+            </address>
             <p className="text-sm text-muted-foreground/80 mt-4 leading-relaxed relative z-10">
               We work with clients globally, with a focus on teams across India,
               the Middle East, and North America.

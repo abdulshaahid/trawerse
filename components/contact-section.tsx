@@ -136,13 +136,19 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4">
-                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#111111]/90 ">
+              <div className="flex items-start gap-4">
+                <div className="flex items-center justify-center w-12 h-12 shrink-0 rounded-full bg-[#111111]/90 ">
                   <MapPin className="w-5 h-5 text-accent" />
                 </div>
                 <div>
                   <p className="text-white/50 text-sm">Location</p>
-                  <p className="text-white font-medium">{COMPANY.address.state}, {COMPANY.address.country}</p>
+                  <address className="text-white font-medium not-italic leading-relaxed">
+                    {COMPANY.address.building} <br />
+                    {COMPANY.address.street} <br />
+                    {COMPANY.address.city}, {COMPANY.address.district} <br />
+                    {COMPANY.address.state} {COMPANY.address.zip} <br />
+                    {COMPANY.address.country}
+                  </address>
                 </div>
               </div>
             </motion.div>

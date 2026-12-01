@@ -14,10 +14,13 @@ export const COMPANY = {
   email: "hello@trawerse.com",
   phone: "+91 6282 669 441",
   address: {
-    
-    state: "Kerala",
+    building: "1st Floor, Dharani Tower",
+    street: "Near Moosakutty Bus Stand, Pattambi Road",
+    city: "Perinthalmanna",
+    district: "Malappuram",
+    state: "Keralam",
     country: "India",
-    zip: "679337",
+    zip: "679322",
   },
   social: {
     instagram: "https://instagram.com/trawerse.dev",

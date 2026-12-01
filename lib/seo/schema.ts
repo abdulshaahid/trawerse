@@ -172,7 +172,8 @@ export function enhancedOrganizationSchema() {
     ],
     address: {
       "@type": "PostalAddress",
-      addressLocality: COMPANY.address.state,
+      streetAddress: `${COMPANY.address.building}, ${COMPANY.address.street}`,
+      addressLocality: COMPANY.address.city,
       addressRegion: COMPANY.address.state,
       addressCountry: COMPANY.address.country,
       postalCode: COMPANY.address.zip,

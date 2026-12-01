@@ -116,9 +116,11 @@ export function organizationSchema() {
     sameAs: Object.values(COMPANY.social),
     address: {
       "@type": "PostalAddress",
-      addressLocality: COMPANY.address.state,
+      streetAddress: `${COMPANY.address.building}, ${COMPANY.address.street}`,
+      addressLocality: COMPANY.address.city,
       addressRegion: COMPANY.address.state,
       addressCountry: COMPANY.address.country,
+      postalCode: COMPANY.address.zip,
     },
   };
 }
@@ -271,9 +273,11 @@ export function localBusinessSchema() {
     email: COMPANY.email,
     address: {
       "@type": "PostalAddress",
-      addressLocality: COMPANY.address.state,
+      streetAddress: `${COMPANY.address.building}, ${COMPANY.address.street}`,
+      addressLocality: COMPANY.address.city,
       addressRegion: COMPANY.address.state,
       addressCountry: COMPANY.address.country,
+      postalCode: COMPANY.address.zip,
     },
     priceRange: "$$$",
     openingHours: "Mo-Fr 09:00-18:00",
