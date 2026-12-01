@@ -126,6 +126,16 @@ function ProjectVideo({ src }: { src: string }) {
 
 const projects: ProjectItem[] = [
   {
+    id: "parayaam",
+    title: "Parayaam — Online Therapy Platform",
+    description:
+      "Online counselling platform in Malayalam, Tamil, and English, with verified psychologists, therapist matching, session scheduling, and private video and audio sessions.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Django", "PostgreSQL", "LiveKit", "Docker"],
+    liveUrl: "https://parayaam.com",
+    videoUrl: "/projvid/parayaam.mp4",
+    logoUrl: "/projlogo/parayaam.svg",
+  },
+  {
     id: "trawayl-user-platform",
     title: "Trawayl — User Platform",
     description:
@@ -497,6 +507,16 @@ export default function ProjectShowcase() {
               </motion.article>
             )
           })}
+
+          {/* Empty cell closes the grid outline when the last row has one project */}
+          {projects.length % 2 === 1 && (
+            <div
+              aria-hidden="true"
+              className="hidden xl:block relative border-b border-dashed border-zinc-800/90"
+            >
+              <CrosshairMarker className="top-0 left-full" />
+            </div>
+          )}
 
           {/* Bottom intersection crosshairs */}
           <CrosshairMarker className="hidden xl:flex top-full left-1/2" />
