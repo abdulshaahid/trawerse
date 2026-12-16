@@ -126,6 +126,24 @@ function ProjectVideo({ src }: { src: string }) {
 
 const projects: ProjectItem[] = [
   {
+    id: "trawerse-erp",
+    title: "Trawerse ERP",
+    description:
+      "Operations platform for multi-business organisations: people, departments, CRM, sales, projects, tasks, timesheets, attendance, leave, approvals, automation, and reports, with role-based access control and MFA.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Django", "PostgreSQL", "Docker"],
+    videoUrl: "/projvid/trawerse-erp.mp4",
+    logoUrl: "/projlogo/trawerse.ico",
+  },
+  {
+    id: "najeeb-kanthapuram",
+    title: "Najeeb Kanthapuram — MLA Website",
+    description:
+      "Official profile site for the MLA of Perinthalmanna, with a citizen \"Report to the MLA\" form, a public events calendar, and a password-protected office dashboard for reports and events.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    liveUrl: "https://najeebkanthapuram.com/",
+    videoUrl: "/projvid/najeeb.mp4",
+  },
+  {
     id: "parayaam",
     title: "Parayaam — Online Therapy Platform",
     description:
@@ -162,6 +180,30 @@ const projects: ProjectItem[] = [
     tags: ["React", "Vite", "TypeScript", "Tailwind CSS", "shadcn/ui"],
     videoUrl: "/projvid/trawayl_admin.mp4",
     logoUrl: "/projlogo/trawayl.png",
+  },
+  {
+    id: "90s-cafe-pos",
+    title: "90s Cafe — Restaurant POS",
+    description:
+      "Touch-first restaurant POS with GST billing, kitchen tickets, table and parcel orders, UPI/cash/card payments, stock, and reports in English and Malayalam. Billing keeps working offline and syncs when the internet returns.",
+    tags: ["React", "Vite", "TypeScript", "Django", "PostgreSQL", "Docker"],
+    videoUrl: "/projvid/90s-cafe-pos.mp4",
+  },
+  {
+    id: "fyndbiz-global",
+    title: "FyndBiz Global",
+    description:
+      "Corporate website for a diversified business group, presenting its five businesses across advertising, HR, education, and technology.",
+    tags: ["Astro", "TypeScript"],
+    liveUrl: "https://fyndbizglobal.com/",
+    videoUrl: "/projvid/fyndbiz.mp4",
+  },
+  {
+    id: "sync-pharma",
+    title: "Sync Pharma — Pharmacy Billing",
+    description:
+      "Pharmacy billing and inventory software for fast counter billing, batch and expiry tracking, stock management, and GST invoices.",
+    tags: ["React", "TypeScript", "Tailwind CSS"],
   },
   {
     id: "abdul-shaahid",
