@@ -111,7 +111,16 @@ export default function Home() {
         const header = document.querySelector("header") as HTMLElement | null;
         const headerOffset = (header?.offsetHeight ?? 84) + 8;
         if (lenis) {
-          lenis.scrollTo(el, { offset: -headerOffset, duration: 1.2 });
+          lenis.scrollTo(el, {
+            offset: -headerOffset,
+            duration: 1.2,
+            // If anything above the target changed height mid-scroll (images, lazy media),
+            // the landing spot moved: settle onto the section's real position.
+            onComplete: () => {
+              const drift = el.getBoundingClientRect().top - headerOffset;
+              if (Math.abs(drift) > 4) lenis.scrollTo(el, { offset: -headerOffset, duration: 0.35 });
+            },
+          });
         } else {
           const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
           window.scrollTo({ top, behavior: "smooth" });
@@ -145,7 +154,7 @@ export default function Home() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full overflow-x-hidden"
+      className="relative w-full overflow-x-clip"
       onMouseMove={handleMouseMove}
     >
       {/* Universal Interactive Wave Pattern Background - spans all sections */}

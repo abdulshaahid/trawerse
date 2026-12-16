@@ -2,10 +2,7 @@
 import React, { memo } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  InstagramIcon,
-  LinkedinIcon,
-} from "lucide-react";
+import { InstagramLogo as InstagramIcon, LinkedinLogo as LinkedinIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 

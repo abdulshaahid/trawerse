@@ -1,15 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { 
-  HeartPulse,
-  PhoneCall,
-  Sparkles,
-  CreditCard,
-  Truck,
-  Droplets,
-  Clock 
-} from "lucide-react";
+import { Heartbeat as HeartPulse, PhoneCall, Sparkle as Sparkles, CreditCard, Truck, Drop as Droplets, Clock } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 interface Contribution {
@@ -169,7 +161,7 @@ function ContributionCard({ item }: { item: Contribution }) {
           {/* Right Date Pill: Clock circle and date pill adjacent */}
           <div className="flex items-center gap-0.5 shrink-0">
             <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-accent text-black">
-              <Clock className="w-3.5 h-3.5 text-black stroke-[2.2]" />
+              <Clock className="w-3.5 h-3.5 text-black" />
             </div>
             <div className="h-7 px-3 rounded-full flex items-center justify-center text-xs font-semibold bg-accent text-black leading-none">
               <span>{item.date}</span>

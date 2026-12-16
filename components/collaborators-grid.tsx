@@ -2,28 +2,34 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Landmark } from "lucide-react";
+import { Bank as Landmark } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
-const logos: { src?: string; alt: string }[] = [
-  { src: "/assets/logo/adobe.svg", alt: "Adobe" },
-  { src: "/assets/logo/sega.svg", alt: "Sega" },
-  { src: "/assets/logo/abb.svg", alt: "ABB" },
-  { src: "/assets/logo/deutsche-bank.svg", alt: "Deutsche Bank" },
-  { src: "/assets/logo/hyatt.svg", alt: "Hyatt Group" },
-  { alt: "Govt of India" },
-  { src: "/assets/logo/expressvpn.svg", alt: "ExpressVPN" },
-  { src: "/assets/logo/jira.svg", alt: "Jira" },
-  { src: "/assets/logo/t-mobile.svg", alt: "T-Mobile" },
-  { src: "/assets/logo/cms-gov.svg", alt: "CMS.gov USA" },
-  { src: "/assets/logo/unilever.svg", alt: "Unilever" },
-  { src: "/assets/logo/eeoc.svg", alt: "Equal Employment Opportunity Commission America" },
+// `box` sizes each logo's bounding box so wide wordmarks and compact marks/seals
+// read at a similar optical weight instead of all being stretched to fill the cell.
+const WIDE = "w-[80%] h-[38%]";
+const MARK = "w-[66%] h-[64%]";
+const SEAL = "w-[56%] h-[66%]";
+
+const logos: { src?: string; alt: string; box: string }[] = [
+  { src: "/assets/logo/adobe.svg", alt: "Adobe", box: "w-[72%] h-[36%]" },
+  { src: "/assets/logo/sega.svg", alt: "Sega", box: "w-[72%] h-[36%]" },
+  { src: "/assets/logo/abb.svg", alt: "ABB", box: "w-[60%] h-[50%]" },
+  { src: "/assets/logo/deutsche-bank.svg", alt: "Deutsche Bank", box: MARK },
+  { src: "/assets/logo/hyatt.svg", alt: "Hyatt Group", box: "w-[76%] h-[34%]" },
+  { alt: "Govt of India", box: MARK },
+  { src: "/assets/logo/expressvpn.svg", alt: "ExpressVPN", box: WIDE },
+  { src: "/assets/logo/jira.svg", alt: "Jira", box: "w-[66%] h-[38%]" },
+  { src: "/assets/logo/t-mobile.svg", alt: "T-Mobile", box: WIDE },
+  { src: "/assets/logo/cms-gov.svg", alt: "CMS.gov USA", box: "w-[78%] h-[42%]" },
+  { src: "/assets/logo/unilever.svg", alt: "Unilever", box: MARK },
+  { src: "/assets/logo/eeoc.svg", alt: "Equal Employment Opportunity Commission America", box: SEAL },
 ];
 
 // Crosshair icon component with responsive stroke matching border thickness
 const Crosshair = ({ className }: { className?: string }) => (
   <svg 
-    className={cn("absolute w-5 h-5 sm:w-6 sm:h-6 text-[#333333] pointer-events-none z-20 stroke-[1.5] sm:stroke-2", className)} 
+    className={cn("absolute w-6 h-6 text-white/25 pointer-events-none z-20 stroke-[1.5]", className)} 
     fill="none" 
     viewBox="0 0 24 24" 
     stroke="currentColor" 
@@ -32,37 +38,38 @@ const Crosshair = ({ className }: { className?: string }) => (
   </svg>
 );
 
-// Reusable logo cell with perfect aspect-square and absolute inset positioning to prevent iOS Safari flexbox blowout
-const LogoCell = ({ logo, index }: { logo: typeof logos[0]; index: number }) => {
-  return (
-    <div 
-      className="border-b sm:border-b-2 border-r sm:border-r-2 border-dashed border-[#1a1a1a] w-full aspect-square relative hover:bg-white/5 transition-colors group min-w-0 min-h-0"
+const LogoCell = ({ logo, index }: { logo: (typeof logos)[number]; index: number }) => (
+  <div
+    className="group relative flex aspect-[3/2] min-w-0 items-center justify-center border-b border-r border-dashed border-white/[0.12] transition-colors duration-300 hover:bg-white/[0.03]"
+  >
+    <div
+      className={cn(
+        "relative flex items-center justify-center",
+        "transition-transform duration-300 group-hover:scale-105",
+        logo.box,
+      )}
     >
-      <div 
-        className="absolute inset-4 sm:inset-5 lg:inset-7 flex items-center justify-center opacity-85 group-hover:opacity-100 transition-opacity duration-300"
-      >
-        {logo.src ? (
-          <Image
-            src={logo.src}
-            alt={logo.alt}
-            fill
-            unoptimized
-            sizes="(max-width: 640px) 80px, (max-width: 1024px) 160px, 200px"
-            className="object-contain drop-shadow-sm pointer-events-none"
-            priority={index < 6}
-          />
-        ) : (
-          <div className="flex flex-col items-center justify-center gap-1.5 sm:gap-2 text-white">
-            <Landmark className="w-6 h-6 sm:w-9 sm:h-9 lg:w-10 lg:h-10" strokeWidth={1.5} aria-hidden="true" />
-            <span className="text-center font-semibold text-xs sm:text-base lg:text-lg leading-tight">
-              {logo.alt}
-            </span>
-          </div>
-        )}
-      </div>
+      {logo.src ? (
+        <Image
+          src={logo.src}
+          alt={logo.alt}
+          fill
+          unoptimized
+          sizes="(max-width: 640px) 140px, (max-width: 1024px) 180px, 160px"
+          className="pointer-events-none object-contain"
+          priority={index < 6}
+        />
+      ) : (
+        <div className="flex flex-col items-center justify-center gap-1.5 text-white">
+          <Landmark className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
+          <span className="whitespace-nowrap text-center text-xs font-semibold leading-tight sm:text-sm">
+            {logo.alt}
+          </span>
+        </div>
+      )}
     </div>
-  );
-};
+  </div>
+);
 
 export default function CollaboratorsGrid() {
   return (
@@ -91,22 +98,21 @@ export default function CollaboratorsGrid() {
           </motion.p>
         </div>
 
-        {/* The Grid Container (6 cols Desktop, 4 cols Tablet, 3 cols Mobile) */}
+        {/* Grid: 6 cols desktop, 3 cols tablet, 2 cols mobile (12 logos fill every row) */}
         <motion.div 
-          className="relative mx-auto max-w-[335px] sm:max-w-none w-full"
+          className="relative mx-auto w-full"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          {/* Corner Crosshairs (centered over 1px borders on mobile, 2px borders on PC) */}
-          <Crosshair className="-top-[9.5px] -left-[9.5px] sm:-top-[11px] sm:-left-[11px]" />
-          <Crosshair className="-top-[9.5px] -right-[9.5px] sm:-top-[11px] sm:-right-[11px]" />
-          <Crosshair className="-bottom-[9.5px] -left-[9.5px] sm:-bottom-[11px] sm:-left-[11px]" />
-          <Crosshair className="-bottom-[9.5px] -right-[9.5px] sm:-bottom-[11px] sm:-right-[11px]" />
+          {/* Corner crosshairs, centered over the 1px outer border */}
+          <Crosshair className="-top-[11.5px] -left-[11.5px]" />
+          <Crosshair className="-top-[11.5px] -right-[11.5px]" />
+          <Crosshair className="-bottom-[11.5px] -left-[11.5px]" />
+          <Crosshair className="-bottom-[11.5px] -right-[11.5px]" />
 
-          <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 border-t sm:border-t-2 border-l sm:border-l-2 border-dashed border-[#1a1a1a]">
-            {/* All 12 Logos */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-l border-dashed border-white/[0.12]">
             {logos.map((logo, index) => (
               <LogoCell key={logo.alt} logo={logo} index={index} />
             ))}

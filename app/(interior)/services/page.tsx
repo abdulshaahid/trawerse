@@ -4,17 +4,10 @@ import { servicesListSchema } from "@/lib/seo/schema";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CTASection } from "@/components/cta-section";
 import { SERVICES } from "@/lib/constants";
-import {
-  Globe,
-  Smartphone,
-  Cloud,
-  Rocket,
-  Palette,
-  Settings,
-  Shield,
-} from "lucide-react";
+import { Globe, DeviceMobile as Smartphone, Cloud, Rocket, Palette, Gear as Settings, Shield } from "@phosphor-icons/react/dist/ssr";
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+const ICON_MAP: Record<string, PhosphorIcon> = {
   Globe,
   Smartphone,
   Cloud,
@@ -87,7 +80,7 @@ export default function ServicesPage() {
               />
               {Icon && (
                 <div className="w-14 h-14 rounded-2xl bg-white/[0.08] flex items-center justify-center mb-6 group-hover:bg-white/[0.12] transition-colors shadow-inner">
-                  <Icon className="w-6 h-6 text-foreground" />
+                  <Icon weight="duotone" className="w-6 h-6 text-foreground" />
                 </div>
               )}
               <h2 className="text-xl font-semibold mb-4 group-hover:text-white transition-colors">

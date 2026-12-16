@@ -12,7 +12,7 @@ if (typeof window !== "undefined") {
   ScrollTrigger.config({ ignoreMobileResize: true });
 }
 import TrueFocus from "@/components/ui/true-focus";
-import { ArrowDown, Eye, Code2, Palette, Layout, Database, Server, Smartphone, Globe, Cpu, Layers, Monitor, PenTool, Terminal, Cloud, Shield } from "lucide-react";
+import { ArrowDown, Eye, Code as Code2, Palette, Layout, Database, HardDrives as Server, DeviceMobile as Smartphone, Globe, Cpu, Stack as Layers, Monitor, PenNib as PenTool, TerminalWindow as Terminal, Cloud, Shield } from "@phosphor-icons/react";
 
 // Static floating icons configuration
 // Mobile: base classes (<768px)
@@ -693,7 +693,6 @@ const Hero = () => {
                   <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-50" />
                   <ArrowDown
                     className="w-4 h-4 sm:w-4 sm:h-4 text-accent relative z-10"
-                    strokeWidth={2.5}
                     aria-hidden="true"
                   />
                 </div>
@@ -716,7 +715,6 @@ const Hero = () => {
                 >
                   <Eye
                     className="w-4 h-4 sm:w-4 sm:h-4 text-black relative z-10"
-                    strokeWidth={2}
                     aria-hidden="true"
                   />
                 </div>

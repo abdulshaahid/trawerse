@@ -3,7 +3,7 @@
 import { useCallback, useMemo, memo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Briefcase, Wrench, User, Star } from "lucide-react";
+import { Briefcase, Wrench, User, Star } from "@phosphor-icons/react";
 import { ExpandableTabs } from "@/components/ui/expandable-tabs";
 import { motion } from "framer-motion";
 

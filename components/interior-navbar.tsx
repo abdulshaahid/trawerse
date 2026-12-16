@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Home, Menu, X } from "lucide-react";
+import { ArrowLeft, House as Home, List as Menu, X } from "@phosphor-icons/react";
 
 const NAV_ITEMS = [
   { label: "About", href: "/about" },

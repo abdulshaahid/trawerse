@@ -40,7 +40,7 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: [
-      "lucide-react",
+      "@phosphor-icons/react",
       "framer-motion",
       "gsap",
     ],

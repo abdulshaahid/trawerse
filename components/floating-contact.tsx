@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useMemo, memo } from "react";
-import { MessageCircle, Mail, Phone, ArrowRight } from "lucide-react";
+import { ChatCircle as MessageCircle, Envelope as Mail, Phone, ArrowRight } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const FloatingContact = () => {

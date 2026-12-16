@@ -3,11 +3,11 @@
 import * as React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { LucideIcon } from "lucide-react";
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 
 interface Tab {
   title: string;
-  icon: LucideIcon;
+  icon: PhosphorIcon;
   type?: never;
   ariaLabel?: string;
 }

@@ -4,15 +4,7 @@ import React, { useState, useCallback, useMemo, memo, useRef, useEffect } from "
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  Palette,
-  Code,
-  Layers,
-  Database,
-  Smartphone,
-  Settings,
-  ShieldCheck,
-} from "lucide-react";
+import { Palette, Code, Stack as Layers, Database, DeviceMobile as Smartphone, Gear as Settings, ShieldCheck } from "@phosphor-icons/react";
 
 // Icon animation variants
 const iconAnimations = {

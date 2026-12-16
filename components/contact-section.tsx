@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, Phone, MapPin, Loader2, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Envelope as Mail, Phone, MapPin, CircleNotch as Loader2, CheckCircle as CheckCircle2 } from "@phosphor-icons/react";
 import { COMPANY } from "@/lib/constants";
 
 export function ContactSection() {

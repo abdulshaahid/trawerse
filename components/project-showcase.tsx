@@ -3,7 +3,7 @@
 import React, { useRef, useEffect, useState } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { Github, ExternalLink } from "lucide-react"
+import { GithubLogo as Github, ArrowSquareOut as ExternalLink, CaretDown } from "@phosphor-icons/react";
 import { CrosshairMarker } from "@/components/ui/geometric"
 import { VIEWPORT_CONFIG, SMOOTH_EASE, GPU_LAYER } from "@/lib/motion"
 
@@ -358,9 +358,52 @@ const stackIcons: Record<string, string> = {
   "Node.js": "/skills/javascript.svg",
 }
 
+const INITIAL_VISIBLE = 8
+
 export default function ProjectShowcase() {
+  const [showAll, setShowAll] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+  const visibleProjects = showAll ? projects : projects.slice(0, INITIAL_VISIBLE)
+  const hiddenCount = projects.length - INITIAL_VISIBLE
+
+  // A link straight to a hidden project (#project-<id>) should open the full list.
+  useEffect(() => {
+    const id = window.location.hash.replace(/^#project-/, "")
+    if (id && projects.findIndex((p) => p.id === id) >= INITIAL_VISIBLE) setShowAll(true)
+  }, [])
+
+  const toggle = () => {
+    if (!showAll) {
+      setShowAll(true)
+      return
+    }
+    // Collapsing removes thousands of pixels below the reader. Scroll up to the section first and only
+    // collapse once there, so the content shrinks off-screen and the page never jumps.
+    const section = sectionRef.current
+    const lenis = window.__lenis
+    if (!section) {
+      setShowAll(false)
+      return
+    }
+    const header = document.querySelector("header") as HTMLElement | null
+    const offset = (header?.offsetHeight ?? 84) + 8
+    if (lenis) {
+      lenis.scrollTo(section, {
+        offset: -offset,
+        duration: 1,
+        onComplete: () => {
+          setShowAll(false)
+          requestAnimationFrame(() => lenis.resize())
+        },
+      })
+    } else {
+      window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - offset })
+      setShowAll(false)
+    }
+  }
+
   return (
-    <section id="work" className="relative scroll-mt-24 w-full py-16 md:py-24">
+    <section ref={sectionRef} id="work" className="relative w-full py-16 md:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Previous Section Title & Description Design */}
         <div className="mb-10 space-y-2 text-center md:text-left">
@@ -396,7 +439,18 @@ export default function ProjectShowcase() {
         </div>
 
         {/* Central Content Container with 1px border bounds (No special background color) */}
-        <div className="border-t border-l border-r border-dashed border-zinc-800/90 relative">
+        <div
+          className="border-t border-l border-r border-dashed border-zinc-800/90 relative"
+          style={
+            !showAll && hiddenCount > 0
+              ? {
+                  // "Read more" fade: the last row dissolves into the page background (wave pattern stays visible)
+                  maskImage: "linear-gradient(to bottom, black calc(100% - 240px), transparent)",
+                  WebkitMaskImage: "linear-gradient(to bottom, black calc(100% - 240px), transparent)",
+                }
+              : undefined
+          }
+        >
           {/* Top Crosshairs */}
           <CrosshairMarker className="top-0 left-0" />
           <CrosshairMarker className="top-0 left-full" />
@@ -404,7 +458,7 @@ export default function ProjectShowcase() {
 
           {/* Grid: 1 Column on Mobile & Tablet, 2 Columns on Desktop (xl+) */}
           <div className="grid grid-cols-1 xl:grid-cols-2 relative">
-          {projects.map((project, index) => {
+          {visibleProjects.map((project, index) => {
             const isLeftCol = index % 2 === 0
 
             return (
@@ -551,7 +605,7 @@ export default function ProjectShowcase() {
           })}
 
           {/* Empty cell closes the grid outline when the last row has one project */}
-          {projects.length % 2 === 1 && (
+          {visibleProjects.length % 2 === 1 && (
             <div
               aria-hidden="true"
               className="hidden xl:block relative border-b border-dashed border-zinc-800/90"
@@ -566,6 +620,25 @@ export default function ProjectShowcase() {
           <CrosshairMarker className="top-full left-full" />
         </div>
       </div>
+
+        {hiddenCount > 0 && (
+          <div className={`relative z-10 flex justify-center ${showAll ? "mt-10" : "-mt-20"}`}>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-expanded={showAll}
+              className="group inline-flex items-center gap-2.5 rounded-full bg-[#212121] py-2 pl-2 pr-5 text-sm font-medium text-white transition-all duration-300 hover:scale-[1.03] hover:bg-[#262626] active:scale-95"
+            >
+              <span className="flex size-8 items-center justify-center rounded-full bg-accent">
+                <CaretDown
+                  className={`size-4 text-black transition-transform duration-300 ${showAll ? "rotate-180" : ""}`}
+                  aria-hidden="true"
+                />
+              </span>
+              {showAll ? "Show less" : `Show more projects (${hiddenCount})`}
+            </button>
+          </div>
+        )}
     </div>
   </section>
   )
